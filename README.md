@@ -8,6 +8,8 @@
 agent.** 16 open-source [Agent Skills](https://agentskills.io) for founders, indie hackers, and
 agencies building AI-native — in Claude Code, Cursor, Windsurf, and 70+ agents.
 
+<sub>Built by <a href="https://cofoundy.dev/?utm_source=github&utm_medium=readme&utm_campaign=brand-skills">Cofoundy</a>, the agency that open-sources its own tools.</sub>
+
 ```bash
 npx skills add cofoundy/brand-skills
 ```
