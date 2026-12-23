@@ -27,17 +27,8 @@ applies to any name that will be said by Spanish speakers.
    - `v`/`b` are the same sound (/b/). "Vibe"/"Bibe" collapse.
    - `ll` → /ʝ/, `ñ` exists, `z`/`c` → /s/ in LATAM (seseo).
    - English vowel digraphs (ea, ou, igh) have no Spanish reading → spelling-by-ear fails.
-2. **Connotation screen (regional, not just dictionary).** Check the candidate against slang in
-   major markets — **Mexico, Colombia, Argentina, Peru, Chile** at minimum. Words innocuous in one
-   country are vulgar or comic in another. Flag any hit; do not ship a name with an unscreened
-   double meaning.
-3. **Accent & keyboard.** Prefer names typable without accents/`ñ` for domains/handles/CLI, OR
-   commit to the accent everywhere. Never let the canonical spelling drift between accented and
-   unaccented.
-4. **Gender & article.** Spanish nouns carry gender; a coined name will attract "el"/"la". Say it
-   with both articles aloud — pick one that doesn't sound awkward or unintentionally gendered.
-5. **Diminutives.** Spanish speakers naturally diminutize ("-ito/-ita"). Test the diminutive — if it
-   becomes silly or rude, reconsider.
+2. **Everything else about a name** (slang by country, gender and article, accents, diminutives, verbs):
+   [naming/languages/es.md](../../naming/languages/es.md). Do not ship a name with an unscreened double meaning.
 
 ## Voice, messaging, copy
 

@@ -112,22 +112,12 @@ Define exactly what will change:
 
 ### 04 — THE NEW BRAND DIRECTION
 
-Define the strategic direction for the rebranded entity:
+The direction itself is written by its owners, again and with this audit in hand: `brand-positioning`,
+`target-audience`, `brand-strategy`. Here goes only the difference, one line each, with a link to their file:
 
-**New positioning statement:**
-[Where does the rebranded brand sit in the market?]
+**What changed:** [what the brand now commits to that it didn't before: position, audience, character]
 
-**What changed:**
-[The key strategic shifts — what the brand is now committing to that it wasn't before]
-
-**What stayed the same:**
-[The continuity — what makes this evolution, not abandonment]
-
-**New brand personality:**
-[3–5 words — how does the brand now present itself?]
-
-**New audience definition:**
-[Is the target audience the same, shifted, or expanded?]
+**What stayed the same:** [what customers would miss, and why this is evolution and not abandonment]
 
 ---
 
@@ -148,26 +138,13 @@ Write the public-facing rebrand story (200–300 words): the brand's evolution n
 
 ### 06 — REBRAND ROLLOUT PLAN
 
-**Phase 1 — Internal (before anything goes public):**
-- Brief leadership and all-hands
-- Train customer-facing teams on new brand language
-- Update internal materials
-- Align agency/design partners
+Order, training, launch day and approvals: [`brand-launch`](../brand-launch/SKILL.md). Add only what a rebrand has and
+a new brand doesn't:
 
-**Phase 2 — Owned assets (first priority):**
-- Website
-- Social profiles
-- Email templates
-- Business cards / stationery
-- Product UI (if applicable)
-
-**Phase 3 — Public launch:**
-Run [`brand-launch`](../brand-launch/SKILL.md): switch-over table, launch day, training and approvals
-
-**Phase 4 — Transition period:**
-- Deadline for retiring old brand materials
-- Plan for existing printed materials or long-lead assets
-- Redirect strategy for old domain/social handles (if name changed)
+- Date on which the old brand stops being used, and what happens to printed stock and long-lead pieces.
+- Redirects from the old domain and handles, kept for years, if the name changed.
+- Contracts, invoices, licences and registrations that carry the old name.
+- How long "formerly X" stays, and where.
 
 ---
 

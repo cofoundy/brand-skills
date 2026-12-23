@@ -140,11 +140,13 @@ Based on the competitive analysis, list 4–6 specific opportunities for the bra
 
 ### 07 — STRATEGIC IMPLICATIONS
 
-**Positioning recommendation** — given the competitive landscape, where should this brand sit?
+What the evidence allows, not the decision: `brand-positioning`, `brand-messaging` and `brand-concepts` decide with this.
 
-**Messaging direction** — what should the brand lead with that competitors aren't?
+**Free territory** — which positions nobody holds, and which are free because nobody wants them?
 
-**Visual direction** — what visual choices would make this brand stand out in the category?
+**Worn-out claims** — what everyone says, so saying it adds nothing
+
+**Worn-out codes** — colours, shapes and images that the category has used up
 
 **What to avoid** — specific brand moves that would make this brand look like a competitor
 

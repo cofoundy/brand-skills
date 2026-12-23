@@ -16,7 +16,7 @@ covers putting the brand into the world and keeping it coherent, not campaigns o
 ## 1. Is it ready to go out
 
 Name and logo without a serious conflict and the filing submitted (`brand-legal`); domain, handles and mail in the
-owner's name; the first ten touchpoints ready; baseline measured (`brand-measurement`); a person in charge. If
+owner's name; the first ten touchpoints ready; baseline measured (`brand-research`); a person in charge. If
 one is missing, move the date. A brand is launched once.
 
 ## 2. How to launch

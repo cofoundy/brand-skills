@@ -5,6 +5,8 @@ what came before, says what it knows and what it guesses, and leaves its result 
 
 `$BS` below is the `scripts/` folder of the `brand` skill, a sibling of the skill you are reading
 (`${CLAUDE_SKILL_DIR}/../brand/scripts` in Claude Code). The tools print their options with `--help`.
+Commands with short paths (`identity/…`, `research/…`) run **from inside the package**; in the others, `<package>` is its path
+(`.` if you are already there).
 
 ## 1. Load
 

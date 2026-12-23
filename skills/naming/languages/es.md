@@ -79,6 +79,7 @@ who benefits, and to avoid the sacred. Don't use it as exotic decoration for som
 - **Gender.** People will put *el* or *la* on it ("la Quilla", "el Nubank"). Say it with both, and with the category: "la app
   X", "el banco X".
 - **Verbing.** If people are going to use it as a verb, it will end in *-ear* (*googlear, whatsappear*). Conjugate it.
+- **Diminutive.** People will say it with *-ito / -ita*. If that comes out silly or rude, look again.
 - **Accents and ñ.** Decide the canonical spelling once: with the mark in the logo and text, without it in
   domain and handles, and register the misspellings.
 - **Religious and family register.** Names of saints, virgins and *don / doña* are close and real in shops and food;

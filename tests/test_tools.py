@@ -251,6 +251,62 @@ class Package(Base):
         f.write_text(f.read_text(encoding="utf-8") + "\n", encoding="utf-8")
         self.assertIn("older than", run(delivery, "build", self.pkg, "--date", "2026-01-05", "-o", self.pkg / "delivery/v1.0")[1])
 
+    def test_the_documented_route_from_an_empty_package(self):
+        """The commands as the skills write them, in order, from inside the package, creating no folder by hand."""
+        import os
+
+        home = os.getcwd()
+        self.addCleanup(os.chdir, home)
+        os.chdir(self.pkg)
+
+        def ok(tool, *args):
+            code, out = run(tool, *args)
+            self.assertEqual(code, 0, f"{args}: {out}")
+
+        def saved(*names):
+            for n in names:
+                self.write(package.ARTIFACTS[n][0])
+                ok(package, "save", ".", n, "--date", "2026-01-02")
+
+        def decided(gate):
+            ok(package, "decide", ".", gate, "--by", "Inés", "--date", "2026-01-02", "--what", "yes")
+
+        saved("context", "audience", "competitors", "positioning", "strategy", "brief")
+        decided("brief")
+        saved("naming", "legal", "voice")
+        self.write("concepts/a/logo.svg", (QUILLA / "logo/logo.svg").read_text(encoding="utf-8"))
+        d = json.loads((QUILLA / "identity/design.json").read_text(encoding="utf-8"))
+        self.write("concepts/a/design.json", json.dumps({**d, "logo": "logo.svg"}))
+        ok(scenes, "board", "concepts/a/design.json", "-o", "concepts/board.html")
+        saved("concepts")
+        decided("concept")
+        ok(package, "adopt", ".", "concepts/a")
+        design = "identity/design.json"
+        ok(logo, "check", design)
+        ok(logo, "sheet", design, "-o", "logo/proof.html")
+        ok(logo, "kit", design, "-o", "logo/kit")
+        saved("logo")
+        ok(palette, "scales", design)
+        ok(palette, "scales", design, "-o", "identity/palette.json")
+        ok(palette, "tokens", design, "--palette", "identity/palette.json", "-o", "identity/tokens")
+        ok(pattern, "tile", design, "-o", "identity/pattern")
+        ok(motion, design, "-o", "identity/motion")
+        self.write("motif.json", json.dumps({"notes": [{"note": "G4", "at": 0, "for": 0.2}]}))
+        ok(sound, "motif.json", "-o", "identity/sound/logo.wav")
+        saved("identity")
+        decided("identity")
+        ok(scenes, "board", design, "--scenes", "web,card", "-o", "applications/showcase.html")
+        self.assertNotIn(d["idea"], Path("applications/showcase.html").read_text(encoding="utf-8"))
+        ok(scenes, "export", design, "--scenes", "card", "-o", "applications/svg")
+        ok(manual, design, "--kit", "logo/kit", "-o", "identity/manual.html")
+        saved("applications", "guidelines", "rights")
+        self.write("logo/master.svg", "<svg xmlns='http://www.w3.org/2000/svg'><text>Quilla</text></svg>")
+        self.write("licenses.json", json.dumps([{"asset": "Bricolage Grotesque", "kind": "font", "license": "SIL OFL 1.1", "source": "https://example.com",
+                                                 "holder": "open", "allows": ["logo", "web"]}]))  # fmt: skip
+        Path("logo/kit/x.png").write_bytes(b"png")  # CI may have no renderer
+        decided("delivery")
+        ok(delivery, "build", ".", "--version", "1.0", "--date", "2026-01-05", "-o", "delivery/v1.0")
+
     def test_changes_reopen_a_gate(self):
         self.write("brief.md")
         for status in ("approved", "changes"):

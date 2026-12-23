@@ -46,7 +46,8 @@ Prepare the folder so filing takes an hour:
 - **For what**: [Nice classes](https://www.wipo.int/classifications/nice/en/) of what is really sold, and what is coming.
   An overly broad list costs more, and non-use can lose it: in the Andean Community a mark unused for three
   consecutive years can be [cancelled](https://www.wipo.int/wipolex/es/text/583279) (Decision 486, art. 165).
-- **When**: filing date matters more than the date of the logo. File before announcing.
+- **When**: file before announcing. In many countries the first to file wins; in others, using the mark also gives rights.
+  Ask the lawyer which applies, and keep dated proof of first use either way.
 - **Calendar**: publication, opposition period, response, renewal (commonly every ten years) with an owner
   and a reminder. `®` only after it is granted and only where it was; `™` has no effect in many countries.
 - **Fees and forms**: read them on the official site the day you prepare the file and note the date.

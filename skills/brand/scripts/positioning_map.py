@@ -39,7 +39,8 @@ def audit(m: dict) -> list[str]:
         if tight <= 0.30:
             fails.append(f"axis {ax} ({m[ax]['low']} / {m[ax]['high']}) puts {need} of {len(v)} rivals in the same third: change it")
     xs, ys = [b["x"] for b in rivals], [b["y"] for b in rivals]
-    if st.pstdev(xs) > 0 and st.pstdev(ys) > 0 and abs(st.correlation(xs, ys)) > 0.85:
+    mx, my, sx, sy = st.fmean(xs), st.fmean(ys), st.pstdev(xs), st.pstdev(ys)
+    if sx > 0 and sy > 0 and abs(st.fmean((x - mx) * (y - my) for x, y in zip(xs, ys)) / (sx * sy)) > 0.85:
         fails.append("both axes tell the same story (correlation above 0.85): change one")
     goal = next((b for b in m["brands"] if b.get("kind") == "goal"), None)
     if goal:
