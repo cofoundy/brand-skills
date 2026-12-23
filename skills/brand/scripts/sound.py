@@ -68,6 +68,7 @@ def main(argv=None) -> int:
     ap.add_argument("-o", "--out", default="sonic-logo.wav")
     a = ap.parse_args(argv)
     buf = render(json.loads(Path(a.motif).read_text()))
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     with wave.open(a.out, "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)

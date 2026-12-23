@@ -32,7 +32,7 @@ Research decides strategy, strategy decides design. A logo made before the brief
 | 2. Decide | `brand-positioning` → `brand-strategy` (ends in the brief) → `brand-architecture` (only with more than one brand) | **brief** |
 | 3. Name and words | `naming` → `brand-legal` (name) → `brand-voice` → `brand-messaging` · `brand-story` | |
 | 4. Direction | `brand-concepts` | **concept** |
-| 5. Design | `brand-logo` → `brand-identity` → `brand-applications` | **identity** |
+| 5. Design | `package.py adopt` → `brand-logo` → `brand-identity` → `brand-applications` | **identity** |
 | 6. Hand over | `brand-guidelines` → `brand-legal` (logo, rights, licences) → `brand-delivery` | **delivery** |
 | 7. Live | `brand-launch` → `brand-measurement` | |
 
@@ -79,6 +79,6 @@ force the person through the whole process.
 ## Tools
 
 `scripts/` holds the shared tools, for this skill and its siblings. They need Python 3.10+ and nothing else. Some outputs
-ask for one more program, and say so instead of failing halfway: PNG (`rsvg-convert`, `resvg`,
+ask for one more program, and say so instead of failing halfway: PNG, which a client delivery requires (`rsvg-convert`, `resvg`,
 Inkscape or `pip install resvg-py`), PDF of pages and captures (Chromium browser), video (`ffmpeg`), CMYK of printed pieces (Ghostscript), Office templates and
 wordmark (`uv` or `pip`). A complete fictional example: [examples/quilla/](examples/quilla/).

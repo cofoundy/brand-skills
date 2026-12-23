@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 You hand over a folder that a printer, a developer and the owner's nephew can use without calling you.
 
-**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `guidelines.md`, `legal.md`, the identity gate and the delivery gate · **Writes:** `delivery.md`, `delivery/v<version>/`
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `guidelines.md`, `rights.md`, the identity gate and the delivery gate · **Writes:** `delivery.md`, `delivery/v<version>/`
 
 ## Before building
 

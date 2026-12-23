@@ -17,7 +17,7 @@ pay or approve.
 | 5 | Strategy assumed India | auto | [brand-strategy](../skills/brand-strategy/SKILL.md) | Removed; country and currency come from the brand |
 | 6 | Spanish guide not loaded; naming had none | auto | [naming/languages/es.md](../skills/naming/languages/es.md), [brand/references/localization-es-latam.md](../skills/brand/references/localization-es-latam.md) | Loaded by the contract when the brand is in Spanish |
 | 7 | Archetype promised, not done | guided | [brand-strategy/references/archetypes.md](../skills/brand-strategy/references/archetypes.md) |  |
-| 8 | Guesses not marked | auto | [brand/references/contract.md](../skills/brand/references/contract.md), [brand/scripts/package.py](../skills/brand/scripts/package.py) | `package.py evidence` fails on quotes with no source |
+| 8 | Guesses not marked | guided | [brand/references/contract.md](../skills/brand/references/contract.md), [brand/scripts/package.py](../skills/brand/scripts/package.py) | `package.py evidence` catches quotes, percentages and ids with no source; other claims depend on the agent |
 | 9 | Topics repeated across skills | guided | [brand/references/contract.md](../skills/brand/references/contract.md) | One owner per topic |
 | 10 | Only naming worked with nobody to ask | guided | [brand/references/contract.md](../skills/brand/references/contract.md) | Assumptions marked; gates recorded as `assumed` |
 | 11 | Work graded by its author | guided | [brand/references/critique.md](../skills/brand/references/critique.md), [brand-audit](../skills/brand-audit/SKILL.md) | Fresh judge; "not judged independently" when there is none |
@@ -62,7 +62,7 @@ pay or approve.
 | 35 | Whole comparable concepts | auto | [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) | Same scenes for all |
 | 36 | Criteria for the type of logo | guided | [brand-logo](../skills/brand-logo/SKILL.md) |  |
 | 37 | Drawn logo | guided | [brand-logo](../skills/brand-logo/SKILL.md), [brand/scripts/wordmark.py](../skills/brand/scripts/wordmark.py) | Tools check construction; taste needs a designer when two rounds end in "none" |
-| 38 | Versions with a job each | auto | [brand/scripts/logo.py](../skills/brand/scripts/logo.py) |  |
+| 38 | Versions with a job each | auto | [brand/scripts/logo.py](../skills/brand/scripts/logo.py) | Each layout in its own file; the small version too, if it was drawn |
 | 39 | Construction by type | guided | [brand-logo/references/construction.md](../skills/brand-logo/references/construction.md) |  |
 | 40 | Measured palette | auto | [brand/scripts/palette.py](../skills/brand/scripts/palette.py) | Contrast, colour blindness, dark mode |
 | 41 | Colour against local culture | guided | [brand/references/color-and-culture.md](../skills/brand/references/color-and-culture.md) |  |
@@ -87,13 +87,13 @@ pay or approve.
 |---|---|---|---|---|
 | 56 | Web and app | guided | [brand-applications](../skills/brand-applications/SKILL.md), [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) | Direction, tokens and screens; building the site is another project |
 | 57 | Social and circle-safe avatar | auto | [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py), [brand/scripts/logo.py](../skills/brand/scripts/logo.py) |  |
-| 58 | Stationery, mail, signature | auto | [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py), [brand/scripts/office.py](../skills/brand/scripts/office.py) |  |
-| 59 | Presentations | auto | [brand/scripts/office.py](../skills/brand/scripts/office.py) | Editable .pptx |
+| 58 | Stationery, mail, signature | auto | [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py), [brand/scripts/office.py](../skills/brand/scripts/office.py) | Letter in .docx, card and letterhead in PDF, signature in HTML with live text |
+| 59 | Presentations | auto | [brand/scripts/office.py](../skills/brand/scripts/office.py) | Editable .pptx: cover, section, text, two columns, chart, closing |
 | 60 | Ads, posters, billboards | auto | [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) |  |
 | 61 | Packaging | guided | [brand-applications](../skills/brand-applications/SKILL.md), [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) | Final art needs the supplier's die line |
 | 62 | Signage and spaces | guided | [brand-applications](../skills/brand-applications/SKILL.md), [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) |  |
 | 63 | Vehicles, uniforms, merch, events | auto | [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) |  |
-| 64 | Video | auto | [brand/scripts/motion.py](../skills/brand/scripts/motion.py), [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) | Needs ffmpeg |
+| 64 | Video | guided | [brand/scripts/motion.py](../skills/brand/scripts/motion.py), [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) | The tool makes the logo animation; lower third and subtitles follow the method |
 | 65 | Mockups equal across options | auto | [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) | Flat scenes; photorealism needs real photos or an image generator |
 | 66 | Showcase apart from the manual | auto | [brand-applications](../skills/brand-applications/SKILL.md), [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) |  |
 
@@ -130,7 +130,7 @@ pay or approve.
 | 83 | Decision points and who signs | auto | [brand/scripts/package.py](../skills/brand/scripts/package.py), [brand-project](../skills/brand-project/SKILL.md) |  |
 | 84 | Presentation of the why | guided | [brand-project/references/conversations.md](../skills/brand-project/references/conversations.md) |  |
 | 85 | "I don't like it" and "like X" | guided | [brand-project/references/conversations.md](../skills/brand-project/references/conversations.md) |  |
-| 86 | Limited, recorded rounds | auto | [brand/scripts/package.py](../skills/brand/scripts/package.py), [brand-project](../skills/brand-project/SKILL.md) |  |
+| 86 | Limited, recorded rounds | guided | [brand/scripts/package.py](../skills/brand/scripts/package.py), [brand-project](../skills/brand-project/SKILL.md) | `decide` counts rounds and warns past the agreed number |
 | 87 | Delivery tied to balance | auto | [brand/scripts/delivery.py](../skills/brand/scripts/delivery.py), [brand-delivery](../skills/brand-delivery/SKILL.md) | Does not build without the delivery gate |
 
 ## I. Launch and life
@@ -140,6 +140,6 @@ pay or approve.
 | 88 | Launch of a new brand | guided | [brand-launch](../skills/brand-launch/SKILL.md) |  |
 | 89 | Team training | guided | [brand-launch](../skills/brand-launch/SKILL.md) |  |
 | 90 | Approvals and exceptions | guided | [brand-launch](../skills/brand-launch/SKILL.md) |  |
-| 91 | Use with other brands | auto | [brand-launch](../skills/brand-launch/SKILL.md), [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) |  |
+| 91 | Use with other brands | guided | [brand-launch](../skills/brand-launch/SKILL.md), [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) | Rules in the skill; one scene shows them |
 | 92 | Measurement | guided | [brand-measurement](../skills/brand-measurement/SKILL.md), [brand/scripts/survey.py](../skills/brand/scripts/survey.py) |  |
 | 93 | Review at three months and yearly | auto | [brand-measurement](../skills/brand-measurement/SKILL.md), [brand/scripts/package.py](../skills/brand/scripts/package.py) | `status` claims an overdue review |

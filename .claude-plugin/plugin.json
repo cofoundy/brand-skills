@@ -1,7 +1,7 @@
 {
   "name": "brand-skills",
   "version": "0.6.0",
-  "description": "Open-source brand skills that do what a branding studio does — research, strategy, name, logo, visual system, brand book, delivery & launch — without leaving your AI agent. Works in Claude Code, Cursor & 70+ agents.",
+  "description": "Open-source brand skills — research, strategy, name, logo, visual system, brand book, delivery & launch — without leaving your AI agent. Works in Claude Code, Cursor & 70+ agents.",
   "author": {
     "name": "Cofoundy SAC",
     "url": "https://cofoundy.dev"

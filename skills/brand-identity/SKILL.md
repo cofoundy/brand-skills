@@ -16,8 +16,9 @@ that people keep them. If you cover the logo and the piece could be anyone's, it
 No concept chosen yet → [`brand-concepts`](../brand-concepts/SKILL.md). Only a brief for an outside designer → write
 `identity.md` with sections 1 to 9 as direction and stop there; say that nothing was drawn.
 
-Copy the `design.json` of the chosen concept to `identity/design.json` and complete it. Everything below is
-generated from that file: change it there and run again, never in the output.
+`identity/design.json` is the chosen concept (`python3 $BS/package.py adopt <package> concepts/<slug>` puts it there). Complete it.
+Everything below is generated from that file: change it there and run again, never in the output. If you change a
+colour, change it in `logo/logo.svg` too and run `logo.py kit` again.
 
 ## 1. Colour
 

@@ -11,7 +11,7 @@ disable-model-invocation: true
 You make a mark that a stranger can recognise at 16 pixels, embroidered and in one ink. A logo identifies;
 it does not explain the business. The meaning is added by what the brand does afterwards.
 
-**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `concepts.md` and the concept gate (a sketch for a concept comes before) · **Writes:** `logo.md`, `logo/logo.svg`, `logo/master.svg`, `logo/kit/`
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `concepts.md`, `naming.md`, `legal.md`, the concept gate and `identity/design.json`, which `package.py adopt` creates (a sketch for a concept comes before all that) · **Writes:** `logo.md`, `logo/logo.svg`, `logo/master.svg`, `logo/kit/`
 
 ## 1. What type of logo
 
@@ -62,11 +62,13 @@ the mark loses detail at small size, `submark`.
 `python3 $BS/logo.py kit identity/design.json -o logo/kit`
 
 It creates every layout in every colour, in SVG, PDF, EPS and PNG, plus favicon and app icon, and `kit.json`
-with the closed list of which version goes on which ground. Each version has a job:
+with the closed list of which version goes on which ground. **Run it again whenever the logo or a colour changes**:
+`brand-delivery` refuses an old kit. Each version has a job:
 
 - **Primary**: the first choice wherever it fits. **Horizontal**: headers, signatures, side of a van.
 - **Stacked**: square spaces. **Wordmark**: where the symbol is already nearby.
-- **Submark**: small, stamps, embroidery. **Symbol**: only where the name is already present.
+- **Submark**: small sizes, app icon, stamps, embroidery (only if you drew one; otherwise the symbol does it).
+  **Symbol**: larger, only where the name is already present.
 
 Keep `logo/master.svg` with the **live text**, and in `logo.md` the recipe: typeface, version, axes,
 tracking, kerning and what was redrawn. Curves cannot be corrected; whoever has to add an accent in two

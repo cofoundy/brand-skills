@@ -69,7 +69,8 @@ class Kit:
         """The logo inside a box: `start` hugs the left edge, `mid` centres it."""
         if not self.lay:
             return self.text(x + (w / 2 if align == "mid" else 0), y + h * 0.75, self.d["name"], h * 0.7, self.on(bg), "heading", align)
-        s, lw, lh = self.lay.get(layout) or self.lay["primary"]
+        small = self.lay.get("submark") if layout == "symbol" else None
+        s, lw, lh = small or self.lay.get(layout) or self.lay["primary"]
         k = min(w / lw, h / lh)
         ox = (w - lw * k) / 2 if align == "mid" else 0
         return svg.paths(svg.recolor(svg.place(s, x + ox, y + (h - lh * k) / 2, k), self.way(bg)))
@@ -446,13 +447,28 @@ def pick(d: dict, arg: str | None) -> list[str]:
     return names
 
 
+def email_signature(d: dict, image: str) -> str:
+    """Live text in one table with inline styles: what mail programs keep. Readable with images blocked."""
+    e, c, t = html.escape, d["colors"], d["copy"]
+    face = "font-family:" + e(f"'{d['fonts']['body']['family']}',{d['fonts']['body']['fallback']}", quote=True)
+    link = lambda href, text: f'<a href="{e(href, quote=True)}" style="color:{c["primary"]};text-decoration:none">{e(text)}</a>'  # noqa: E731
+    phone = link("tel:" + "".join(x for x in t["phone"] if x in "+0123456789"), t["phone"]) if t["phone"] else ""
+    last = "<br>".join(x for x in (phone, link("mailto:" + t["email"], t["email"]), link("https://" + t["url"].split("://")[-1], t["url"])) if x)
+    return (
+        f'<!doctype html><html lang="{e(d.get("lang", "en"))}"><meta charset="utf-8"><title>{e(d["name"])}</title><body>'
+        f'<table role="presentation" cellpadding="0" cellspacing="0" style="{face};font-size:14px;line-height:20px;color:{c["ink"]}"><tr>'
+        f'<td style="padding-right:16px;border-right:2px solid {c["primary"]}"><img src="{e(image, quote=True)}" width="96" alt="{e(d["name"], quote=True)}" style="display:block;border:0"></td>'
+        f'<td style="padding-left:16px"><strong style="font-size:16px">{e(t["person"])}</strong><br>{e(t["role"])}<br>{last}</td></tr></table></body></html>\n'
+    )
+
+
 def board(designs: list[dict], names: list[str]) -> str:
     kits = [Kit(d) for d in designs]
     e = html.escape
     heads = ""
     for i, d in enumerate(designs):
         chips = "".join(f'<i style="background:{d["colors"][r]}"></i>' for r in bs_design.ROLES)
-        idea = d.get("idea", "")
+        idea = d.get("idea", "") if len(designs) > 1 else ""  # one design = a showcase, and the client reads it
         heads += f"<header><h2>{chr(65 + i) + '. ' if len(designs) > 1 else ''}{e(d.get('concept') or d['name'])}</h2><p>{e(idea)}</p><div class=chips>{chips}</div></header>"
     rows = "".join(
         f"<h3>{e(SCENES[n][3])}</h3>" + "".join(f"<figure>{render(k, n)}</figure>" for k in kits) for n in names
@@ -510,9 +526,10 @@ def print_piece(d: dict, name: str, size: tuple[float, float] | None, out: Path,
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["board", "export", "print", "list"])
+    ap.add_argument("cmd", choices=["board", "export", "print", "list", "signature"])
     ap.add_argument("designs", nargs="*")
     ap.add_argument("--scenes")
+    ap.add_argument("--image", help="signature: public https address of the logo PNG; mail programs do not show SVG or attached files")
     ap.add_argument("--pieces", default="card,letterhead,poster")
     ap.add_argument("--size", help="trim size in mm, e.g. 89x51; with one piece")
     ap.add_argument("--cmyk", action="store_true")
@@ -525,9 +542,18 @@ def main(argv=None) -> int:
     if not a.designs:
         ap.error("needs at least one design.json")
     ds = [bs_design.load(p) for p in a.designs]
+    if a.cmd == "signature":
+        if not (a.image or "").startswith("https://"):
+            ap.error("signature needs --image https://… (the logo PNG, already online)")
+        out = Path(a.out or "signature.html")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(email_signature(ds[0], a.image), encoding="utf-8")
+        print(out)
+        return 0
     names = pick(ds[0], a.scenes)
     if a.cmd == "board":
         out = Path(a.out or "board.html")
+        out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(board(ds, names), encoding="utf-8")
         print(out)
         if a.png:

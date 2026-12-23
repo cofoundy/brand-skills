@@ -60,7 +60,7 @@ answer are worse than none.
 | Colour, type, image, motion, sound | `brand-identity` | `identity.md`, `identity/design.json` |
 | The brand on real pieces | `brand-applications` | `applications.md` |
 | The rules | `brand-guidelines` | `guidelines.md`, `identity/manual.pdf` |
-| Registration, rights, licences | `brand-legal` | `legal.md`, `licenses.json` |
+| Registration, rights, licences | `brand-legal` | `legal.md` (name), `rights.md` (logo, rights), `licenses.json` |
 | The folder the client gets | `brand-delivery` | `delivery.md`, `delivery/` |
 
 ## 5. Whoever made it does not grade it

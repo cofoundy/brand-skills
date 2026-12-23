@@ -26,6 +26,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 import bs_design
+import logo as bs_logo
 import package
 
 # folder in the delivery -> what goes in it (globs inside the package)
@@ -76,6 +77,9 @@ def build(pkg: Path, version: str, when: str, out: Path) -> int:
         fails += licences(pkg, bs_design.load(design))
     if not list((pkg / "logo").glob("master.*")):
         fails.append("no logo/master.*: keep the version with live text and its font recipe, or nobody can fix a letter later")
+    made = pkg / "logo/kit/kit.json"
+    if design.exists() and made.exists() and json.loads(made.read_text(encoding="utf-8")).get("made_from") != bs_logo.fingerprint(bs_design.load(design)):
+        fails.append("the logo kit is older than design.json or logo.svg: run `logo.py kit` again")
     for need in ("logo/kit/kit.json", "identity/manual.html"):
         if not (pkg / need).exists():
             fails.append(f"{need} is missing")
@@ -178,7 +182,9 @@ def check(out: Path, online: bool) -> int:
         if not p.stat().st_size:
             fails.append(f"empty file: {n}")
     have = {p.suffix for p in real.values()}
-    fails += [f"no {x} file at all" for x in (".svg", ".pdf", ".eps", ".png") if x not in have]
+    fails += [f"no {x} file at all" for x in (".svg", ".pdf", ".eps") if x not in have]
+    if ".png" not in have:
+        fails.append("no .png file at all, and clients need them: `pip install resvg-py` (or rsvg-convert, resvg, Inkscape), then `logo.py kit` and build again")
     for n, p in real.items():
         if p.suffix != ".html":
             continue

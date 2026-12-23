@@ -228,7 +228,31 @@ class Package(Base):
         self.assertEqual(run(package, "save", self.pkg, "logo", "--date", "2026-01-02", "--skip", "only a favicon")[0], 0)
         self.assertIn("only a favicon", (self.pkg / "decisions.md").read_text(encoding="utf-8"))
 
+    def test_gate_needs_something_to_decide(self):
+        code, out = run(package, "decide", self.pkg, "concept", "--by", "Inés", "--date", "2026-01-02", "--what", "x")
+        self.assertEqual((code, "concepts.md" in out), (1, True))
+
+    def test_name_waits_for_the_brief(self):
+        self.write("naming.md")
+        self.assertIn("brief.md comes first", run(package, "save", self.pkg, "naming", "--date", "2026-01-02")[1])
+
+    def test_adopted_concept_makes_a_kit_and_an_old_kit_is_refused(self):
+        shutil.copytree(QUILLA, self.pkg / "concepts/quilla")
+        shutil.move(self.pkg / "concepts/quilla/identity", self.pkg / "concepts/a")
+        shutil.move(self.pkg / "concepts/quilla/logo", self.pkg / "concepts/logo")
+        self.write("concepts.md")
+        self.assertEqual(run(package, "adopt", self.pkg, "concepts/a")[0], 1)
+        run(package, "decide", self.pkg, "concept", "--by", "Inés", "--date", "2026-01-02", "--what", "a")
+        code, out = run(package, "adopt", self.pkg, "concepts/a")
+        self.assertEqual(code, 0, out)
+        design = self.pkg / "identity/design.json"
+        self.assertEqual(run(logo, "kit", design, "-o", self.pkg / "logo/kit")[0], 0)
+        f = self.pkg / "logo/logo.svg"
+        f.write_text(f.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+        self.assertIn("older than", run(delivery, "build", self.pkg, "--date", "2026-01-05", "-o", self.pkg / "delivery/v1.0")[1])
+
     def test_changes_reopen_a_gate(self):
+        self.write("brief.md")
         for status in ("approved", "changes"):
             run(package, "decide", self.pkg, "brief", "--by", "Inés", "--date", "2026-01-02", "--what", "x", "--status", status)
         self.assertEqual(package.gate(self.pkg, "brief"), "changes")
@@ -246,6 +270,8 @@ class Package(Base):
         self.assertNotIn("OVERDUE", run(package, "status", self.pkg, "--date", "2026-01-15")[1])
 
     def ready(self):
+        self.write("guidelines.md")
+        self.write("rights.md")
         shutil.copytree(QUILLA / "identity", self.pkg / "identity")
         shutil.copytree(QUILLA / "logo", self.pkg / "logo")
         run(logo, "kit", self.pkg / "identity/design.json", "-o", self.pkg / "logo/kit")

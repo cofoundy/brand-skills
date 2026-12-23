@@ -66,11 +66,13 @@ that gets a better mockup wins because of the mockup.
 ## 5. Critique, people, decision
 
 Run the three checks in [critique.md](../brand/references/critique.md). Kill whatever falls in the first
-two. If nothing survives, return to step 1: do not show the least bad one. Then the decider chooses at the
+two. If nothing survives, return to step 1: do not show the least bad one. Write `concepts.md`; then the decider chooses at the
 **concept gate**, with your recommendation, or combines: a mix is a new concept, gets its own
 `design.json` and goes through the board again to prove that it holds together.
 
 Record it: `python3 $BS/package.py decide <package> concept --by … --date … --what "B, with the type of A" --why "…"`.
+Then `python3 $BS/package.py adopt <package> concepts/b`: its design becomes `identity/design.json` and its mark
+`logo/logo.svg`, with the paths corrected. From here on everyone works there, and the concept stays as it was shown.
 
 ## `concepts.md`
 

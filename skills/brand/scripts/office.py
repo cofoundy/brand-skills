@@ -23,7 +23,9 @@ import bs_design
 from docx import Document
 from docx.shared import Mm, Pt, RGBColor
 from pptx import Presentation
+from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor as PRGB
+from pptx.enum.chart import XL_CHART_TYPE
 from pptx.enum.text import MSO_ANCHOR
 from pptx.util import Emu, Inches
 from pptx.util import Pt as PPt
@@ -79,6 +81,18 @@ def deck(d: dict, kit: dict, folder: Path, out: Path) -> Path:
     slide(c["background"], [("1", 0.7, 0.8, 3, 2, 96, "heading"), (d["name"], 0.7, 3.0, 11, 1.5, 44, "heading")])
     slide(c["background"], [(t["headline"], 0.7, 0.7, 11.5, 1.4, 32, "heading"), (t["body"] or d["tagline"], 0.7, 2.4, 7, 3.5, 20, "body")])
     slide(c["surface"], [(t["headline"], 0.7, 0.7, 11.5, 1.4, 32, "heading"), ("A\n…", 0.7, 2.4, 5.4, 3.5, 20, "body"), ("B\n…", 6.9, 2.4, 5.4, 3.5, 20, "body")])
+    s = slide(c["background"], [(t["headline"], 0.7, 0.7, 11.5, 1.4, 32, "heading")])
+    data = CategoryChartData()
+    data.categories = ["A", "B", "C", "D"]
+    data.add_series("…", (3, 5, 4, 8))  # sample figures: edit them in the file
+    ch = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(0.7), Inches(2.2), Inches(11.5), Inches(4.2), data).chart
+    ch.has_legend = ch.has_title = ch.value_axis.visible = ch.value_axis.has_major_gridlines = False
+    plot = ch.plots[0]
+    plot.gap_width, plot.has_data_labels = 60, True
+    ch.font.size, ch.font.name = PPt(16), fonts["body"]["family"]
+    ch.font.color.rgb = PRGB.from_string(c["ink"][1:].upper())
+    plot.series[0].format.fill.solid()
+    plot.series[0].format.fill.fore_color.rgb = PRGB.from_string(c["primary"][1:].upper())
     slide(k["background"], [(d["tagline"] or d["name"], 0.7, 2.2, 11, 2.5, 48, "heading"), (t["url"], 0.7, 5.2, 9, 1, 20, "body")])
     f = out / f"{kit['slug']}-deck.pptx"
     prs.save(str(f))

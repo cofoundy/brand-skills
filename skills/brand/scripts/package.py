@@ -6,6 +6,7 @@
         run after writing the artifact: checks the file and its prerequisites, flips the flag in brand.yaml
   package.py decide  PKG GATE --by NAME --date YYYY-MM-DD --what "..." [--why "..."] [--status approved|changes|assumed]
         gates: brief, concept, identity, delivery. `assumed` = no human was there; it is not an approval
+  package.py adopt   PKG concepts/SLUG              the chosen concept becomes identity/design.json and logo/logo.svg
   package.py evidence PKG                           every claim has a source and a date, or says it is an assumption
 """
 
@@ -14,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import sys
 from datetime import date
 from pathlib import Path
@@ -29,24 +31,26 @@ ARTIFACTS: dict[str, tuple[str, list[str], str | None]] = {
     "strategy": ("strategy.md", ["positioning"], None),
     "brief": ("brief.md", ["strategy"], None),
     "architecture": ("architecture.md", ["positioning"], None),
-    "naming": ("naming.md", ["positioning"], None),
+    "naming": ("naming.md", ["brief"], "brief"),
     "voice": ("voice.md", ["strategy"], None),
     "messaging": ("messaging.md", ["positioning", "voice"], None),
     "story": ("story.md", ["strategy"], None),
     "concepts": ("concepts.md", ["brief"], "brief"),
-    "logo": ("logo.md", ["concepts"], "concept"),
+    "logo": ("logo.md", ["concepts", "naming", "legal"], "concept"),
     "identity": ("identity.md", ["concepts", "logo"], "concept"),
     "applications": ("applications.md", ["identity"], None),
     "guidelines": ("guidelines.md", ["identity", "voice"], "identity"),
-    "legal": ("legal.md", [], None),
-    "delivery": ("delivery.md", ["guidelines", "legal"], "delivery"),
+    "legal": ("legal.md", ["naming"], None),
+    "rights": ("rights.md", ["legal", "logo"], None),
+    "delivery": ("delivery.md", ["guidelines", "rights"], "delivery"),
     "launch": ("launch.md", ["guidelines"], None),
     "measurement": ("measurement.md", ["strategy"], None),
     "audit": ("audit.md", [], None),
     "rebrand": ("rebrand.md", ["audit"], None),
     "mod": ("mod.json", [], None),
 }
-GATES = ("brief", "concept", "identity", "delivery")
+# gate -> what must be on the table for somebody to decide it
+GATES = {"brief": ["brief"], "concept": ["concepts"], "identity": ["identity"], "delivery": ["guidelines", "rights"]}
 KINDS = ("measured", "observed", "quoted", "reported", "assumption")
 
 
@@ -108,6 +112,44 @@ def blockers(pkg: Path, name: str) -> list[str]:
     return out
 
 
+def agreed_rounds(pkg: Path) -> int:
+    """`Rounds per gate: 2` in project.md; two when nobody wrote it."""
+    f = pkg / "project.md"
+    m = re.search(r"rounds per gate\W*(\d+)", f.read_text(encoding="utf-8"), re.I) if f.exists() else None
+    return int(m[1]) if m else 2
+
+
+def adopt(pkg: Path, concept: Path) -> int:
+    """Copy the chosen direction to where every later step reads it, with its paths still pointing at real files."""
+    src, dst = pkg / concept / "design.json", pkg / "identity" / "design.json"
+    if gate(pkg, "concept") not in ("approved", "assumed"):
+        print("FAIL the concept gate is not decided in decisions.md")
+        return 1
+    if not src.exists():
+        print(f"FAIL {src} is missing")
+        return 1
+    if dst.exists():
+        print(f"FAIL {dst} already exists: work on it, or move it away first")
+        return 1
+    d = json.loads(src.read_text(encoding="utf-8"))
+    todo = [("logo", d, pkg / "logo" / "logo.svg")] if d.get("logo") else []
+    todo += [("file", f, pkg / "identity" / "fonts" / Path(f["file"]).name) for f in d.get("fonts", {}).values() if f.get("file")]
+    todo += [(i, d["photos"], pkg / "identity" / "photos" / Path(x).name) for i, x in enumerate(d.get("photos", []))]
+    lost = [str(box[key]) for key, box, _ in todo if not (src.parent / box[key]).exists()]
+    if lost:
+        print("\n".join(f"FAIL {x} is named in {src} and does not exist" for x in lost))
+        return 1
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    for key, box, to in todo:
+        to.parent.mkdir(parents=True, exist_ok=True)
+        if not to.exists():
+            shutil.copy2(src.parent / box[key], to)
+        box[key] = f"../logo/{to.name}" if key == "logo" else str(to.relative_to(dst.parent))
+    dst.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{concept} -> {dst}")
+    return 0
+
+
 def evidence(pkg: Path) -> tuple[list[str], dict]:
     f, fails, rows = pkg / "research" / "evidence.json", [], []
     if f.exists():
@@ -141,6 +183,8 @@ def evidence(pkg: Path) -> tuple[list[str], dict]:
             # A sentence in quotation marks is somebody's words: say whose, or say it was invented.
             if re.search(r"[\"“«][^\"”»]{25,}[\"”»]", line) and not cited and "assumption" not in line.lower() and "supuesto" not in line.lower():
                 fails.append(f"{name}:{n}: a quote with no [E..] and not marked [assumption]")
+            elif re.search(r"\d\s?%", line) and not cited and "assumption" not in line.lower() and "supuesto" not in line.lower():
+                fails.append(f"{name}:{n}: a percentage with no [E..] and not marked [assumption]")
     count = {k: sum(r.get("kind") == k for r in rows) for k in KINDS}
     return fails, count
 
@@ -150,7 +194,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("status")
     s.add_argument("pkg", type=Path)
-    s.add_argument("--date", type=day)
+    s.add_argument("--date", type=day, default=date.today().isoformat(), help="today by default, so an overdue review is never silent")
     s = sub.add_parser("save")
     s.add_argument("pkg", type=Path)
     s.add_argument("artifact", choices=list(ARTIFACTS))
@@ -164,6 +208,9 @@ def main(argv=None) -> int:
     s.add_argument("--what", required=True)
     s.add_argument("--why", default="")
     s.add_argument("--status", choices=["approved", "changes", "assumed"], default="approved")
+    s = sub.add_parser("adopt")
+    s.add_argument("pkg", type=Path)
+    s.add_argument("concept", type=Path, help="e.g. concepts/b")
     s = sub.add_parser("evidence")
     s.add_argument("pkg", type=Path)
     a = ap.parse_args(argv)
@@ -183,10 +230,18 @@ def main(argv=None) -> int:
         flag(a.pkg, a.artifact, a.date)
         print(f"saved {ARTIFACTS[a.artifact][0]}")
         return 0
+    if a.cmd == "adopt":
+        return adopt(a.pkg, a.concept)
     if a.cmd == "decide":
+        lost = [ARTIFACTS[n][0] for n in GATES[a.gate] if not exists(a.pkg, n)]
+        if lost:
+            print(f"FAIL nothing to decide yet: {', '.join(lost)} missing or empty")
+            return 1
         log(a.pkg, date=a.date, gate=a.gate, status=a.status, by=a.by, what=a.what, why=a.why)
         n = sum(r["gate"] == a.gate and r["status"] == "changes" for r in decisions(a.pkg))
-        print(f"{a.gate}: {a.status}" + (f" (round {n} of changes)" if a.status == "changes" else ""))
+        print(f"{a.gate}: {a.status}" + (f" (round {n} of {agreed_rounds(a.pkg)})" if a.status == "changes" else ""))
+        if a.status == "changes" and n > agreed_rounds(a.pkg):
+            print("OVER the agreed rounds: agree on more time or money before doing this one (brand-project)")
         return 0
     if a.cmd == "evidence":
         fails, count = evidence(a.pkg)
@@ -203,7 +258,7 @@ def main(argv=None) -> int:
         print(f"evidence: {sum(count.values()) - count['assumption']} sourced, {count['assumption']} assumptions")
     m = a.pkg / "measurement.md"
     due = re.search(r"next review[^\d\n]*(\d{4}-\d\d-\d\d)", m.read_text(encoding="utf-8"), re.I) if m.exists() else None
-    if due and a.date and due[1] < a.date:
+    if due and due[1] < a.date:
         print(f"OVERDUE brand review: {due[1]}")
     return 0
 

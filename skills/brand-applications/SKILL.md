@@ -22,6 +22,7 @@ well solved ones are worth more than thirty generic ones. A software company doe
 | Showcase of the brand in use | `python3 $BS/scenes.py board identity/design.json --scenes web,app,sign,… -o applications/showcase.html --png` |
 | Each piece as an editable file | `python3 $BS/scenes.py export identity/design.json -o applications/svg` |
 | Card, letterhead or poster for the printer | `python3 $BS/scenes.py print identity/design.json --pieces card --size 85x55 --cmyk -o applications/print` |
+| Email signature, live text | `python3 $BS/scenes.py signature identity/design.json --image https://…/logo.png -o applications/templates/signature.html` |
 | Slides and letter for Office | `uv run $BS/office.py identity/design.json --kit logo/kit -o applications/templates` |
 
 `python3 $BS/scenes.py list` shows the 22 scenes. They are **base compositions**: they use the brand's colours,

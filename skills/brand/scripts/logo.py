@@ -35,7 +35,8 @@ USE = {
     "horizontal": "Wide, short spaces: site header, email signature, vehicle side.",
     "stacked": "Square or narrow spaces: poster corner, packaging front, merchandise.",
     "wordmark": "Where the symbol already appears nearby, or on a single line of partners.",
-    "symbol": "Only where the name is already present: app icon, avatar, favicon, pattern.",
+    "symbol": "Only where the name is already present: large on a wall, a bag, a pattern.",
+    "submark": "Small sizes: app icon, avatar, favicon, stamp, embroidery.",
 }
 
 
@@ -110,8 +111,10 @@ def layouts(dr: svg.Drawing, drawn: str) -> dict[str, tuple[list, float, float]]
             s = svg.place(sym, (w - sw * k) / 2, 0, k) + svg.place(word, (w - ww) / 2, sh * k + gap)
             out["stacked"] = (s, w, sh * k + gap + wh)
         out["wordmark"] = (svg.place(word, 0, 0), ww, wh)
-    if small:
-        out["symbol"] = (svg.place(small, 0, 0), *size(small))
+    if sym:
+        out["symbol"] = (svg.place(sym, 0, 0), *size(sym))
+    if dr.group("submark"):
+        out["submark"] = (svg.place(small, 0, 0), *size(small))
     return out
 
 
@@ -155,6 +158,14 @@ def tile(shapes, side: float, bg: str, fill: float = 0.70) -> str:
     x0, y0, x1, y1 = svg.bbox(shapes)
     s = svg.place(shapes, (side - (x1 - x0) * k) / 2, (side - (y1 - y0) * k) / 2, k)
     return svg.to_svg(s, side, side, bg)
+
+
+def fingerprint(d: dict) -> str:
+    """What the kit was made from. If it changes, the kit is old."""
+    import hashlib
+
+    raw = json.dumps([d["name"], d["colors"], d.get("dark"), d.get("print"), d.get("logo_layout"), d.get("icon_background")], sort_keys=True)
+    return hashlib.sha256(raw.encode() + (d["_dir"] / d["logo"]).read_bytes()).hexdigest()[:16]
 
 
 def kit(d: dict, dr: svg.Drawing, out: Path) -> int:
@@ -222,7 +233,7 @@ def kit(d: dict, dr: svg.Drawing, out: Path) -> int:
         list(pool.map(draw, jobs))
     unit = (lambda b: (b[3] - b[1]) / 4)(svg.bbox(small))
     data = {
-        "name": d["name"], "slug": slug, "layouts": {n: {"use": USE[n], "ratio": round(w / h, 3)} for n, (_, w, h) in lay.items()},
+        "name": d["name"], "slug": slug, "made_from": fingerprint(d), "layouts": {n: {"use": USE[n], "ratio": round(w / h, 3)} for n, (_, w, h) in lay.items()},
         "clear_space": "1/4 of the symbol height on every side", "unit": round(unit, 3),
         "min_size": {"screen_px": d.get("min_px", 24), "print_mm": d.get("min_mm", 8), "of": "height of the symbol"},
         "pairs": table, "icon_background": bg_name, "files": sorted(files), "skipped": sorted(set(skipped)), "notes": notes,
@@ -341,6 +352,7 @@ def main(argv=None) -> int:
     if a.cmd == "kit":
         return kit(d, dr, Path(a.out or "logo-kit"))
     out = Path(a.out or "logo-proof.html")
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(sheet(d, dr), encoding="utf-8")
     print(out)
     return 0

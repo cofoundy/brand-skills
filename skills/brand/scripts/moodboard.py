@@ -87,6 +87,7 @@ def main(argv=None) -> int:
     boards = json.loads(src.read_text(encoding="utf-8"))
     fails = audit(boards, src.parent)
     out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(draw(boards, src.parent), encoding="utf-8")
     print("\n".join(f"FAIL {f}" for f in fails) or f"ok -> {out}")
     if a.png:

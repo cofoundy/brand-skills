@@ -23,7 +23,7 @@ A brand lives in one folder:
   strategy.md  brief.md  architecture.md
   naming.md  voice.md  messaging.md  story.md
   concepts.md  logo.md  identity.md  applications.md  guidelines.md
-  legal.md  licenses.json  delivery.md  launch.md  measurement.md  audit.md  rebrand.md
+  legal.md  rights.md  licenses.json  delivery.md  launch.md  measurement.md  audit.md  rebrand.md
   mod.json               # brand-mod config → mod/<slug>-spinner/
   research/              # evidence.json, captures/, interviews/, surveys/, map.json, map.svg
   concepts/<slug>/       # one design.json + logo.svg per direction, and the comparison board
@@ -112,8 +112,10 @@ brand.sh set   --package DIR --key one_liner --value "…"   # update a brand.ya
 package.py status   PKG [--date YYYY-MM-DD]
 package.py save     PKG ARTIFACT --date YYYY-MM-DD [--skip "why"]
 package.py decide   PKG GATE --by NAME --date YYYY-MM-DD --what "…" [--why "…"] [--status approved|changes|assumed]
+package.py adopt    PKG concepts/SLUG
 package.py evidence PKG
 ```
 
 `init` scaffolds the package + `brand.yaml` + `assets/` and (optionally) upserts the registry.
-Scripts never read the system clock — pass `--date` (keeps runs deterministic/reproducible).
+Nothing written to disk takes its date from the system clock: pass `--date` (keeps runs reproducible). Only `status` looks at
+today, to warn about an overdue review.

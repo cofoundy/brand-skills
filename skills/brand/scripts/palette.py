@@ -175,7 +175,11 @@ def main(argv=None) -> int:
     d = load(a.design)
     if a.cmd == "scales":
         text = json.dumps(scales(d), indent=2)
-        Path(a.out).write_text(text + "\n") if a.out else print(text, encoding="utf-8")
+        if a.out:
+            Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(a.out).write_text(text + "\n", encoding="utf-8")
+        else:
+            print(text)
     elif a.cmd == "charts":
         print(json.dumps(charts(d)))
     elif a.cmd == "tokens":

@@ -12,9 +12,10 @@ You leave the owner able to say "this is ours" with papers. You prepare and orga
 legal advice, sign or file. The owner or their lawyer files, and a specialist reviews before a brand with
 real money behind it is launched.
 
-**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `context.md`, and `naming.md` or `logo.md` depending on what is being checked · **Writes:** `legal.md`, `licenses.json`
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `context.md`, and `naming.md` or `logo.md` depending on what is being checked · **Writes:** `legal.md`, `rights.md`, `licenses.json`
 
-It runs twice: the **name** before falling in love with it, and the **logo and licences** before delivering.
+It runs twice, and each pass has its own file: the **name** before drawing anything (`legal.md`, sections 1 and 3), and the
+**logo, rights and licences** before delivering (`rights.md`, sections 2, 4 and 5). The first never stands in for the second.
 
 ## 1. The name
 
@@ -84,6 +85,10 @@ generator, and rely on the trademark for protection.
 
 ## `legal.md`
 
-Status in one line · name by country · logo: what was searched, where and what appeared · registration
-file and calendar · assignments: who signed and what is missing · licences with a problem · what a
-lawyer has to look at. Save: `python3 $BS/package.py save <package> legal --date …`.
+Status in one line · name by country · registration file and calendar · what a lawyer has to look at.
+Save: `python3 $BS/package.py save <package> legal --date …`.
+
+## `rights.md`
+
+Logo: what was searched, where and what appeared · assignments: who signed and what is missing · licences
+with a problem · what a lawyer has to look at. Save: `python3 $BS/package.py save <package> rights --date …`.

@@ -91,6 +91,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     m = json.loads(Path(a.map).read_text(encoding="utf-8"))
     fails = audit(m)
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(draw(m), encoding="utf-8")
     print("\n".join(f"FAIL {f}" for f in fails) or f"ok -> {a.out}")
     return 1 if fails else 0

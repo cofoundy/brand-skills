@@ -61,6 +61,7 @@ def main() -> None:
         out.append(pen.getCommands())
     ds = out if a.letters else ["".join(out)]
     body = "".join(f'<path d="{d}" fill="{a.color}"/>' for d in ds)
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {x1 - x0:g} {y1 - y0:g}"><g id="wordmark">{body}</g></svg>\n',
         encoding="utf-8",

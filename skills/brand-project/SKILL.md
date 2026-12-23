@@ -27,8 +27,8 @@ Skip this skill when the owner of the brand is the one in the chat: note them as
    the client's own deadlines for feedback too; a week without answer moves the end by a week.
 5. **Gates.** `brief` → `concept` → `identity` → `delivery`. At each one: what is shown, what is decided,
    what can no longer change for free. Record it: `python3 $BS/package.py decide <package> concept --by "Name" --date … --what "…" --why "…"`.
-6. **Rounds.** Two rounds of changes per gate unless agreed otherwise. A round is one consolidated list,
-   not a stream of messages. `--status changes` counts them. After the last one, more changes are a new
+6. **Rounds.** Two rounds of changes per gate unless agreed otherwise; write `Rounds per gate: 2` in `project.md`. A round is one consolidated list,
+   not a stream of messages. `--status changes` counts them and warns when they run out. After the last one, more changes are a new
    estimate, said before doing the work.
 7. **Money and files.** Prices live in the contract, not here. Write down which payment opens which
    gate. Editable files leave at `delivery`, once the balance is paid; until then the client sees

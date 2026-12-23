@@ -5,7 +5,7 @@ compatibility: Availability checks need network access; the bundled scripts/chec
 allowed-tools: Read, Grep, Glob, Bash(whois *), Bash(curl *), Bash(npm view *), Bash(gh repo view *), WebSearch, WebFetch
 argument-hint: "[describe what needs a name] | validar <name> <industry> <country>"
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 disable-model-invocation: true
 ---
 

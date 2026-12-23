@@ -4,7 +4,7 @@
 
 # Brand Skills — Branding, Naming & Brand Identity for AI Agents
 
-**Do what a branding studio does, from research to final files, without leaving your AI agent:** strategy, name,
+**The open brand-genesis engine: from research to final files, without leaving your AI agent.** Strategy, name,
 logo, visual system, mockups, brand book, launch. 26 open-source [Agent Skills](https://agentskills.io) for founders, indie hackers, and
 agencies building AI-native — in Claude Code, Cursor, Windsurf, and 70+ agents.
 
@@ -97,7 +97,7 @@ npx skills add ./path/to/brand-skills          # or:
 to confirm it landed.
 
 **Requirements.** The skills need nothing. The drawing tools use Python 3.10+ with no packages; some outputs ask for one free
-program and tell you which: PNG (`rsvg-convert`, `resvg`, Inkscape or `pip install resvg-py`), PDF pages and captures (Chrome, Chromium, Edge or Brave),
+program and tell you which: PNG, which a client delivery requires (`rsvg-convert`, `resvg`, Inkscape or `pip install resvg-py`), PDF pages and captures (Chrome, Chromium, Edge or Brave),
 video (`ffmpeg`), CMYK of printed pieces (Ghostscript), Office templates (`uv` or `pip`).
 
 ## The pipeline
@@ -113,7 +113,7 @@ video (`ffmpeg`), CMYK of printed pieces (Ghostscript), Office templates (`uv` o
  7 Live         brand-launch → brand-measurement
 ```
 
-The order is enforced: a logo can't be saved before a concept is chosen unless you write down why. Need only one thing? Ask
+Saving out of order is refused: no name before the brief, no logo before the concept, unless you write down why. Need only one thing? Ask
 for it; a favicon doesn't go through seven stages.
 
 ## Skills

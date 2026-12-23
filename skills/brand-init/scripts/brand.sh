@@ -56,7 +56,7 @@ case "$cmd" in
       echo "version: 1"
       echo "artifacts:"
       for a in context project research audience competitors positioning strategy brief architecture naming voice \
-               messaging story concepts logo identity applications guidelines legal delivery launch measurement audit rebrand mod; do
+               messaging story concepts logo identity applications guidelines legal rights delivery launch measurement audit rebrand mod; do
         echo "  $a: false"
       done
     } > "$out/brand.yaml"
