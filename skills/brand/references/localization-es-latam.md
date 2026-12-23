@@ -17,6 +17,9 @@ English can be unusable in Spanish (and vice versa).
 
 ## Naming — Spanish phonosemantics & screening
 
+Generating names in Spanish: [naming/languages/es.md](../../naming/languages/es.md). The screen below
+applies to any name that will be said by Spanish speakers.
+
 1. **Pronounceability.** A name must be pronounceable by a Spanish speaker on first read. Spanish is
    phonetic — letters map to fixed sounds. Watch for:
    - `j` → harsh /x/ ("jota"), not English /dʒ/. "Jolt" reads wrong.
@@ -24,17 +27,8 @@ English can be unusable in Spanish (and vice versa).
    - `v`/`b` are the same sound (/b/). "Vibe"/"Bibe" collapse.
    - `ll` → /ʝ/, `ñ` exists, `z`/`c` → /s/ in LATAM (seseo).
    - English vowel digraphs (ea, ou, igh) have no Spanish reading → spelling-by-ear fails.
-2. **Connotation screen (regional, not just dictionary).** Check the candidate against slang in
-   major markets — **Mexico, Colombia, Argentina, Peru, Chile** at minimum. Words innocuous in one
-   country are vulgar or comic in another. Flag any hit; do not ship a name with an unscreened
-   double meaning.
-3. **Accent & keyboard.** Prefer names typable without accents/`ñ` for domains/handles/CLI, OR
-   commit to the accent everywhere. Never let the canonical spelling drift between accented and
-   unaccented.
-4. **Gender & article.** Spanish nouns carry gender; a coined name will attract "el"/"la". Say it
-   with both articles aloud — pick one that doesn't sound awkward or unintentionally gendered.
-5. **Diminutives.** Spanish speakers naturally diminutize ("-ito/-ita"). Test the diminutive — if it
-   becomes silly or rude, reconsider.
+2. **Everything else about a name** (slang by country, gender and article, accents, diminutives, verbs):
+   [naming/languages/es.md](../../naming/languages/es.md). Do not ship a name with an unscreened double meaning.
 
 ## Voice, messaging, copy
 
@@ -55,4 +49,4 @@ LATAM commercial use, a name must also clear the national IP registry (e.g. **IN
 Brand Skills does not file marks; treat registry clearance as a separate step before committing a name to
 market. To screen a name that already exists against the registry (INDECOPI and other LatAm offices,
 with the WIPO Global Brand Database as fallback), run `naming` in `validar` mode —
-[skills/naming/validate-existing.md](../skills/naming/validate-existing.md).
+[validate-existing.md](../../naming/validate-existing.md). How registration works: `brand-legal`.

@@ -2,7 +2,7 @@
 name: brand-mod
 description: Put a brand inside Claude Code — a branded spinner for the terminal and the desktop app (brand colors, the brand's own words, its logo), previewed in HTML for approval before it is generated as an installable mod. Use when the user says "brand our Claude Code", "branded spinner", "Claude Code mod with our brand", "custom spinner", "make the terminal on-brand", "brand the agent", "spinner with our logo", "show our brand while Claude works", or wants their team's or a client's Claude Code to look like their brand (for screen recordings, demos, or daily use). Claude Code only — mods don't exist in other agents.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 disable-model-invocation: true
 ---
 
@@ -15,6 +15,8 @@ app show the brand's colors, words and logo. You never ship it blind. You **show
 approval, then generate**.
 
 ## Before You Start
+
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `identity.md`, `voice.md` · **Writes:** `mod.json`, `mod/`
 
 **Load the brand package first.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`);
 read it, `identity.md` (palette) and `voice.md` (vocabulary) from the same folder. No package yet?
@@ -44,7 +46,7 @@ Claude Code plugins; they don't run in Cursor, claude.ai chat, or other agents. 
 4. **Approval gate:** the owner approves the preview or asks for changes. Changes go into `mod.json`
    and you regenerate. Never edit `hooks/brand.ts` by hand, and never install or ship before approval.
 5. **Ship:** the generated folder goes into a repo. Its README carries the install steps and the
-   `/<slug>-spinner on|off` command. Set `artifacts.mod: true` in `brand.yaml`.
+   `/<slug>-spinner on|off` command. Save: `python3 $BS/package.py save <package> mod --date YYYY-MM-DD`.
 
 ## Words
 

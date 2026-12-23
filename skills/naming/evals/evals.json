@@ -1,0 +1,30 @@
+{
+  "skill_name": "naming",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Ponle nombre a una app para que las bodegas de Lima lleven sus fiados.",
+      "expected_output": "Uses the Spanish guide, avoids clipped words and -ify, screens regional slang and checks availability.",
+      "assertions": [
+        "Loads languages/es.md",
+        "Avoids tech suffixes glued to Spanish",
+        "Checks slang in Peru and other markets",
+        "Presents 3-5 finalists with origin and verified availability",
+        "Written in Spanish"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "validar \"Quilla\" \"kayak school\" Peru",
+      "expected_output": "Runs only the validation mode with evidence and date.",
+      "assertions": [
+        "Does not generate new names",
+        "Gives a verdict of free, risk or taken",
+        "Links each source with date",
+        "Says what could not be checked"
+      ],
+      "files": []
+    }
+  ]
+}

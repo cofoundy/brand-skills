@@ -1,0 +1,28 @@
+{
+  "skill_name": "brand-guidelines",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make our brand book.",
+      "expected_output": "Generates the drawn manual from the real files and checks every page.",
+      "assertions": [
+        "Runs manual.py with the kit and design.json",
+        "Includes clear space, minimum size, logo-on-colour table and misuse drawn with this logo",
+        "Does not invent missing rules",
+        "Looks at every page",
+        "Tests it with a fresh reader"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "What Pantone is #0b6e69?",
+      "expected_output": "Does not give a converter value as truth.",
+      "assertions": [
+        "Explains that it is confirmed on a physical swatch",
+        "Offers the CMYK estimate as an estimate"
+      ],
+      "files": []
+    }
+  ]
+}

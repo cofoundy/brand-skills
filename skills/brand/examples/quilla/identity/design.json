@@ -1,0 +1,60 @@
+{
+  "_note": "Fictional brand, for tests and as a template. Fonts: add \"file\": \"fonts/Name.ttf\" to embed them.",
+  "name": "Quilla",
+  "lang": "es",
+  "concept": "Tide line",
+  "idea": "The sea belongs to whoever dares: a paddler, a hull and the horizon in three shapes.",
+  "tagline": "El mar empieza aquí",
+  "logo": "../logo/logo.svg",
+  "logo_layout": "horizontal",
+  "colors": {
+    "background": "#fbf7f0",
+    "surface": "#efe7da",
+    "ink": "#10302f",
+    "primary": "#0b6e69",
+    "accent": "#e2562a"
+  },
+  "dark": {
+    "background": "#0c2221",
+    "surface": "#16312f",
+    "ink": "#f6efe3",
+    "primary": "#5cc4ba",
+    "accent": "#ff8a5c"
+  },
+  "fonts": {
+    "heading": {
+      "family": "Bricolage Grotesque",
+      "weight": 700
+    },
+    "body": {
+      "family": "Bricolage Grotesque",
+      "weight": 400
+    }
+  },
+  "copy": {
+    "headline": "Tu primera salida en kayak, sin experiencia",
+    "body": "Dos horas en el agua con guía certificado, equipo incluido.",
+    "cta": "Reserva tu salida",
+    "person": "Inés Quispe",
+    "role": "Guía principal",
+    "email": "ines@example.com",
+    "phone": "+00 000 000 000",
+    "url": "example.com",
+    "address": "Muelle 4, Puerto Norte"
+  },
+  "touchpoints": [
+    "web",
+    "app",
+    "card",
+    "sign",
+    "van",
+    "tote"
+  ],
+  "proportion": {
+    "background": 50,
+    "surface": 15,
+    "ink": 12,
+    "primary": 18,
+    "accent": 5
+  }
+}

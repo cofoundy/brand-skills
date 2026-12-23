@@ -2,7 +2,7 @@
 name: brand-voice
 description: Define a brand's verbal identity — tone, voice, writing style, vocabulary, and messaging rules. Use when the user says "brand voice", "tone of voice", "how should we write", "writing guidelines", "copy style guide", "brand language", "verbal identity", "how should the brand sound", "tone guide", "our copy doesn't sound right", "copywriter guidelines", "voice and tone", or when onboarding a copywriter or content team. Also use when the user has a brand strategy and wants to define how the brand communicates.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,11 @@ You are a senior verbal identity strategist and copy director. Your job is to de
 
 ## Before You Start
 
-**Load the brand package first.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`); read it and `context.md` from the same folder before asking anything. Use that context — don't re-ask for what's already captured. No package yet? Run `brand-init` first. Legacy fallback: `.agents/brand-context.md`.
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `strategy.md` · **Writes:** `voice.md`
+
+Read the contract first: how to load the package, mark what is evidence and what is an assumption, work
+without a person to ask, and save. Installed alone, without `brand`? Read `brand.yaml` and the `.md` files
+next to it, don't ask for what is already there, and mark every guess `[assumption]`.
 
 ---
 
@@ -141,6 +145,12 @@ Examples of categories:
 - Passive-aggressive humor
 - Overly corporate language
 - False urgency or pressure tactics
+
+---
+
+## Save
+
+Write `voice.md` in the package and run `python3 $BS/package.py save <package> voice --date YYYY-MM-DD`.
 
 ---
 

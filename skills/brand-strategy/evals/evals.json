@@ -3,40 +3,41 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "I have a new branding client — it's a sustainable skincare brand for Indian women aged 25-40. They filled out the questionnaire. Help me build the brand strategy.",
-      "expected_output": "Should recognize this is a filled-questionnaire scenario and proceed to generate the full brand strategy report. Should produce all 12 sections: brand origin, vision, mission, values, goals, target audience with personas, brand personality, brand voice, competitor analysis, positioning, differentiation, and tagline suggestions. Should write in a confident, editorial voice — not generic or AI-sounding. Should include India-specific context in audience and competitor sections. Should offer 3-5 tagline options.",
+      "prompt": "I have a new branding client, a skincare brand. Where do I start?",
+      "expected_output": "Presents the questionnaire or the workshop, once and whole, adapted to what is known.",
       "assertions": [
-        "Generates all 12 report sections",
-        "Writes in confident editorial voice, not AI-sounding",
-        "Includes audience personas with real-feeling detail",
-        "Includes competitor analysis with named competitors",
-        "Offers 3-5 tagline options with rationale",
-        "Uses brand-specific language throughout, not generic filler",
-        "Positioning section includes both narrative and statement"
+        "Presents the questionnaire grouped and in one go",
+        "Does not assume a country or currency",
+        "Asks for competitors of the client's size",
+        "Asks who decides"
       ],
       "files": []
     },
     {
       "id": 2,
-      "prompt": "I have a new branding client and need to start collecting information. Can you help me?",
-      "expected_output": "Should recognize this as a fresh-start scenario and present the full brand questionnaire. Should present all 5 sections of the questionnaire in clean, formatted structure: The Basics, Audience & Market, Brand Values & Personality, Brand Personality Sliders, and Goals. Should wait for the user to fill it out before generating the report.",
+      "prompt": "Here is the filled questionnaire: Fern & Co sells rare plants online, audience is 'everyone', values are quality and passion. Make the strategy.",
+      "expected_output": "Writes a strategy with a central idea and a one-page brief, challenges the generic audience and values, marks assumptions.",
       "assertions": [
-        "Presents the questionnaire (not the report)",
-        "Includes all 5 questionnaire sections",
-        "Includes personality slider questions",
-        "Presents in clean, formatted structure",
-        "Instructs user to fill out before proceeding"
+        "Challenges 'everyone' and generic values",
+        "Finds an unspoken truth or says it needs interviews",
+        "Proposes a central idea tested against decisions",
+        "Values are single words with behaviour and cost",
+        "Chooses an archetype and says what it never does",
+        "Marks inferences with [assumption]",
+        "Produces a one-page brief with design challenges and asks for approval",
+        "Does not duplicate personas, voice guide or taglines"
       ],
       "files": []
     },
     {
       "id": 3,
-      "prompt": "create a brand report",
-      "expected_output": "Should trigger on the casual phrase 'create a brand report'. Should ask whether the user has a filled questionnaire or wants to start fresh. Should not jump to generating a report without information.",
+      "prompt": "What's our brand archetype?",
+      "expected_output": "Chooses from behaviour with reasons and limits.",
       "assertions": [
-        "Triggers on casual phrasing",
-        "Asks for clarification on mode (questionnaire vs. existing brief)",
-        "Does not generate a report without information"
+        "Starts from evidence of how the brand treats people",
+        "Compares with what the category always uses",
+        "Gives one main archetype and at most one secondary",
+        "States its excess"
       ],
       "files": []
     }

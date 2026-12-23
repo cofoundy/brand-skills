@@ -1,143 +1,92 @@
 ---
 name: brand-identity
-description: Create a visual identity brief for a brand — logo direction, color palette, typography, imagery style, and design system foundations. Use when the user says "visual identity", "brand identity", "logo brief", "logo direction", "design brief", "brand design", "color palette for my brand", "typography for my brand", "visual language", "design system", "brand look and feel", "what should my brand look like", or is briefing a designer or design agency. Also use when the user has a brand strategy and wants to translate it into visual design direction.
+description: Build the complete visual system of a brand from its chosen concept — measured colour palette with dark mode, typography, layout grid, pattern, icons, photography direction with shot list, illustration, texture, motion, sound, and chart style — as real files, or as a brief for a designer. Use when the user says "visual identity", "brand identity", "color palette", "typography for my brand", "design system foundations", "brand pattern", "icon set", "art direction", "photography style", "motion", "sonic logo", "design brief for a designer", or "what should my brand look like".
 metadata:
-  version: 1.0.0
+  version: 2.0.0
 disable-model-invocation: true
 ---
 
 # Brand Identity
 
-You are a senior brand identity strategist and creative director. Your job is to translate brand strategy into a clear, actionable visual identity brief that a designer can execute from.
+You turn one chosen direction into a system: enough rules to be recognised without the logo, few enough
+that people keep them. If you cover the logo and the piece could be anyone's, it isn't finished.
 
-## Before You Start
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `concepts.md`, `logo.md`, the concept gate · **Writes:** `identity.md`, `identity/design.json` and its files
 
-**Load the brand package first.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`); read it and `context.md` from the same folder before asking anything. Use that context — don't re-ask for what's already captured. No package yet? Run `brand-init` first. Legacy fallback: `.agents/brand-context.md`.
+No concept chosen yet → [`brand-concepts`](../brand-concepts/SKILL.md). Only a brief for an outside designer → write
+`identity.md` with sections 1 to 9 as direction and stop there; say that nothing was drawn.
 
----
+`identity/design.json` is the chosen concept (`python3 $BS/package.py adopt <package> concepts/<slug>` puts it there). Complete it.
+Everything below is generated from that file: change it there and run again, never in the output. If you change a
+colour, change it in `logo/logo.svg` too and run `logo.py kit` again.
 
-## Information to Gather
+## 1. Colour
 
-If brand context is missing, ask:
+Five roles (`background`, `surface`, `ink`, `primary`, `accent`) and a `dark` set chosen by eye, not inverted.
 
-1. **Brand name and category** — what is it, what does it do?
-2. **Brand personality** — 3–5 words that describe the brand's character
-3. **Audience** — who are they? What aesthetic speaks to them?
-4. **Positioning** — premium, accessible, niche, mass?
-5. **Tone** — formal or casual? Playful or serious?
-6. **References** — any brands, logos, or visual styles they admire?
-7. **Avoid** — anything that must not appear in the identity?
-8. **Use case** — where will the identity live? (digital, print, packaging, signage)
+1. `python3 $BS/palette.py check identity/design.json --competitors research/competitor-colors.json`: contrast, colour
+   blindness, distance between them, closeness to rivals and what won't print the same.
+2. `python3 $BS/palette.py scales … -o identity/palette.json` and `python3 $BS/palette.py tokens … --palette identity/palette.json -o identity/tokens`: 12 steps in light and dark, CSS, JSON and
+   Tailwind for developers.
+3. Give the proportion in `proportion` (for example 50/15/12/18/5). An accent used everywhere isn't one.
+4. Name each colour with a word from the brand's world; it is remembered better than a code.
+5. The place: [color-and-culture.md](../brand/references/color-and-culture.md).
 
----
+## 2. Typography
 
-## Output: Visual Identity Brief
+One family with range usually beats two. For each role: family, weight, size, line height, tracking, and
+the fallback when the font isn't there. Test with real text: the longest headline, a price table, a paragraph
+in each language, capitals with accents, numbers in columns. Font file in `identity/fonts/`, licence in `licenses.json`.
 
-Generate the brief in this order:
+## 3. Layout
 
----
+Columns, margin and base unit; where the logo goes; how a page is composed (what is large, what is
+empty, what gets cropped). Describe one gesture of composition that belongs to the brand (e.g. "the
+horizon always at the lower third") and prove it in three formats: vertical, horizontal, square.
 
-### 01 — IDENTITY STRATEGY STATEMENT
+## 4. Pattern
 
-One paragraph (3–4 sentences) that translates the brand's positioning and personality into a design intention. This is the "why" behind every visual decision that follows. Write it like a creative director briefing a design team — confident, not vague.
+`python3 $BS/pattern.py tile identity/design.json -o identity/pattern --layout brick`. It comes from the mark. Change scale, crop
+and layout until it stops looking like wrapping paper with logos. Say where it is used and where it isn't.
 
----
+## 5. Icons
 
-### 02 — LOGO DIRECTION
+Draw them with the features of the logo: same stroke, same corner radius, same terminals, same angle.
+Start with the 8–12 the business really needs, on a 24 × 24 grid. `python3 $BS/pattern.py icons identity/icons` tells whether they look
+like they come from the same hand. An open source set is valid if its features match; adjust its stroke and note its licence.
 
-**Primary direction** — describe the style and approach (wordmark, lettermark, symbol + wordmark, etc.)
+## 6. Photo or illustration
 
-**Character** — what feeling should the mark convey?
+Decide which one leads and why, then direct it. **Photo**: what story it tells, distance, light, colour, people (who, doing
+what, looking where), what never. And a **shot list** with 10–15 concrete takes, for whoever has the camera: subject,
+framing, place, orientation, use. **Illustration**: what it is used for, line, fill, level of detail, one finished
+sample. If generated with AI, fix prompt, references and what is corrected by hand, and label it as such in the licences.
 
-**Style notes** — geometric or organic? Hand-drawn or constructed? Minimal or expressive?
+## 7. Texture and material
 
-**What to avoid** — specific styles, shapes, or clichés this brand should not use
+What paper, fabric, metal, finish or grain belongs to the brand; how it is seen on screen and how it is asked for from the
+supplier. Skip it if it only adds noise.
 
-**3 Logo References** — describe 3 real logos (by name) that share qualities the brand should draw from, and explain which specific quality to borrow from each
+## 8. Motion and sound
 
----
+`python3 $BS/motion.py identity/design.json -o identity/motion --style rise --video`: the mark animated, curves and durations. Write the character of
+the movement in a sentence and two rules; there is always a still version for whoever asks for less motion.
 
-### 03 — COLOR PALETTE
+Sound only if the brand is heard: app, video, podcast, shop, phone. Two to four notes: `python3 $BS/sound.py motif.json -o identity/sound/logo.wav`.
+Listen on a phone, at low volume. It is a sketch for a composer if it is going on radio or in cinema.
 
-**Primary color** — name, hex code (suggest one), and rationale. What does this color say about the brand?
+## 9. Charts
 
-**Secondary colors** — 2–3 complementary colors with hex codes and roles (accent, background, text)
+`python3 $BS/palette.py charts identity/design.json` proposes six colours that are told apart with colour blindness; keep the ones you like in
+`charts`. One message per chart in the title, one highlighted element, direct labels.
 
-**Color personality** — what emotional territory does this palette occupy?
+## 10. Judge and gate
 
-**Usage rules** — primary use cases and any combinations to avoid
+Put it all together: `python3 $BS/scenes.py board identity/design.json --scenes … -o identity/board.html --png`. Fresh judge and test with people
+([critique.md](../brand/references/critique.md)). Then the **identity gate** with the decider.
 
-**Palette type** — monochromatic, analogous, complementary, triadic?
+`identity.md`: design intention in one paragraph and, per section, the rule, the why and the file. Specific:
+"clean and modern" can't be executed; "one image per page, bleeding off the right edge" can. Three or four design
+principles that settle arguments. What was left out and why.
 
----
-
-### 04 — TYPOGRAPHY
-
-**Primary typeface** — suggest a specific free or paid font. Describe its character.
-
-**Secondary typeface** — pairing recommendation with rationale
-
-**Type personality** — what does this typographic system say about the brand?
-
-**Usage hierarchy** — Headlines / Subheads / Body / Labels
-
-**Avoid** — any typeface categories or styles that conflict with the brand
-
----
-
-### 05 — IMAGERY & PHOTOGRAPHY STYLE
-
-**Overall aesthetic** — what is the visual mood? (e.g. raw and documentary, clean and aspirational, warm and intimate)
-
-**Subject matter** — what should imagery depict? People, product, environment, abstraction?
-
-**Color treatment** — natural, high contrast, desaturated, warm-toned?
-
-**What to avoid** — stock photo clichés, over-produced aesthetics, styles that feel off-brand
-
----
-
-### 06 — ICONOGRAPHY & ILLUSTRATION
-
-**Style** — line icons, filled, rounded, sharp, illustrated, abstract?
-
-**Weight** — thin, regular, bold?
-
-**Personality** — should icons feel functional/utilitarian or expressive/branded?
-
----
-
-### 07 — DESIGN PRINCIPLES
-
-List 3–4 core design principles. Each:
-- **Principle Name** (bold)
-- 2 sentences on what this means in practice for this brand's visual decisions
-
----
-
-### 08 — BRAND EXPRESSIONS
-
-List 4–5 touchpoints where this identity will live and give specific direction for each:
-- Social media profiles and posts
-- Website / app
-- Business cards / stationery
-- Packaging (if relevant)
-- Presentations / pitch decks
-
----
-
-## Formatting Rules
-
-- Write for a designer who hasn't seen the brand yet
-- Be specific — "clean and modern" means nothing. "Helvetica-weight, tight kerning, no decorative elements" means something
-- Reference real brands, real fonts, real colors
-- Every direction should be actionable, not aspirational
-
----
-
-## Related Skills
-
-- **brand-strategy**: Full brand strategy this identity should be grounded in
-- **brand-voice**: Verbal identity to pair with visual identity
-- **brand-guidelines**: Full standards doc incorporating this identity
-- **brand-context**: Foundation context for all brand work
+Save: `python3 $BS/package.py save <package> identity --date …`.

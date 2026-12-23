@@ -1,24 +1,26 @@
 #!/usr/bin/env bash
 # brand.sh — scaffold and index brand packages. Dependency-free (no YAML library).
-# See references/brand-package-spec.md.
+# See ../../brand/references/brand-package-spec.md.
 #
 #   brand.sh init --name "Cofoundy" [--slug cofoundy] [--one-liner "…"] [--out DIR]
-#                 [--date YYYY-MM-DD] [--register brands/registry.yaml]
+#                 [--date YYYY-MM-DD] [--lang es,en] [--register brands/registry.yaml]
 #   brand.sh list [--registry brands/registry.yaml]
 #   brand.sh set  --package DIR --key one_liner --value "…"
 set -euo pipefail
 
-slugify() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g'; }
+# Accents become their letter (Panadería -> panaderia). One rule each, so it works in any locale.
+slugify() { printf '%s' "$1" | sed 's/á/a/g;s/à/a/g;s/ä/a/g;s/â/a/g;s/ã/a/g;s/Á/a/g;s/À/a/g;s/Ä/a/g;s/Â/a/g;s/Ã/a/g;s/é/e/g;s/è/e/g;s/ë/e/g;s/ê/e/g;s/É/e/g;s/È/e/g;s/Ë/e/g;s/Ê/e/g;s/í/i/g;s/ì/i/g;s/ï/i/g;s/î/i/g;s/Í/i/g;s/Ì/i/g;s/Ï/i/g;s/Î/i/g;s/ó/o/g;s/ò/o/g;s/ö/o/g;s/ô/o/g;s/õ/o/g;s/Ó/o/g;s/Ò/o/g;s/Ö/o/g;s/Ô/o/g;s/Õ/o/g;s/ú/u/g;s/ù/u/g;s/ü/u/g;s/û/u/g;s/Ú/u/g;s/Ù/u/g;s/Ü/u/g;s/Û/u/g;s/ñ/n/g;s/Ñ/n/g;s/ç/c/g;s/Ç/c/g' | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g'; }
 err() { echo "brand.sh: $*" >&2; exit 1; }
 
 cmd="${1:-}"; shift || true
-name=""; slug=""; oneliner=""; out=""; date=""; registry=""; package=""; key=""; value=""
+name=""; slug=""; oneliner=""; out=""; date=""; lang="en"; registry=""; package=""; key=""; value=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --name) name="$2"; shift 2;;
     --slug) slug="$2"; shift 2;;
     --one-liner) oneliner="$2"; shift 2;;
     --out) out="$2"; shift 2;;
+    --lang) lang="$2"; shift 2;;
     --date) date="$2"; shift 2;;
     --register|--registry) registry="$2"; shift 2;;
     --package) package="$2"; shift 2;;
@@ -47,7 +49,7 @@ case "$cmd" in
       echo "status: draft"
       echo "stage: \"\""
       echo "industry: \"\""
-      echo "languages: [en]"
+      echo "languages: [$lang]"
       echo "links:"
       echo "  domain: \"\""
       echo "  repo: \"\""
@@ -55,7 +57,8 @@ case "$cmd" in
       echo "updated: $date"
       echo "version: 1"
       echo "artifacts:"
-      for a in context naming strategy architecture identity voice messaging positioning story guidelines audit; do
+      for a in context project research audience competitors positioning strategy brief architecture naming voice \
+               messaging story concepts logo identity applications guidelines legal rights delivery launch measurement audit rebrand mod; do
         echo "  $a: false"
       done
     } > "$out/brand.yaml"

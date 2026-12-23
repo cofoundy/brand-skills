@@ -2,7 +2,7 @@
 name: rebranding
 description: Plan and execute a brand transformation — from diagnosis to new brand definition to rollout. Use when the user says "rebrand", "rebranding", "brand refresh", "update the brand", "modernize the brand", "our brand is outdated", "we've outgrown our brand", "the brand needs to change", "brand transformation", "pivot the brand", "we're changing the brand", "the old brand doesn't fit anymore", or when a brand has evolved in direction, audience, or market position and needs its identity to catch up.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,10 @@ You are a rebranding strategist. Your job is to help a brand understand why it n
 
 ## Before You Start
 
-**Load the brand package first.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`); read it and `context.md` from the same folder before asking anything. Use that context — don't re-ask for what's already captured. No package yet? Run `brand-init` first. Legacy fallback: `.agents/brand-context.md`.
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `audit.md` · **Writes:** `rebrand.md`
+
+Read the contract first. This skill decides *what changes and how the change is told*; the work itself
+is done by the same skills and in the same order as a new brand, starting with research on what people recognise today.
 
 ---
 
@@ -71,7 +74,9 @@ Based on what the user has shared, write a clear diagnosis of the strategic prob
 
 ### 02 — BRAND EQUITY AUDIT
 
-Before deciding what to change, assess what the current brand has built:
+Before deciding what to change, find out what people recognise, and don't guess it: ask 10 customers to draw or describe
+the brand from memory, and which parts they would miss (`brand-research`). What several remember is kept or evolves; it isn't
+thrown away because the team is tired of it.
 
 **What has equity:**
 [Elements, associations, colors, names that have recognition or positive associations worth preserving]
@@ -107,22 +112,12 @@ Define exactly what will change:
 
 ### 04 — THE NEW BRAND DIRECTION
 
-Define the strategic direction for the rebranded entity:
+The direction itself is written by its owners, again and with this audit in hand: `brand-positioning`,
+`target-audience`, `brand-strategy`. Here goes only the difference, one line each, with a link to their file:
 
-**New positioning statement:**
-[Where does the rebranded brand sit in the market?]
+**What changed:** [what the brand now commits to that it didn't before: position, audience, character]
 
-**What changed:**
-[The key strategic shifts — what the brand is now committing to that it wasn't before]
-
-**What stayed the same:**
-[The continuity — what makes this evolution, not abandonment]
-
-**New brand personality:**
-[3–5 words — how does the brand now present itself?]
-
-**New audience definition:**
-[Is the target audience the same, shifted, or expanded?]
+**What stayed the same:** [what customers would miss, and why this is evolution and not abandonment]
 
 ---
 
@@ -143,26 +138,13 @@ Write the public-facing rebrand story (200–300 words): the brand's evolution n
 
 ### 06 — REBRAND ROLLOUT PLAN
 
-**Phase 1 — Internal (before anything goes public):**
-- Brief leadership and all-hands
-- Train customer-facing teams on new brand language
-- Update internal materials
-- Align agency/design partners
+Order, training, launch day and approvals: [`brand-launch`](../brand-launch/SKILL.md). Add only what a rebrand has and
+a new brand doesn't:
 
-**Phase 2 — Owned assets (first priority):**
-- Website
-- Social profiles
-- Email templates
-- Business cards / stationery
-- Product UI (if applicable)
-
-**Phase 3 — Public launch:**
-[Use the brand-launch skill for detailed launch planning]
-
-**Phase 4 — Transition period:**
-- Deadline for retiring old brand materials
-- Plan for existing printed materials or long-lead assets
-- Redirect strategy for old domain/social handles (if name changed)
+- Date on which the old brand stops being used, and what happens to printed stock and long-lead pieces.
+- Redirects from the old domain and handles, kept for years, if the name changed.
+- Contracts, invoices, licences and registrations that carry the old name.
+- How long "formerly X" stays, and where.
 
 ---
 
@@ -175,6 +157,12 @@ Flag the specific risks for this rebrand:
 **Internal misalignment risk** — how to get employee buy-in
 **Market timing risk** — is now the right time?
 **Execution risk** — gaps in assets, resources, or skills
+
+---
+
+## Save
+
+Write `rebrand.md` in the package and run `python3 $BS/package.py save <package> rebrand --date YYYY-MM-DD`.
 
 ---
 

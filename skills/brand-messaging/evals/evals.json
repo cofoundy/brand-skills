@@ -1,0 +1,28 @@
+{
+  "skill_name": "brand-messaging",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Give us taglines for a payroll tool for restaurants.",
+      "expected_output": "Takes positioning and voice first, offers 4-5 options with reasons, recommends one, checks that nobody uses it.",
+      "assertions": [
+        "Grounds options in positioning",
+        "Recommends one",
+        "Checks existing slogans in the category",
+        "Claims carry proof or are not published"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "What should our homepage say first?",
+      "expected_output": "Core message, headline and proof, with specific claims.",
+      "assertions": [
+        "States who, what and outcome",
+        "Avoids hollow adjectives",
+        "Uses proof with source"
+      ],
+      "files": []
+    }
+  ]
+}

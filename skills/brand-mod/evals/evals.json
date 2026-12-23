@@ -1,0 +1,27 @@
+{
+  "skill_name": "brand-mod",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Brand our Claude Code with our colors.",
+      "expected_output": "Confirms Claude Code, writes mod.json, shows the preview and waits for approval.",
+      "assertions": [
+        "Confirms the team uses Claude Code",
+        "Shows preview.html before shipping",
+        "Uses words the team really says",
+        "Does not install before approval"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Can I use this spinner in Cursor?",
+      "expected_output": "Says that it can't and why.",
+      "assertions": [
+        "Says mods are for Claude Code only",
+        "Does not generate files"
+      ],
+      "files": []
+    }
+  ]
+}

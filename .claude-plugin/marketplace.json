@@ -5,30 +5,39 @@
     "url": "https://cofoundy.dev"
   },
   "metadata": {
-    "description": "Open-source brand skills that turn an idea into a real brand — name, identity, voice & brand book — without leaving your AI agent. Works in Claude Code, Cursor & 70+ agents.",
-    "version": "0.5.2"
+    "description": "Open-source brand skills — research, strategy, name, logo, visual system, brand book, delivery & launch — without leaving your AI agent. Works in Claude Code, Cursor & 70+ agents.",
+    "version": "0.6.0"
   },
   "plugins": [
     {
       "name": "brand-skills",
-      "description": "16 brand skills behind one entry point (`brand`, the only one the agent sees until it routes) with a persistence layer: brand-init builds a structured, queryable brand package (brand.yaml + folder) every other skill reads and writes into — metaphor-driven naming, brand context, strategy, architecture, identity, voice, story, positioning, messaging, target audience, competitor branding, guidelines (brand book), audit, rebranding, and brand-mod (your brand inside Claude Code). Brand creation only — no go-to-market.",
+      "description": "26 brand skills behind one entry point (`brand`, the only one the agent sees until it routes) and one brand package on disk: client project, research with sources, audience, competitors, positioning map, strategy and creative brief, naming, trademark and licences, voice, messaging, story, moodboards and comparable concepts, logo construction and kit, visual system, applications and print files, drawn brand book, checked delivery, launch, measurement, audit, rebranding, and brand-mod (your brand inside Claude Code). Tools run on the Python standard library. No go-to-market.",
       "source": "./",
       "strict": true,
       "skills": [
         "./skills/brand",
         "./skills/brand-init",
-        "./skills/naming",
+        "./skills/brand-project",
         "./skills/brand-context",
-        "./skills/brand-strategy",
-        "./skills/brand-architecture",
-        "./skills/brand-positioning",
+        "./skills/brand-research",
         "./skills/target-audience",
         "./skills/competitor-branding",
-        "./skills/brand-identity",
+        "./skills/brand-positioning",
+        "./skills/brand-strategy",
+        "./skills/brand-architecture",
+        "./skills/naming",
+        "./skills/brand-legal",
         "./skills/brand-voice",
         "./skills/brand-messaging",
         "./skills/brand-story",
+        "./skills/brand-concepts",
+        "./skills/brand-logo",
+        "./skills/brand-identity",
+        "./skills/brand-applications",
         "./skills/brand-guidelines",
+        "./skills/brand-delivery",
+        "./skills/brand-launch",
+        "./skills/brand-measurement",
         "./skills/brand-audit",
         "./skills/rebranding",
         "./skills/brand-mod"

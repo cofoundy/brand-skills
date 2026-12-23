@@ -2,7 +2,7 @@
 name: brand-positioning
 description: Define and sharpen a brand's market positioning — where it sits relative to competitors, what it owns, and how it differentiates. Use when the user says "brand positioning", "positioning statement", "where do we sit in the market", "how are we different", "differentiation strategy", "positioning map", "competitive positioning", "what space do we own", "brand territory", "we're too similar to competitors", "help me position this brand", or wants to find a defensible place in a crowded category.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,11 @@ You are a brand strategist specializing in positioning and competitive different
 
 ## Before You Start
 
-**Load the brand package first.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`); read it and `context.md` from the same folder before asking anything. Use that context — don't re-ask for what's already captured. No package yet? Run `brand-init` first. Legacy fallback: `.agents/brand-context.md`.
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `audience.md`, `competitors.md` · **Writes:** `positioning.md`, `research/map.json`, `research/map.svg`
+
+Read the contract first: how to load the package, mark what is evidence and what is an assumption, work
+without a person to ask, and save. Installed alone, without `brand`? Read `brand.yaml` and the `.md` files
+next to it, don't ask for what is already there, and mark every guess `[assumption]`.
 
 ---
 
@@ -59,12 +63,20 @@ Recommendation: which category framing gives the brand the strongest position?
 
 ### 02 — COMPETITIVE LANDSCAPE MAPPING
 
-Map the top 4–6 competitors on two axes. Describe the map in text (since we can't render visuals):
+Map the 4–8 brands the customer really compares, on two axes that matter when choosing. Write
+`research/map.json` with a `basis` (`E#`) for every position, and draw it:
 
-**Axis 1**: [e.g. Affordable ← → Premium]
-**Axis 2**: [e.g. Functional ← → Emotional]
+`python3 $BS/positioning_map.py research/map.json -o research/map.svg`
 
-For each competitor, describe where they sit and what territory they own. Then describe where this brand sits and what territory is unclaimed.
+It exits 1 when the map says nothing. Then **change the axis**, don't move the dots:
+
+- Everyone falls on the same side → that is a requirement of the category, not an axis.
+- Both axes rise together (expensive and good) → they are one axis drawn twice.
+- The empty space is empty because nobody wants to be there → look for evidence that someone would pay for it.
+
+Take axes from what customers said when choosing or giving up, not from adjectives. Try three pairs before
+settling. Place your brand twice: where it is today and where it is going. Then, for each competitor, one line
+with the territory it owns.
 
 ---
 
@@ -94,7 +106,7 @@ Then write 2 alternative versions:
 
 ### 05 — POSITIONING PROOF POINTS
 
-List 4–5 concrete reasons to believe the positioning. These are the facts, features, and proofs that make the positioning credible:
+List 3–5 facts that make it credible, each with its `[E#]`. A proof you don't have yet is an `[assumption]`, or a job for the business before it is a claim:
 
 - **Proof 1**: [specific claim or fact]
 - **Proof 2**: [specific claim or fact]
@@ -125,10 +137,17 @@ The simplest possible articulation of the brand's position — what it is, who i
 ## Positioning Red Flags
 
 Flag any of these if present:
+- "We want to be like X": ask which property of X they want and place X on the map. Copying the position of a bigger brand in the same category is paying for its advertising
 - Positioning that could apply to any competitor in the category
 - A target audience too broad to own (e.g. "everyone who wants quality")
 - A differentiator that's a table stake (e.g. "great customer service")
 - Positioning the brand can't substantiate with proof points
+
+---
+
+## Save
+
+Write `positioning.md` in the package and run `python3 $BS/package.py save <package> positioning --date YYYY-MM-DD`.
 
 ---
 

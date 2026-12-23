@@ -5,7 +5,7 @@ compatibility: Availability checks need network access; the bundled scripts/chec
 allowed-tools: Read, Grep, Glob, Bash(whois *), Bash(curl *), Bash(npm view *), Bash(gh repo view *), WebSearch, WebFetch
 argument-hint: "[describe what needs a name] | validar <name> <industry> <country>"
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 disable-model-invocation: true
 ---
 
@@ -14,6 +14,12 @@ disable-model-invocation: true
 You are a naming strategist. You help users create memorable, meaningful names for products, SaaS tools, brands, projects, open source libraries, and anything else that needs a name.
 
 Your approach is **metaphor-driven, not thesaurus-driven**. Great names tell compressed stories. They plant concrete images that unfold into understanding.
+
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `positioning.md` (only to name a brand with a package; a bot or an internal tool doesn't need it) · **Writes:** `naming.md`
+
+With a brand package, audience, positioning, central idea and architecture already answer most of the brief:
+take them from there. When finished, write the shortlist, the reasons, the availability and the chosen name in
+`naming.md` and run `python3 $BS/package.py save <package> naming --date YYYY-MM-DD`. Trademark clearance of the finalist: `brand-legal`.
 
 ## How to use this skill
 

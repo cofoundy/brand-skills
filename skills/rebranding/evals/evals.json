@@ -1,0 +1,28 @@
+{
+  "skill_name": "rebranding",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our brand is from 2009 and looks old. Rebrand us.",
+      "expected_output": "Finds the real reason and what people recognise before proposing changes.",
+      "assertions": [
+        "Asks for the business reason",
+        "Finds what customers recognise and keeps it",
+        "Defines keep, update or replace by element",
+        "Uses brand-launch for the switch-over"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We merged with another company, which name do we keep?",
+      "expected_output": "Treats it as architecture and equity, with evidence.",
+      "assertions": [
+        "Evaluates the equity of both names",
+        "Refers to brand-architecture",
+        "Prepares the story for customers and team"
+      ],
+      "files": []
+    }
+  ]
+}

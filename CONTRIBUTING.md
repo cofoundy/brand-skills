@@ -8,15 +8,21 @@ better frameworks, more languages — are welcome.
 1. **Public-only dependencies.** Every skill must run for anyone with just an LLM key. Never add a
    dependency on a private API key, paid service credential, or proprietary infrastructure. Such
    integrations belong in a downstream private layer, not here.
-2. **Brand genesis, not GTM.** v0 scope is creating a brand (naming → identity → voice → brand
-   book). Go-to-market skills (ads, channels, growth) are out of scope for now — open an issue to
-   discuss before adding.
+2. **Brands, not GTM.** Scope is creating, delivering and looking after a brand. Go-to-market skills (ads,
+   channels, growth) are out — open an issue to discuss before adding.
 3. **Skill shape.** Each skill is `skills/<name>/SKILL.md` with `name:` and `description:`
-   frontmatter. Reference files live alongside it. Keep `SKILL.md` lean; push detail into
-   references loaded on demand.
-4. **Localization.** When adding examples, prefer covering both English and Spanish/LATAM. See
-   `references/localization-es-latam.md`.
-5. **Attribution.** If you adapt third-party MIT content, preserve its notice in `NOTICE`.
+   frontmatter, `disable-model-invocation: true`, and a **Contract · Needs · Writes** line. What it writes is an
+   artifact in `ARTIFACTS` (`skills/brand/scripts/package.py`), which also holds the order. Keep `SKILL.md` lean; push detail
+   into references loaded on demand. Rules shared by all live once, in `skills/brand/references/contract.md`.
+4. **Nothing outside `skills/`.** `npx skills` copies only those folders: shared scripts and references go in
+   `skills/brand/`.
+5. **Scripts** use the Python standard library (3.9+). Heavier ones declare their dependencies inline (PEP 723) and run with
+   `uv run`. If a program is missing, say which one and finish the rest. Each script has a test on the fictional brand in
+   `skills/brand/examples/quilla`. No real clients in examples.
+6. **Evals.** Every skill has `evals/evals.json` with at least two cases and checkable assertions.
+7. **Localization.** When adding examples, prefer covering both English and Spanish/LATAM. See
+   `skills/brand/references/localization-es-latam.md`.
+8. **Attribution.** If you adapt third-party MIT content, preserve its notice in `NOTICE`.
 
 ## Adding a language file
 
@@ -44,7 +50,7 @@ naming files (not instead of them).
 ## Before opening a PR
 
 ```bash
-bash scripts/validate-skills.sh
+bash scripts/validate-skills.sh   # frontmatter, manifest and tests/
 ```
 
-Add your skill to `.claude-plugin/marketplace.json` and the README skills table.
+Add your skill to `.claude-plugin/marketplace.json`, the README table and the router (`skills/brand/SKILL.md`).

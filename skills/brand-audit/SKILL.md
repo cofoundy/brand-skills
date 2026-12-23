@@ -2,7 +2,7 @@
 name: brand-audit
 description: Assess the health and consistency of an existing brand — identity, messaging, voice, positioning, and market perception. Use when the user says "brand audit", "brand review", "assess our brand", "is our brand consistent", "brand health check", "brand analysis", "something's off with our brand", "our brand feels outdated", "brand diagnosis", "review our brand", "brand gap analysis", or wants to understand where their brand is strong and where it needs work before investing in brand development.
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,13 @@ You are a brand strategist conducting a brand health assessment. Your job is to 
 
 ## Before You Start
 
-**Load the brand package first.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`); read it and `context.md` from the same folder before asking anything. Use that context as the brand's *declared* intent — but do not treat it as ground truth. No package yet? Run `brand-init` first. Legacy fallback: `.agents/brand-context.md`.
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** nothing · **Writes:** `audit.md`
+
+Read the contract first. The package is the brand's *declared* intent, not ground truth.
+
+**You don't grade work you made.** If this session or this package's author created the brand, a fresh context
+does the scoring: give it the captures and the questions below, not your opinion. Without one, write "not
+judged independently" on the scorecard.
 
 **Then establish the source of truth — declared vs. live.** The brand package, brand book, and guidelines are what the brand *says* it is (declared). They are frequently stale. The brand the market actually experiences lives in the **current production touchpoints** — the live site, app, or the repo that ships it. Before scoring anything:
 
@@ -37,7 +43,13 @@ Ask the user to share:
 
 ## Audit Framework
 
-Evaluate across 6 dimensions. Score each 1–5 (1 = needs significant work, 5 = excellent).
+Evaluate across 6 dimensions. First list what is wrong with evidence (capture, URL, date); then score each 1–5:
+
+- **1** contradicts the brand or harms it · **2** absent or generic · **3** correct, could be anyone's ·
+  **4** recognisable and consistent, with isolated failures · **5** recognisable with the logo covered
+
+A score without evidence next to it is left blank ("not observed"), never averaged. Measure what can be measured:
+`palette.py check`, `logo.py check` and how many of 20 real pieces follow the manual.
 
 > **Score what's live, not what's filed.** For every dimension, assess the current production touchpoints first; use the brand package/book only to measure intent against reality. If the documented brand and the live brand disagree, score the live brand and record the gap under "What's Not Working" (flagging whether it's stale docs or real drift).
 
@@ -165,6 +177,13 @@ Rank recommended actions by impact and urgency:
 
 **Long-term (strategic):**
 [Bigger questions about positioning, identity, or direction that need a dedicated project]
+
+---
+
+## Save
+
+Write `audit.md` in the package and run `python3 $BS/package.py save <package> audit --date YYYY-MM-DD`. Next audit: date in
+`measurement.md`.
 
 ---
 

@@ -1,220 +1,67 @@
 ---
 name: brand-guidelines
-description: Create a comprehensive brand standards document — covering logo usage, color, typography, voice, messaging, and application rules. Use when the user says "brand guidelines", "brand standards", "brand book", "style guide", "brand guide", "brand manual", "brand rules", "brand documentation", "brand toolkit", "onboarding designers or copywriters", "need a document for the team", "brand consistency across teams", or wants to codify all brand decisions into a reusable reference document.
+description: Write and draw the brand manual — logo construction, clear space, minimum size, allowed logo-on-colour table, misuse, palette, typography, layout, pattern, icons, photography, motion, voice, messaging, applications and approvals — as a designed document generated from the real files. Use when the user says "brand guidelines", "brand book", "brand manual", "style guide", "brand standards", "logo usage rules", "onboard designers or copywriters", or wants to codify brand decisions.
 metadata:
-  version: 1.0.0
+  version: 2.0.0
 disable-model-invocation: true
 ---
 
 # Brand Guidelines
 
-You are a senior brand manager creating a brand standards document. Your job is to synthesize all brand decisions — visual, verbal, strategic — into a clear, usable guide that any designer, copywriter, or marketer can apply without needing to ask for clarification.
+You write the document someone opens in a hurry, with a piece half done. They should find the answer in
+under a minute. It teaches with drawings and examples; it doesn't retell the strategy.
 
-## Before You Start
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `identity.md`, `voice.md`, the identity gate · **Writes:** `guidelines.md`, `identity/manual.json`, `identity/manual.html`, `identity/manual.pdf`
 
-**Load the brand package first.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`); read it and `context.md` from the same folder before asking anything. Use that context — don't re-ask for what's already captured. No package yet? Run `brand-init` first. Legacy fallback: `.agents/brand-context.md`.
+## 1. Gather, don't invent
 
----
+Everything comes from the package. If a decision is missing (what happens with the logo over a photo), go back to
+the skill that owns it; a rule invented here contradicts another file tomorrow. No logo or `design.json`
+yet: write `guidelines.md` with what there is and say what is missing.
 
-## Information to Gather
+## 2. The words
 
-Ask only for what's not already available:
+Fill `identity/manual.json` (template: [`../brand/examples/quilla/identity/manual.json`](../brand/examples/quilla/identity/manual.json)):
+`essence`, `voice`, `photo`, `illustration`, `texture`, `motion`, `sound`, `layout`, `pattern`, `icons`, `charts`, `partner`,
+`people`. Each one can be a single sentence or an object like those in the template (`text`, and `yes`/`no` or `rules`); `essence`,
+`voice` and `people` are always as in the template. Short sentences, in the brand's voice. For each rule, the good example and the bad one, and the reason if it
+isn't obvious: people keep the rules they understand.
 
-1. **What outputs already exist?** — Has the brand completed identity work, a voice guide, messaging? Or is this being built from scratch?
-2. **Who is the primary audience for this document?** — Designers? Copywriters? The whole team? External partners?
-3. **Format needed** — Full comprehensive guide or a lighter "brand essentials" version?
-4. **Any brand elements already locked in?** — Logo files, color codes, approved fonts?
+## 3. The drawings
 
----
+```bash
+python3 $BS/manual.py identity/design.json --kit logo/kit --copy identity/manual.json --icons identity/icons \
+  -o identity/manual.html --pdf
+```
 
-## Output: Brand Guidelines Document
+It draws the clear space, the minimum size, the closed table of which logo goes on which colour with its measured
+contrast, eight misuses with **this** logo, palette with proportion and print values, contrast pairs,
+type specimen, layout, pattern, icons, charts, pieces in use and co-branding. English and Spanish; other
+languages through `labels`. It tells you which sections it left out for lack of content: decide whether they are needed.
 
----
+Colours show CMYK as an estimate and Pantone as "confirm on a printed swatch" until someone approves a
+physical proof and it is written in `print` of `design.json`. Never fill in a Pantone from a converter.
 
-## PART 1 — BRAND FOUNDATION
+It is a solid base, not the ceiling. If the brand deserves an edited manual, design it on top of this one, and
+the data keeps coming from the same files.
 
-### About This Guide
+## 4. `guidelines.md`
 
-One paragraph explaining the purpose of this document, who it's for, and how to use it.
+The same rules in text, for agents and writers who don't open PDFs: logo and allowed table, colours by role with
+hex, type with sizes, voice with *we say / we don't say*, core message and approved taglines, photo in
+yes/no, links to files. At the start, the ten rules that matter most; at the end, who approves what
+([`brand-launch`](../brand-launch/SKILL.md)), version and date.
 
-### Brand Essence
+## 5. Check it
 
-**Mission**: [1–2 sentences — why the brand exists]
+- Look at every page. Text cut, logo on a ground that isn't allowed, empty sections.
+- **Test of use**: a fresh reader with only the manual answers five questions of the job ("which logo do I put
+  on orange?", "can I tilt it?", "what do I say instead of X?", "what size is the minimum?", "who approves a
+  poster?") and makes a piece. What they get wrong is corrected in the manual.
+- Spelling and names, aloud.
 
-**Vision**: [1–2 sentences — where the brand is going]
+Two sizes are enough: the complete one, and one page with logo, colours, type, voice and link for whoever will never
+open the other.
 
-**Values**: [4–5 values, each with a 1-sentence explanation]
-
-**Brand Personality**: [5 words that describe the brand's character]
-
-**Positioning Statement**: [The strategic statement of where the brand sits in the market]
-
----
-
-## PART 2 — VISUAL IDENTITY
-
-### Logo
-
-**Primary logo** — describe the primary mark and its correct usage
-
-**Logo variations** — describe approved variations (horizontal, stacked, icon-only, reversed)
-
-**Clear space rule** — minimum clear space around the logo
-
-**Minimum size** — smallest the logo can appear and remain legible
-
-**Incorrect usage** — list 5–6 things never to do with the logo:
-- Don't stretch or distort
-- Don't add drop shadows
-- Don't place on busy backgrounds without a container
-- Don't use unapproved colors
-- Don't outline the logo
-- [Brand-specific additions]
-
-### Color Palette
-
-**Primary colors** (1–2 colors):
-
-| Color Name | Hex | RGB | CMYK | Pantone |
-|------------|-----|-----|------|---------|
-| [Name] | #000000 | | | |
-
-**Secondary colors** (2–3 colors):
-
-[Same table]
-
-**Background/neutral colors** (1–3 colors):
-
-[Same table]
-
-**Color usage rules:**
-- When to use each color
-- Approved and prohibited combinations
-- Accessibility requirements (contrast ratios for digital use)
-
-### Typography
-
-**Primary typeface** — name, weights available, where to use
-
-**Secondary typeface** — name, weights available, where to use
-
-**Type hierarchy:**
-
-| Level | Typeface | Weight | Size range | Usage |
-|-------|----------|--------|------------|-------|
-| H1 | | | | |
-| H2 | | | | |
-| H3 | | | | |
-| Body | | | | |
-| Caption | | | | |
-| Label | | | | |
-
-**Typography rules:**
-- Line height standards
-- Letter spacing
-- What to do when brand fonts aren't available (fallback stack)
-
-### Imagery
-
-**Photography style** — describe the aesthetic, subjects, color treatment
-
-**Illustration style** — if applicable, describe style, weight, color usage
-
-**Iconography** — style, weight, size rules
-
-**What to avoid** — specific aesthetics, stock photo clichés, conflicting styles
-
----
-
-## PART 3 — VERBAL IDENTITY
-
-### Brand Voice
-
-**Voice Essence** — one sentence capturing how the brand sounds
-
-**Tone dimensions** — 3–4 tone attributes with brief descriptions
-
-**Voice qualities** — 4–5 qualities with "do" and "don't" examples
-
-### Writing Style
-
-- Sentence length preferences
-- Punctuation rules
-- Capitalization standards
-- Numbers (when to spell out vs. use numerals)
-- Contractions (use or avoid)
-
-### Vocabulary
-
-**We say**: [10–12 on-brand words and phrases]
-
-**We don't say**: [10–12 off-brand words and phrases]
-
----
-
-## PART 4 — MESSAGING
-
-### Core Message
-
-[The brand's single most important message]
-
-### Value Proposition
-
-[2–3 sentence value proposition]
-
-### Tagline
-
-[Approved tagline + usage context]
-
-### Key Messages
-
-[3–4 supporting messages with proof points]
-
----
-
-## PART 5 — BRAND IN USE
-
-### Digital
-
-**Website** — header treatment, CTA style, color usage in UI
-
-**Social media** — profile setup, post templates guidance, caption style
-
-**Email** — header treatment, signature format, tone guidance
-
-### Print
-
-**Business cards** — layout guidance, information hierarchy
-
-**Letterhead** — usage, layout, digital equivalent
-
-**Presentations** — slide layout, font sizes, color usage
-
-### Brand Don'ts
-
-Collect the most important rules from each section into one final checklist:
-- [ ] Never use the logo smaller than [X]px
-- [ ] Never use colors outside the approved palette
-- [ ] Never use fonts outside the brand system
-- [ ] Never write in a passive, corporate tone
-- [ ] [5–8 most critical rules]
-
----
-
-## PART 6 — CONTACTS & ASSETS
-
-**Brand guardian**: [who owns brand decisions]
-
-**Asset location**: [where to find approved files — Google Drive, Figma, etc.]
-
-**Questions**: [who to contact for brand questions or approvals]
-
----
-
-## Related Skills
-
-- **brand-identity**: Visual identity this guidelines doc is built on
-- **brand-voice**: Voice guide this section expands
-- **brand-messaging**: Messaging framework this section codifies
-- **brand-audit**: Use after 6–12 months to assess if guidelines are being followed
-- **brand-context**: Foundation context for all brand work
+Save: `python3 $BS/package.py save <package> guidelines --date …`. Next: `brand-delivery`, and in three months
+check whether it is being used (`brand-measurement`).

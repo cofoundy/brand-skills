@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Validate that every skill has a SKILL.md with `name:` and `description:` frontmatter,
-# and that every skill listed in the marketplace manifest exists on disk (and vice versa).
+# that every skill listed in the marketplace manifest exists on disk (and vice versa), and run tests/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -60,5 +60,8 @@ for dir in skills/*/; do
   name="${dir#skills/}"; name="${name%/}"
   echo "$listed" | grep -qx "$name" || { echo "  ✗ skills/$name on disk but not in manifest"; fail=1; }
 done
+
+echo "→ Testing the tools and the promises of the repo"
+python3 -m unittest discover -s tests || fail=1
 
 [[ $fail -eq 0 ]] && echo "✓ all skills valid" || { echo "✗ validation failed"; exit 1; }

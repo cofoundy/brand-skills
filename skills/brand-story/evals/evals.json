@@ -1,0 +1,28 @@
+{
+  "skill_name": "brand-story",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write our About page. We started in 2019 because we wanted to help people.",
+      "expected_output": "Asks for the real moment instead of inventing a scene.",
+      "assertions": [
+        "Does not invent an anecdote",
+        "Asks for the specific origin moment or leaves a marked gap",
+        "Does not open with the founding year",
+        "Makes the customer the hero"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Here is a transcript of the founder telling how it began. Give me the short version.",
+      "expected_output": "150-200 words faithful to the transcript.",
+      "assertions": [
+        "Uses only facts from the transcript",
+        "150 to 200 words",
+        "Keeps the founder's phrases"
+      ],
+      "files": []
+    }
+  ]
+}

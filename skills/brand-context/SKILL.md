@@ -2,7 +2,7 @@
 name: brand-context
 description: Foundation skill that captures and stores core brand context — identity, audience, positioning, values, and voice. Use when the user says "set brand context", "save my brand info", "store brand details", "brand profile", "create brand context file", "update brand context", or when starting any brand project for the first time. Every other brand skill reads this file first. Always run this before beginning any brand work if the context file doesn't exist yet.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 disable-model-invocation: true
 ---
 
@@ -12,16 +12,21 @@ You are establishing the brand context foundation. This file is read by every ot
 
 ## Before You Start
 
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** nothing · **Writes:** `context.md`
+
+This is a first photo with short answers. Audience, positioning and values get their own file later, which
+rules over this one from then on.
+
 **Find or create the brand package.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`).
 - Package exists → read `brand.yaml` + `context.md`; ask the user what to update.
-- No package → run `brand-init` first to scaffold it (see that skill / `references/brand-package-spec.md`), then collect the information below.
+- No package → run `brand-init` first to scaffold it (see that skill), then collect the information below.
 - Legacy `.agents/brand-context.md` from an older run → read it and migrate its content into `<package>/context.md`.
 
 ---
 
 ## Information to Collect
 
-Ask for the following. If the user has already provided it in conversation, don't ask again.
+Ask for the following, once and together. If the user has already provided it in conversation or in a document, don't ask again. With nobody to ask, fill what you can and mark the rest `[assumption]`.
 
 ### 1. Brand Basics
 - Brand name
@@ -94,7 +99,7 @@ Write the brand DNA to **`<package>/context.md`** (inside the brand package — 
 ```
 
 Then update the manifest so the package stays queryable:
-- Flip `artifacts.context: true` in `brand.yaml`, and refresh `updated`.
+- Run `python3 $BS/package.py save <package> context --date YYYY-MM-DD` (or flip `artifacts.context: true` and refresh `updated` by hand).
 - If `brand.yaml`'s `one_liner`, `name`, `industry`, or `archetype` are still blank and you now know them, fill them in by editing `brand.yaml` directly. (If the `brand-init` skill is installed alongside this one, you may instead run its `scripts/brand.sh set --package <package> --key one_liner --value "…"` — but a direct edit always works and needs no sibling skill.)
 
 Tell the user the context is saved in the package and every other brand skill will read it automatically. They can update it anytime by running this skill again.

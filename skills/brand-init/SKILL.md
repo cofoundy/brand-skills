@@ -2,7 +2,7 @@
 name: brand-init
 description: Initialize a structured, versioned brand package (and optionally register it in a brand portfolio). Use when the user says "start a new brand", "create a brand", "set up a brand project", "new brand package", "init brand", "brand from scratch", or before any other brand work when no brand package exists yet. Creates brand.yaml + folder structure so every other brand skill reads and writes one coherent, queryable brand instead of regenerating from chat.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 You set up the **persistence layer** for a brand: a structured package on disk that every other
 brand skill reads first and writes into. A brand becomes a queryable artifact (`brand.yaml`), not
-ephemeral chat output. Full spec: [`../../references/brand-package-spec.md`](../../references/brand-package-spec.md).
+ephemeral chat output. Full spec: [`../brand/references/brand-package-spec.md`](../brand/references/brand-package-spec.md).
 
 ## When to run
 
@@ -24,7 +24,9 @@ If a package already exists, do NOT re-init — load it and continue with the re
 ### 1. Establish the essentials
 
 Ask only for what you need to scaffold (the deep capture happens in `brand-context`):
-- **Brand name** (required)
+- **Brand name**. No name yet? Use a working one that nobody could mistake for the final ("Bakery, name pending"). When `naming` ends,
+  change it: `brand.sh set --package <out> --key name --value "…"` and the same with `slug`.
+- **Languages**, first the one the brand speaks: `--lang es` or `--lang es,en`. Deliverables come out in the first.
 - **One-liner** — one sentence on what it is (the recall headline). If unknown yet, leave blank.
 - **Where it lives** — pick the mode:
   - `./brand/` — in-situ, you're branding the current project (default)
@@ -41,7 +43,7 @@ this skill's directory:
 # In Claude Code, ${CLAUDE_SKILL_DIR} expands to this skill's directory. In other
 # agents, resolve scripts/brand.sh relative to where this SKILL.md was loaded.
 bash ${CLAUDE_SKILL_DIR}/scripts/brand.sh init \
-  --name "Acme" --one-liner "…" --out brand --date "$(date +%F)" \
+  --name "Acme" --lang en --one-liner "…" --out brand --date "$(date +%F)" \
   --register brands/registry.yaml      # omit --register for a single in-situ brand
 ```
 
@@ -50,9 +52,8 @@ This creates `<out>/brand.yaml` + `<out>/assets/` and (if `--register`) upserts 
 
 ### 3. Hand off
 
-Tell the user the package is created and what's next: run **`brand-context`** to capture the brand
-DNA into `context.md`, then `naming` / `brand-strategy` / etc. — each writes into this package and
-flips its flag in `brand.yaml`.
+Run **`brand-context`** next. If the brand belongs to a client, `brand-project` before it. From there,
+`python3 $BS/package.py status <package>` (`$BS` = `../brand/scripts`) always says what can be done next.
 
 ## Querying the portfolio
 

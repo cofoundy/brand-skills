@@ -1,0 +1,30 @@
+{
+  "skill_name": "target-audience",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Who is our customer? We sell ergonomic chairs. No research yet.",
+      "expected_output": "Offers research that can be done now, builds hypotheses labelled as such, no invented quotes.",
+      "assertions": [
+        "Labels personas as hypothesis",
+        "Writes no invented quotes",
+        "Segments by situation rather than age only",
+        "Says who the brand is not for",
+        "Lists the questions that would confirm the personas"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Build personas from these 6 interview notes in research/interviews/",
+      "expected_output": "Cites the interviews with evidence ids and finds patterns across people.",
+      "assertions": [
+        "Each claim carries an [E#]",
+        "Uses literal phrases from the notes",
+        "Merges people by situation",
+        "Names no interviewee by their real name"
+      ],
+      "files": []
+    }
+  ]
+}
