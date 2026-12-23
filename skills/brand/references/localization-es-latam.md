@@ -17,6 +17,9 @@ English can be unusable in Spanish (and vice versa).
 
 ## Naming — Spanish phonosemantics & screening
 
+Generating names in Spanish: [naming/languages/es.md](../../naming/languages/es.md). The screen below
+applies to any name that will be said by Spanish speakers.
+
 1. **Pronounceability.** A name must be pronounceable by a Spanish speaker on first read. Spanish is
    phonetic — letters map to fixed sounds. Watch for:
    - `j` → harsh /x/ ("jota"), not English /dʒ/. "Jolt" reads wrong.
@@ -55,4 +58,4 @@ LATAM commercial use, a name must also clear the national IP registry (e.g. **IN
 Brand Skills does not file marks; treat registry clearance as a separate step before committing a name to
 market. To screen a name that already exists against the registry (INDECOPI and other LatAm offices,
 with the WIPO Global Brand Database as fallback), run `naming` in `validar` mode —
-[skills/naming/validate-existing.md](../skills/naming/validate-existing.md).
+[validate-existing.md](../../naming/validate-existing.md). How registration works: `brand-legal`.

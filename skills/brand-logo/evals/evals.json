@@ -1,0 +1,31 @@
+{
+  "skill_name": "brand-logo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a logo for Quilla, a kayak school for beginners.",
+      "expected_output": "Chooses the type with reasons, draws in vector, runs the checks, looks at the proof sheet, exports the kit.",
+      "assertions": [
+        "Justifies the logo type",
+        "Delivers clean SVG with symbol and wordmark groups",
+        "Runs logo.py check and sheet, and looks at the result",
+        "Shows it at 16 px and in one ink",
+        "Exports SVG, PDF, EPS and PNG with a list of allowed grounds",
+        "Keeps a master with live text and its recipe"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our printer asks for the logo in EPS and we only have a PNG.",
+      "expected_output": "Redraws in clean vector instead of auto-tracing blindly.",
+      "assertions": [
+        "Asks first for the original vector",
+        "Redraws with few nodes",
+        "Shows before and after",
+        "Runs logo.py check"
+      ],
+      "files": []
+    }
+  ]
+}

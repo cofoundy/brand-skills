@@ -1,0 +1,30 @@
+{
+  "skill_name": "brand-delivery",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Send the client everything.",
+      "expected_output": "Checks approval and payment, builds only the client's files, checks them and writes a readme.",
+      "assertions": [
+        "Checks the delivery gate before building",
+        "Excludes strategy, research and rejected concepts",
+        "Runs delivery.py build and check",
+        "Opens a random sample of files",
+        "Writes a readme in the client's language",
+        "Schedules the three-month review"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Change the accent colour in the files we delivered last month.",
+      "expected_output": "Creates a new version instead of replacing in silence.",
+      "assertions": [
+        "Creates a new version folder",
+        "Lists what changed since the previous one",
+        "Regenerates from design.json"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "skill_name": "brand-identity",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We chose concept B. Build the full visual system.",
+      "expected_output": "Generates palette, type, layout, pattern, icons, image direction, motion and charts from design.json.",
+      "assertions": [
+        "Runs palette.py check and fixes failures",
+        "Includes a dark set and tokens",
+        "Derives pattern and icons from the logo",
+        "Decides between photo and illustration with a reason",
+        "Includes a shot list",
+        "Includes sound only if the brand is heard"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I just need a design brief for my designer",
+      "expected_output": "Writes direction without pretending something was drawn.",
+      "assertions": [
+        "Delivers a brief a designer can execute",
+        "Rules are specific, not 'clean and modern'",
+        "States that nothing was drawn"
+      ],
+      "files": []
+    }
+  ]
+}

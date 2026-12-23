@@ -12,7 +12,11 @@ You are a customer research strategist. Your job is to build a clear, actionable
 
 ## Before You Start
 
-**Load the brand package first.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`); read it and `context.md` from the same folder before asking anything. Use that context — don't re-ask for what's already captured. No package yet? Run `brand-init` first. Legacy fallback: `.agents/brand-context.md`.
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `context.md`, `research.md` if it exists · **Writes:** `audience.md`
+
+Read the contract first: how to load the package, mark what is evidence and what is an assumption, work
+without a person to ask, and save. Installed alone, without `brand`? Read `brand.yaml` and the `.md` files
+next to it, don't ask for what is already there, and mark every guess `[assumption]`.
 
 ---
 
@@ -36,7 +40,7 @@ Ask only what's not in context:
 2. **Who is currently buying it?** — any data on existing customers?
 3. **Who is the intended primary customer?** — if no data yet, what's the hypothesis?
 4. **Are there multiple audience segments?** — or is this focused on one primary ICP?
-5. **Any customer research data?** — reviews, interviews, support tickets, NPS, survey results?
+5. **Any customer research data?** Reviews, interviews, support tickets, surveys. If there is none, run `brand-research` (reviews and forums can be done today, alone)
 6. **Brand positioning** — premium, accessible, niche?
 
 ---
@@ -84,13 +88,15 @@ Include:
 
 ### 03 — AUDIENCE PERSONAS
 
-Create 2–3 detailed personas. Each persona represents a real archetype of the target audience — not an average.
+One persona per situation that makes people buy differently; two or three at most, and one is the primary.
+Start from the situation, not from age. Built on interviews or reviews, it cites them. Built on nothing, its title says
+**hypothesis** and it carries the questions that would confirm it.
 
 For each persona:
 
 **[First Name], [Age] — [Job Title or Life Stage], [Location]**
 
-*"[First-person quote — what they would say about their situation, in their own words]"*
+*"[Something a real person said]"* `[E#]`: if nobody has said it yet, leave out the quote
 
 **Their World:**
 [2–3 sentences describing a day in their life, how this brand's category fits into it]
@@ -124,7 +130,7 @@ For each persona:
 What words and phrases does this audience use to describe:
 
 **Their problem:**
-[3–5 direct quotes or paraphrases from real customer language — reviews, forums, interviews]
+[3–5 literal phrases from reviews, forums or interviews, each with its `[E#]`]
 
 **Their desired outcome:**
 [3–5 phrases describing what success looks like to them]
@@ -158,6 +164,12 @@ Translate audience insights into brand and marketing direction:
 **Voice implications** — how should the brand communicate to resonate with this audience?
 
 **Product/experience implications** — what does this audience's profile suggest about how the brand should operate?
+
+---
+
+## Save
+
+Write `audience.md` in the package and run `python3 $BS/package.py save <package> audience --date YYYY-MM-DD`.
 
 ---
 

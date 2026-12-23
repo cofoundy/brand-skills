@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # brand.sh — scaffold and index brand packages. Dependency-free (no YAML library).
-# See references/brand-package-spec.md.
+# See ../../brand/references/brand-package-spec.md.
 #
 #   brand.sh init --name "Cofoundy" [--slug cofoundy] [--one-liner "…"] [--out DIR]
 #                 [--date YYYY-MM-DD] [--register brands/registry.yaml]
@@ -55,7 +55,8 @@ case "$cmd" in
       echo "updated: $date"
       echo "version: 1"
       echo "artifacts:"
-      for a in context naming strategy architecture identity voice messaging positioning story guidelines audit; do
+      for a in context project research audience competitors positioning strategy brief architecture naming voice \
+               messaging story concepts logo identity applications guidelines legal delivery launch measurement audit rebrand mod; do
         echo "  $a: false"
       done
     } > "$out/brand.yaml"

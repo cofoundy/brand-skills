@@ -1,0 +1,32 @@
+{
+  "skill_name": "brand-project",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "New client: a family bakery wants a rebrand, two brothers own it. Prepare the project.",
+      "expected_output": "Produces project.md with scope, exclusions, one decider, calendar backwards from a fixed date, gates, rounds and delivery tied to balance.",
+      "assertions": [
+        "Raises that two owners need a single decider",
+        "Lists what is not included",
+        "Defines gates with what is decided at each",
+        "Limits rounds and says what happens after",
+        "Ties editable files to the final payment",
+        "Does not invent prices"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The client says 'I don't like it, make it like Nike'. What do I answer?",
+      "expected_output": "Separates taste from fit, finds the piece that bothers, returns to the brief, turns 'like Nike' into a property.",
+      "assertions": [
+        "Gives a message ready to send",
+        "Asks what they feel or want people to say when they see Nike",
+        "Returns to the brief's criteria",
+        "Records it as a round",
+        "Does not start redrawing immediately"
+      ],
+      "files": []
+    }
+  ]
+}

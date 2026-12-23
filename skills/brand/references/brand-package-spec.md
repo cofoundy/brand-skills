@@ -4,7 +4,7 @@ This is the persistence layer. A brand is not ephemeral chat output — it is a 
 versioned, queryable package** on disk, indexed by a **registry**. Think `package.json` +
 `node_modules`, for a brand.
 
-Every skill reads the package *first* and writes its output *into* the package, so a brand
+Every skill reads the package *first* and writes its output *into* it, so a brand
 accumulates coherently across sessions instead of being regenerated from scratch each time.
 
 ---
@@ -15,21 +15,28 @@ A brand lives in one folder:
 
 ```
 <brand>/                 # ./brand/ (in-situ) · brands/<slug>/ (portfolio) · <product>/brand/ (in a product repo)
-  brand.yaml             # ← manifest: the queryable HEAD (name, one-liner, status, paths)
-  context.md             # brand DNA — identity, audience, positioning, values, voice (was .agents/brand-context.md)
-  naming.md              # naming rationale + finalists + chosen name
-  strategy.md
-  architecture.md        # brand architecture (standalone / sub-brand / branded-house / house-of-brands)
-  identity.md            # visual identity brief
-  voice.md
-  messaging.md
-  positioning.md
-  story.md
-  guidelines.md          # the brand book
-  audit.md
-  mod.json               # brand-mod config (colors, words, logos) → mod/<slug>-spinner/
-  assets/                # logo, palette, type, exports
+  brand.yaml             # ← manifest: the queryable HEAD (name, one-liner, status, artifacts)
+  context.md             # brand DNA: the short answers everything else expands
+  decisions.md           # who approved what, when and why (gates and rounds)
+  project.md             # scope, dates, who decides (client work)
+  research.md  audience.md  competitors.md  positioning.md
+  strategy.md  brief.md  architecture.md
+  naming.md  voice.md  messaging.md  story.md
+  concepts.md  logo.md  identity.md  applications.md  guidelines.md
+  legal.md  licenses.json  delivery.md  launch.md  measurement.md  audit.md  rebrand.md
+  mod.json               # brand-mod config → mod/<slug>-spinner/
+  research/              # evidence.json, captures/, interviews/, surveys/, map.json, map.svg
+  concepts/<slug>/       # one design.json + logo.svg per direction, and the comparison board
+  logo/                  # logo.svg (curves), master.* (live text), kit/ (generated)
+  identity/              # design.json, manual.json, manual.html/pdf, palette.json, tokens/,
+                         # pattern/, icons/, motion/, sound/, photos/, fonts/
+  applications/          # board.html, showcase.html, svg/, print/, templates/
+  delivery/v1.0/         # what the client receives: generated, never edited by hand
+  assets/                # material the client handed over
 ```
+
+The list of artifacts, the order between them and their gates live in one place:
+`ARTIFACTS` in [`../scripts/package.py`](../scripts/package.py).
 
 Skills create only the files they produce; the package grows over time. `brand.yaml` is always present.
 
@@ -52,19 +59,9 @@ links:
 created: 2026-06-16            # YYYY-MM-DD (pass in; scripts never read the clock)
 updated: 2026-06-16
 version: 1
-artifacts:                     # which package files exist (skills update this as they write)
+artifacts:                     # which package files exist; `package.py save` turns them on
   context: false
-  naming: false
-  strategy: false
-  architecture: false
-  identity: false
-  voice: false
-  messaging: false
-  positioning: false
-  story: false
-  guidelines: false
-  audit: false
-  mod: false
+  naming: false                # …one line per artifact, all false at the start
 ```
 
 ---
@@ -93,19 +90,9 @@ auto-memory. A file is more "brain" than memory: durable, queryable, diffable.
 
 ---
 
-## 3. Discovery contract (how every skill finds the brand)
+## 3. How skills use it
 
-Before doing any work, a skill loads the brand package:
-
-1. Look for `brand.yaml` in: `./`, then `./brand/`, then `brands/<slug>/` (if a slug is known/asked).
-2. Found → read `brand.yaml` (+ `context.md` and any sibling `*.md` relevant to the task). Use it; do
-   not re-ask for what's already captured.
-3. Not found → this is a new brand. Run `brand-init` (or `brand-context`) to create the package first.
-4. Legacy fallback: a bare `.agents/brand-context.md` from older runs — read it, and offer to migrate
-   it into a package via `brand-init`.
-
-After producing output, a skill writes its file into the package and flips the matching
-`artifacts.<x>: true` flag in `brand.yaml` (and refreshes `updated`).
+Loading, evidence, gates and saving are the same for every skill: [contract.md](contract.md).
 
 ---
 
@@ -117,6 +104,15 @@ After producing output, a skill writes its file into the package and flips the m
 brand.sh init  --name "Cofoundy" [--slug cofoundy] [--one-liner "…"] [--out DIR] [--date YYYY-MM-DD] [--register brands/registry.yaml]
 brand.sh list  [--registry brands/registry.yaml]      # slug · name · one-liner · path · status
 brand.sh set   --package DIR --key one_liner --value "…"   # update a brand.yaml scalar
+```
+
+`skills/brand/scripts/package.py` (Python standard library) keeps it honest:
+
+```bash
+package.py status   PKG [--date YYYY-MM-DD]
+package.py save     PKG ARTIFACT --date YYYY-MM-DD [--skip "why"]
+package.py decide   PKG GATE --by NAME --date YYYY-MM-DD --what "…" [--why "…"] [--status approved|changes|assumed]
+package.py evidence PKG
 ```
 
 `init` scaffolds the package + `brand.yaml` + `assets/` and (optionally) upserts the registry.

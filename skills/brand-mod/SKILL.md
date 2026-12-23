@@ -16,6 +16,8 @@ approval, then generate**.
 
 ## Before You Start
 
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `identity.md`, `voice.md` · **Writes:** `mod.json`, `mod/`
+
 **Load the brand package first.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`);
 read it, `identity.md` (palette) and `voice.md` (vocabulary) from the same folder. No package yet?
 Run `brand-init`, then `brand-identity` and `brand-voice`. You need at least a primary color and an
@@ -44,7 +46,7 @@ Claude Code plugins; they don't run in Cursor, claude.ai chat, or other agents. 
 4. **Approval gate:** the owner approves the preview or asks for changes. Changes go into `mod.json`
    and you regenerate. Never edit `hooks/brand.ts` by hand, and never install or ship before approval.
 5. **Ship:** the generated folder goes into a repo. Its README carries the install steps and the
-   `/<slug>-spinner on|off` command. Set `artifacts.mod: true` in `brand.yaml`.
+   `/<slug>-spinner on|off` command. Save: `python3 $BS/package.py save <package> mod --date YYYY-MM-DD`.
 
 ## Words
 

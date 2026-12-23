@@ -1,0 +1,28 @@
+{
+  "skill_name": "brand-context",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here is our pitch deck text: we do payroll for restaurants in Peru, 40 clients, competitor is a big ERP. Save our brand context.",
+      "expected_output": "Extracts what is there, asks once for what is missing, writes context.md and saves it.",
+      "assertions": [
+        "Does not ask for facts already in the text",
+        "Asks the missing questions together, once",
+        "Writes context.md in the package",
+        "Saves with package.py save context"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "(autonomous run, nobody to answer) Create the brand context from README.md",
+      "expected_output": "Fills what the document says and marks the rest as assumptions without stopping.",
+      "assertions": [
+        "Does not stop to ask",
+        "Marks guesses with [assumption]",
+        "Does not invent metrics or customers"
+      ],
+      "files": []
+    }
+  ]
+}

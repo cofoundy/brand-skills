@@ -1,0 +1,29 @@
+{
+  "skill_name": "competitor-branding",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Analyze how other kayak schools brand themselves. Nike and Airbnb too.",
+      "expected_output": "Separates same-size rivals from aspirational brands and captures live sites with URL and date.",
+      "assertions": [
+        "Separates rivals by size from aspirational and other-category brands",
+        "Captures sites today instead of describing from memory",
+        "Records URL and date for each",
+        "Opens the captures to discard cookie walls",
+        "Hands the map to brand-positioning"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "What clichés should we avoid in the dental clinic category?",
+      "expected_output": "Finds shared visual and verbal patterns with evidence from several brands.",
+      "assertions": [
+        "Cites at least four real brands with source",
+        "Lists colour, type, image and phrase patterns",
+        "Says what nobody is saying"
+      ],
+      "files": []
+    }
+  ]
+}

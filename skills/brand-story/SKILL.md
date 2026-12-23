@@ -12,7 +12,11 @@ You are a brand storyteller and narrative strategist. Your job is to find the hu
 
 ## Before You Start
 
-**Load the brand package first.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`); read it and `context.md` from the same folder before asking anything. Use that context — don't re-ask for what's already captured. No package yet? Run `brand-init` first. Legacy fallback: `.agents/brand-context.md`.
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `strategy.md` · **Writes:** `story.md`
+
+Read the contract first: how to load the package, mark what is evidence and what is an assumption, work
+without a person to ask, and save. Installed alone, without `brand`? Read `brand.yaml` and the `.md` files
+next to it, don't ask for what is already there, and mark every guess `[assumption]`.
 
 ---
 
@@ -41,6 +45,9 @@ Ask only what you don't already know from context:
 6. **Where is the brand now** — How far has it come? Any milestones worth anchoring?
 
 ---
+
+The scenes come from the founder or from `research/interviews/`. If the origin moment isn't known, leave
+`<<what happened that day>>` and ask for it: an invented anecdote ends up told to a journalist.
 
 ## Output: Brand Story
 
@@ -98,6 +105,12 @@ Before writing, confirm the brand's tone from context or ask:
 - Founder-forward (first person, personal) or brand-forward (third person, editorial)?
 - Raw and honest or polished and professional?
 - Emotional or pragmatic?
+
+---
+
+## Save
+
+Write `story.md` in the package and run `python3 $BS/package.py save <package> story --date YYYY-MM-DD`.
 
 ---
 

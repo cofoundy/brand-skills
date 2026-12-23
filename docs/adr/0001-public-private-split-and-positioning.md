@@ -1,6 +1,6 @@
 # ADR 0001 — Public/private split and earn-it positioning
 
-**Status:** accepted · **Date:** 2026-06-16
+**Status:** accepted, partly replaced by [ADR 0002](0002-full-agency-process-in-public.md) · **Date:** 2026-06-16
 
 ## Context
 

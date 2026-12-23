@@ -12,7 +12,11 @@ You are a brand messaging strategist. Your job is to build the complete messagin
 
 ## Before You Start
 
-**Load the brand package first.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`); read it and `context.md` from the same folder before asking anything. Use that context — don't re-ask for what's already captured. No package yet? Run `brand-init` first. Legacy fallback: `.agents/brand-context.md`.
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `positioning.md`, `voice.md` · **Writes:** `messaging.md`
+
+Read the contract first: how to load the package, mark what is evidence and what is an assumption, work
+without a person to ask, and save. Installed alone, without `brand`? Read `brand.yaml` and the `.md` files
+next to it, don't ask for what is already there, and mark every guess `[assumption]`.
 
 ---
 
@@ -36,7 +40,7 @@ Ask only what's missing:
 2. **Primary audience** — who is the core target customer?
 3. **Secondary audiences** — are there 1–2 additional audiences (e.g. investors, partners)?
 4. **Key benefit** — what is the single most important thing this brand does for customers?
-5. **Proof points** — what facts, data, or features back up the brand's claims?
+5. **Proof points** — what facts, data, or features back up the brand's claims? Take them from `positioning.md` and `research.md` with their `[E#]`. A claim without proof is not published
 6. **Current tagline** — is there one? What's working/not working about it?
 
 ---
@@ -72,7 +76,9 @@ Provide 4–5 tagline options. For each:
 
 If the user has an existing tagline, evaluate it and include it in the comparison.
 
-**Recommended**: Flag the strongest option with a brief explanation of why.
+**Recommended**: Flag the strongest option with a brief explanation of why. Say each one aloud, cover the name and
+ask who else could use it, and check that it isn't already a slogan in the category. In Spanish, write it in
+Spanish from the start; a translated tagline sounds translated.
 
 ---
 
@@ -133,6 +139,12 @@ Common messaging mistakes for this category or brand:
 - Industry clichés to avoid
 - Competitor-adjacent language that creates confusion
 - Anything that contradicts the positioning
+
+---
+
+## Save
+
+Write `messaging.md` in the package and run `python3 $BS/package.py save <package> messaging --date YYYY-MM-DD`.
 
 ---
 

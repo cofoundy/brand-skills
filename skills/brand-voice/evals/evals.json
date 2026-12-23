@@ -1,0 +1,29 @@
+{
+  "skill_name": "brand-voice",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Define cómo debe hablar una clínica veterinaria en Perú",
+      "expected_output": "Voice guide in Peruvian Spanish with do and don't examples and a decision on tú or usted.",
+      "assertions": [
+        "Written in Peruvian Spanish with tuteo or a justified usted",
+        "Each quality has a do and a don't",
+        "Includes real rewrites",
+        "Never uses voseo",
+        "Ties qualities to the strategy or marks assumptions"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our copy sounds like everyone else's. Fix the voice.",
+      "expected_output": "Diagnoses real copy before prescribing.",
+      "assertions": [
+        "Asks for or reads real copy",
+        "Shows before and after with that copy",
+        "Lists words to avoid"
+      ],
+      "files": []
+    }
+  ]
+}

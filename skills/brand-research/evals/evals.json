@@ -1,0 +1,31 @@
+{
+  "skill_name": "brand-research",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We think our customers choose us for quality. Check it before we do the brand.",
+      "expected_output": "Plans research around decisions, does alone what can be done alone, prepares interviews including people who did not buy.",
+      "assertions": [
+        "Treats the quality claim as reported, not proven",
+        "Uses reviews with URL and date",
+        "Includes customers who did not buy or left",
+        "Does not simulate customer interviews as evidence",
+        "Proposes a baseline"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Escribe una encuesta para medir recordación de marca en Arequipa",
+      "expected_output": "Short survey in Spanish with the unaided question before naming the brand, and sample size with its error.",
+      "assertions": [
+        "Unaided recall question comes first",
+        "No leading adjectives",
+        "States the margin of error for the sample",
+        "Keeps the same questions for the next wave",
+        "Written in Spanish"
+      ],
+      "files": []
+    }
+  ]
+}

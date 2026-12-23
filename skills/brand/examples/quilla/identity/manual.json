@@ -1,0 +1,36 @@
+{
+  "lang": "es",
+  "version": "Versión 1.0 · 2026",
+  "essence": {
+    "idea": "El mar es de quien se anima.",
+    "text": "Quilla es una marca inventada para este ejemplo: una escuela de kayak para personas que nunca han remado.",
+    "values": [
+      { "name": "Cuidado", "means": "Nadie entra al agua sin saber cómo volver." },
+      { "name": "Claridad", "means": "Decimos qué va a pasar, antes de que pase." }
+    ]
+  },
+  "voice": {
+    "essence": "Hablamos como el guía que rema a tu lado.",
+    "qualities": [
+      { "name": "Tranquila", "means": "Frases cortas. Sin signos de exclamación en seguridad." },
+      { "name": "Concreta", "means": "Horas, metros y personas, nunca «una experiencia única»." }
+    ],
+    "say": ["Primera salida", "Dos horas en el agua", "Volvemos juntos"],
+    "avoid": ["Adrenalina", "Experiencia inolvidable", "Conquista el mar"]
+  },
+  "photo": {
+    "text": "Gente real en su primera salida, vista desde otro kayak.",
+    "yes": ["Luz de mañana, sin filtro", "Caras concentradas o aliviadas", "El agua a la altura de los ojos"],
+    "no": ["Drones y cielos dramáticos", "Modelos sin chaleco", "Fotos de banco"],
+    "shots": ["Un guía ajustando un chaleco", "Manos mojadas en el remo", "La orilla vista al volver"]
+  },
+  "motion": {
+    "text": "Todo entra rápido y se asienta despacio, como un kayak al dejar de remar.",
+    "easing": { "enter": [0.16, 1, 0.3, 1], "exit": [0.7, 0, 0.84, 0], "move": [0.65, 0, 0.35, 1] },
+    "rules": ["Un elemento lidera; los demás lo siguen", "Nada se repite en bucle junto a un texto", "Con movimiento reducido, solo aparece"]
+  },
+  "people": [
+    { "what": "Aprueba usos nuevos", "who": "Nombre y cargo", "how": "Responde en 2 días hábiles" },
+    { "what": "Archivos", "who": "Carpeta de la marca", "how": "Versión 1.0" }
+  ]
+}

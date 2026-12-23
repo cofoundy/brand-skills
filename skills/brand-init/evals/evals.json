@@ -1,0 +1,28 @@
+{
+  "skill_name": "brand-init",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Start a new brand called Acme Ferns, we sell rare plants online.",
+      "expected_output": "Creates the package with brand.sh, passes the date, does not create empty section files, hands off to brand-context.",
+      "assertions": [
+        "Runs brand.sh init with --name and --date",
+        "Creates brand.yaml with every artifact flag set to false",
+        "Does not create empty .md files",
+        "Points to brand-context next"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Init the brand again, I think something broke.",
+      "expected_output": "Finds the existing package and refuses to overwrite it.",
+      "assertions": [
+        "Checks for an existing brand.yaml",
+        "Does not overwrite",
+        "Uses package.py status to say what exists"
+      ],
+      "files": []
+    }
+  ]
+}

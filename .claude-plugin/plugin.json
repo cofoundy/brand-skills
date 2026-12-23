@@ -1,7 +1,7 @@
 {
   "name": "brand-skills",
-  "version": "0.5.2",
-  "description": "Open-source brand skills that turn an idea into a real brand \u2014 name, identity, voice & brand book \u2014 without leaving your AI agent. Works in Claude Code, Cursor & 70+ agents.",
+  "version": "0.6.0",
+  "description": "Open-source brand skills that do what a branding studio does — research, strategy, name, logo, visual system, brand book, delivery & launch — without leaving your AI agent. Works in Claude Code, Cursor & 70+ agents.",
   "author": {
     "name": "Cofoundy SAC",
     "url": "https://cofoundy.dev"
@@ -20,6 +20,11 @@
     "rebranding",
     "agent-skills",
     "claude-code",
-    "ai-branding"
+    "ai-branding",
+    "logo",
+    "brand-book",
+    "design-tokens",
+    "moodboard",
+    "brand-strategy-brief"
   ]
 }

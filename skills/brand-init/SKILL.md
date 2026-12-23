@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 You set up the **persistence layer** for a brand: a structured package on disk that every other
 brand skill reads first and writes into. A brand becomes a queryable artifact (`brand.yaml`), not
-ephemeral chat output. Full spec: [`../../references/brand-package-spec.md`](../../references/brand-package-spec.md).
+ephemeral chat output. Full spec: [`../brand/references/brand-package-spec.md`](../brand/references/brand-package-spec.md).
 
 ## When to run
 
@@ -50,9 +50,8 @@ This creates `<out>/brand.yaml` + `<out>/assets/` and (if `--register`) upserts 
 
 ### 3. Hand off
 
-Tell the user the package is created and what's next: run **`brand-context`** to capture the brand
-DNA into `context.md`, then `naming` / `brand-strategy` / etc. — each writes into this package and
-flips its flag in `brand.yaml`.
+Run **`brand-context`** next. If the brand belongs to a client, `brand-project` before it. From there,
+`python3 $BS/package.py status <package>` (`$BS` = `../brand/scripts`) always says what can be done next.
 
 ## Querying the portfolio
 

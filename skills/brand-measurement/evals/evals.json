@@ -1,0 +1,29 @@
+{
+  "skill_name": "brand-measurement",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Did our rebrand work? We launched 3 months ago.",
+      "expected_output": "Looks for a baseline, compares with uncertainty, doesn't claim causality.",
+      "assertions": [
+        "Asks for or finds the baseline and does not invent one",
+        "Compares the same questions",
+        "Reports uncertainty or says there is no proof of change",
+        "Mentions other causes",
+        "Leaves next review with owner and date"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Which KPIs should our brand have?",
+      "expected_output": "Four to six indicators, each tied to a decision.",
+      "assertions": [
+        "Between four and six indicators",
+        "Each with source and decision",
+        "Excludes likes and followers as brand metrics"
+      ],
+      "files": []
+    }
+  ]
+}

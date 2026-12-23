@@ -4,8 +4,8 @@
 
 # Brand Skills — Branding, Naming & Brand Identity for AI Agents
 
-**Turn an idea into a real brand — name, identity, voice, and a brand book — without leaving your AI
-agent.** 16 open-source [Agent Skills](https://agentskills.io) for founders, indie hackers, and
+**Do what a branding studio does, from research to final files, without leaving your AI agent:** strategy, name,
+logo, visual system, mockups, brand book, launch. 26 open-source [Agent Skills](https://agentskills.io) for founders, indie hackers, and
 agencies building AI-native — in Claude Code, Cursor, Windsurf, and 70+ agents.
 
 <sub>Built by <a href="https://cofoundy.dev/?utm_source=github&utm_medium=readme&utm_campaign=brand-skills">Cofoundy</a>, the agency that open-sources its own tools.</sub>
@@ -15,7 +15,7 @@ npx skills add cofoundy/brand-skills
 ```
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](./LICENSE)
-[![Agent Skills](https://img.shields.io/badge/agent%20skills-16-black.svg)](#skills)
+[![Agent Skills](https://img.shields.io/badge/agent%20skills-26-black.svg)](#skills)
 [![Stars](https://badgen.net/github/stars/cofoundy/brand-skills?color=black)](https://github.com/cofoundy/brand-skills/stargazers)
 [![Install](https://img.shields.io/badge/npx%20skills%20add-cofoundy%2Fbrand--skills-black.svg?logo=npm&logoColor=white)](https://github.com/cofoundy/brand-skills)
 <!-- Re-add once skills.sh indexes the repo (post-install telemetry):
@@ -24,33 +24,29 @@ npx skills add cofoundy/brand-skills
 
 ---
 
-## New: your brand inside Claude Code
-
 <p align="center">
-  <img src="./skills/brand-mod/examples/cofoundy/mod/cofoundy-spinner/media/terminal.gif" alt="A branded Claude Code spinner in the terminal" width="760" />
+  <img src="./assets/example-quilla.jpg" alt="A fictional kayak school: logo, colours, website, card, storefront and van generated from one file" width="860" />
 </p>
-<p align="center">
-  <img src="./skills/brand-mod/examples/cofoundy/mod/cofoundy-spinner/media/desktop-light.gif" alt="The same brand in the Claude desktop app, light theme" width="49%" />
-  <img src="./skills/brand-mod/examples/cofoundy/mod/cofoundy-spinner/media/desktop-dark.gif" alt="The same brand in the Claude desktop app, dark theme" width="49%" />
-</p>
-
-**`brand-mod`** turns a finished brand into a Claude Code mod: while Claude works, the terminal and
-the desktop app show your colors, your words and your logo. It previews everything in HTML first,
-so nothing ships until you approve it. Great for screen recordings and demos.
-[See the skill →](./skills/brand-mod/)
-
----
+<p align="center"><sub>Quilla, a fictional kayak school. Everything above comes out of <a href="./skills/brand/examples/quilla/identity/design.json">one <code>design.json</code></a> and one SVG.</sub></p>
 
 ## What you get
 
 Describe your product in a sentence. Your agent runs the skills and hands back a complete, coherent brand:
 
 - **A name that isn't AI slop** — metaphor-driven, prior-art + domain checked, not a thesaurus mashup.
-- **A full identity** — positioning, architecture, visual brief, voice, and messaging that all tell the *same* story.
-- **A brand book** — guidelines ready to hand to a designer or a teammate.
+- **A strategy that decides things** — research with sources, a positioning map that gets rejected when its axes say
+  nothing, a central idea, and a one-page brief you approve before anything is drawn.
+- **Directions you can compare** — two or three whole brands on the *same* pieces, criticised by a fresh judge first.
+- **Files that work** — logo in SVG, PDF, EPS and PNG with the list of colours it may sit on, palette checked for contrast
+  and colour blindness, design tokens, pattern, icons, logo animation, slides, letterhead, print PDFs with bleed.
+- **A drawn brand book** — clear space, misuse and applications drawn with *your* logo.
+- **A client-ready package** — versioned, licensed, and without your internal notes in it.
 - **Saved, not lost** — every brand is a reusable `brand.yaml` package, not a chat you'll never find again.
 
-One command, minutes — instead of a blank page, a freelancer brief, and three weeks.
+**What it won't fake.** Talking to customers, signing a rights assignment, filing a trademark, choosing a Pantone from a
+real swatch and taking photographs need a person: the skills prepare each one and tell you. And the tools check that a logo
+is well *built*; they don't have taste. All 93 things we compared against professional studios, and how each one is covered:
+[docs/agency-coverage.md](./docs/agency-coverage.md).
 
 ## Why it's different
 
@@ -78,7 +74,7 @@ Installs to your agent's skills dir (e.g. `.claude/skills/…`, `.cursor/…`). 
 installing: `npx skills use cofoundy/brand-skills -s naming | claude`.
 
 **Light on context.** In Claude Code the agent only sees one skill, `brand` (~50 tokens per
-session); it routes to the other 16 when brand work comes up. They stay callable directly as
+session); it routes to the other 25 when brand work comes up. They stay callable directly as
 `/naming`, `/brand-voice`, etc. A single skill installed with `-s` is reachable only that way, so
 install all of them if you want the agent to pick the right one on its own.
 
@@ -100,51 +96,74 @@ npx skills add ./path/to/brand-skills          # or:
 `/reload-plugins` or restart). Each skill is self-contained markdown — `cat .claude/skills/naming/SKILL.md`
 to confirm it landed.
 
-## The brand-genesis pipeline
+**Requirements.** The skills need nothing. The drawing tools use Python 3.10+ with no packages; some outputs ask for one free
+program and tell you which: PNG (`rsvg-convert`, `resvg`, Inkscape or `pip install resvg-py`), PDF pages and captures (Chrome, Chromium, Edge or Brave),
+video (`ffmpeg`), CMYK of printed pieces (Ghostscript), Office templates (`uv` or `pip`).
+
+## The pipeline
 
 ```
-        ┌─────────────┐
-        │brand-context│  ← foundation. Every skill reads this first.
-        └──────┬──────┘
-               │
-   naming ─→ brand-architecture ─→ brand-identity ─┐
-   (metaphor   (standalone vs       (logo brief,    │
-    engine)     sub-brand vs         palette, type) │
-                house-of-brands)                    ▼
-   brand-strategy · brand-positioning · target-audience · competitor-branding
-                                                    │
-   brand-voice · brand-messaging · brand-story ─────┤
-                                                    ▼
-                                          brand-guidelines  (the brand book)
-                                          brand-audit · rebranding
-                                          brand-mod  (your brand inside Claude Code)
+ 0 Agree        brand-project (client work)
+ 1 Understand   brand-init → brand-context → brand-research · target-audience · competitor-branding
+ 2 Decide       brand-positioning → brand-strategy → brand-architecture           ◆ brief approved
+ 3 Name, words  naming → brand-legal → brand-voice → brand-messaging · brand-story
+ 4 Direction    brand-concepts                                                    ◆ concept chosen
+ 5 Design       brand-logo → brand-identity → brand-applications                  ◆ identity approved
+ 6 Hand over    brand-guidelines → brand-legal → brand-delivery                   ◆ delivery approved
+ 7 Live         brand-launch → brand-measurement
 ```
+
+The order is enforced: a logo can't be saved before a concept is chosen unless you write down why. Need only one thing? Ask
+for it; a favicon doesn't go through seven stages.
 
 ## Skills
 
 | Skill | What it does |
 |-------|--------------|
-| **brand** | The entry point. The only skill your agent sees; it routes each request to the right skill below. |
-| **brand-init** | Scaffolds a structured brand **package** (`brand.yaml` + folder) and registers it in a portfolio. The persistence layer every other skill reads/writes. |
-| **naming** | Metaphor-driven brand & product naming. 30–50 candidates → filtered → prior-art + availability checked → vetted finalists. Avoids AI slop. |
-| **brand-context** | Foundation. Captures the brand DNA every other skill reads first. |
-| **brand-strategy** | Brand heart, archetype, values — the full strategy report. |
-| **brand-architecture** | Standalone vs sub-brand vs branded-house vs house-of-brands. Naming systems for product families. |
-| **brand-positioning** | Competitive map, positioning territory + statement, proof points. |
-| **target-audience** | ICP, personas, psychographics, audience language. |
-| **competitor-branding** | How competitors brand themselves → gaps + differentiation. |
-| **brand-identity** | Visual identity brief — logo direction, color, type, imagery (to brief a designer). |
-| **brand-voice** | Verbal identity — tone, voice qualities, vocabulary, writing rules. |
-| **brand-messaging** | Messaging hierarchy — taglines, value prop, key messages. |
-| **brand-story** | Origin story + founder narrative (long / short / one-liner). |
-| **brand-guidelines** | The brand book — logo usage, color, type, voice, application rules. |
-| **brand-audit** | Brand health across 6 dimensions. |
+| **brand** | The entry point. The only skill your agent sees; it routes each request, and holds the shared tools. |
+| **brand-init** | Scaffolds a structured brand **package** (`brand.yaml` + folder) and registers it in a portfolio. |
+| **brand-project** | Client work: scope, workshop, who decides, rounds, presenting the why, "I don't like it". |
+| **brand-context** | The brand DNA in short answers, read by every other skill. |
+| **brand-research** | Interviews, surveys, reviews, trends, baseline and touchpoint inventory, with sources. |
+| **target-audience** | Who it is for, personas from evidence, their literal language. |
+| **competitor-branding** | How rivals present themselves today, with dated captures → gaps. |
+| **brand-positioning** | Category, a drawn and tested map, territory, statement. |
+| **brand-strategy** | Central idea, one-word values, archetype, customer experience, creative brief. |
+| **brand-architecture** | Standalone vs sub-brand vs branded house vs house of brands. |
+| **naming** | Metaphor-driven naming. 30–50 candidates → filtered → availability checked → finalists. Also validates an existing name in several countries. |
+| **brand-legal** | Trademark file, similar logos, assignment of rights, licences. Prepares; doesn't replace a lawyer. |
+| **brand-voice** | Tone, voice qualities, vocabulary, writing rules. |
+| **brand-messaging** | Message hierarchy, value prop, taglines. |
+| **brand-story** | Origin and founder story (long / short / one line). |
+| **brand-concepts** | From words to moodboards to whole comparable directions; critique, test, choice. |
+| **brand-logo** | Type of logo, vector construction, checks, versions and the full kit. |
+| **brand-identity** | Colour, type, grid, pattern, icons, photo, texture, motion, sound, charts. |
+| **brand-applications** | 22 scenes, print files with bleed, editable slides and letters. |
+| **brand-guidelines** | The brand book, drawn from the real files. |
+| **brand-delivery** | Final package: built, checked, versioned. |
+| **brand-launch** | Reveal, switch-over, training, approvals, co-branding. |
+| **brand-measurement** | Few indicators, baseline, honest reading, three-month review. |
+| **brand-audit** | Brand health across 6 dimensions, scored by a fresh judge. |
 | **rebranding** | Audit → reposition → relaunch an existing brand. |
 | **brand-mod** | Your brand inside Claude Code: a branded spinner for the terminal and desktop app, previewed in HTML before it ships. Claude Code only. |
 
-> **Scope:** v0 is brand *genesis* — creating a brand. It does not do go-to-market (ads, channels,
-> growth). That's intentional; a brand should exist before it's marketed. `brand-mod` is the one
-> application skill: it carries a finished brand into the tool your team already works in.
+> **Scope:** creating a brand, delivering it and looking after it. Not campaigns, ads or growth: a brand should exist before
+> it's marketed.
+
+## Your brand inside Claude Code
+
+<p align="center">
+  <img src="./skills/brand-mod/examples/cofoundy/mod/cofoundy-spinner/media/terminal.gif" alt="A branded Claude Code spinner in the terminal" width="760" />
+</p>
+<p align="center">
+  <img src="./skills/brand-mod/examples/cofoundy/mod/cofoundy-spinner/media/desktop-light.gif" alt="The same brand in the Claude desktop app, light theme" width="49%" />
+  <img src="./skills/brand-mod/examples/cofoundy/mod/cofoundy-spinner/media/desktop-dark.gif" alt="The same brand in the Claude desktop app, dark theme" width="49%" />
+</p>
+
+**`brand-mod`** turns a finished brand into a Claude Code mod: while Claude works, the terminal and
+the desktop app show your colors, your words and your logo. It previews everything in HTML first,
+so nothing ships until you approve it. Great for screen recordings and demos.
+[See the skill →](./skills/brand-mod/)
 
 ## Brand packages & registry (the persistence layer)
 
@@ -153,19 +172,21 @@ Unlike chat-only brand tools, Brand Skills writes a **brand package** — a vers
 ```
 brand/
   brand.yaml          # manifest: name, one-liner, status, archetype, which artifacts exist
-  context.md  naming.md  strategy.md  identity.md  voice.md  guidelines.md  …
-  assets/
+  context.md  positioning.md  strategy.md  brief.md  naming.md  voice.md  …
+  decisions.md        # who approved what, when and why
+  research/           # evidence.json: every claim with its source and date, or marked as an assumption
+  concepts/  logo/  identity/  applications/  delivery/v1.0/
 ```
 
 Managing several brands? A `brands/registry.yaml` indexes them so any agent can answer "what brands
 do we have / where / what's the one-liner" in one query. The registry is a **SSOT file, not agent
-memory** — git-tracked and shareable. Full spec: [`references/brand-package-spec.md`](./references/brand-package-spec.md).
+memory** — git-tracked and shareable. Full spec: [`brand-package-spec.md`](./skills/brand/references/brand-package-spec.md).
 
 ## Spanish / LATAM localization
 
-First-class **Spanish / LATAM** support — Spanish phonosemantics, cultural-connotation screening
-across major markets, and regional conventions — alongside English. See
-[`references/localization-es-latam.md`](./references/localization-es-latam.md).
+First-class **Spanish / LATAM** support: a [guide for naming in Spanish](./skills/naming/languages/es.md), cultural-connotation
+screening across major markets, a brand book that draws itself in Spanish, and regional conventions. See
+[`localization-es-latam.md`](./skills/brand/references/localization-es-latam.md).
 
 ## Credits
 

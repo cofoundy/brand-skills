@@ -1,0 +1,29 @@
+{
+  "skill_name": "brand-applications",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Show our brand on real things.",
+      "expected_output": "Chooses pieces from the touchpoint inventory and generates them with the same system.",
+      "assertions": [
+        "Chooses pieces that this business really uses",
+        "Does not add irrelevant merch",
+        "Looks at each piece",
+        "Says that the scenes are flat compositions, not photographs"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Necesito las tarjetas para la imprenta mañana",
+      "expected_output": "Print PDF with bleed, crop marks and CMYK, with the warning about proofing.",
+      "assertions": [
+        "PDF with 3 mm bleed and crop marks",
+        "Asks or states the size used",
+        "Warns that screen colour is not print colour",
+        "Does not invent a Pantone code"
+      ],
+      "files": []
+    }
+  ]
+}

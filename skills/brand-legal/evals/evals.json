@@ -1,0 +1,30 @@
+{
+  "skill_name": "brand-legal",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Can we register the name and the logo? We're in Peru.",
+      "expected_output": "Runs the name check, screens the logo, prepares the filing folder with official links, does not claim to give legal advice.",
+      "assertions": [
+        "Uses naming validar for the name",
+        "Screens the logo and says where it looked",
+        "Explains word mark against figurative mark",
+        "Fees taken from the official site with date, or left to check",
+        "Recommends a specialist before a high-stakes launch"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "A freelancer designed our logo in 2021 and we paid. It's ours, right?",
+      "expected_output": "Explains that payment may not transfer rights and prepares the assignment.",
+      "assertions": [
+        "Says it depends on the written assignment and the country",
+        "Offers the assignment text with placeholders",
+        "Mentions moral rights",
+        "Recommends review by a lawyer"
+      ],
+      "files": []
+    }
+  ]
+}

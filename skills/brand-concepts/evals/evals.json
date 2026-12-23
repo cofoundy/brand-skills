@@ -1,0 +1,41 @@
+{
+  "skill_name": "brand-concepts",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The brief is approved. Show me logo options.",
+      "expected_output": "Explains that the unit is the whole brand and produces 2-3 comparable directions on the same pieces.",
+      "assertions": [
+        "Goes from words to images before colour",
+        "Makes at least two moodboards that tell different stories",
+        "Concepts differ in idea, mark, colour and type",
+        "Uses the same scenes for every concept",
+        "Runs an independent critique before showing",
+        "Records the decision with who and why"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I like the colours of A and the logo of B",
+      "expected_output": "Treats the mix as a new concept and tests that it holds.",
+      "assertions": [
+        "Creates a new design.json for the mix",
+        "Runs it through the board and checks again",
+        "Does not promise that any combination works"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our delivery brand in Lima wants to be yellow and red",
+      "expected_output": "Checks local parties, clubs and category before accepting the pair.",
+      "assertions": [
+        "Searches local associations with source and date",
+        "Warns about the pair and not only the single colour",
+        "Does not claim universal colour meanings"
+      ],
+      "files": []
+    }
+  ]
+}

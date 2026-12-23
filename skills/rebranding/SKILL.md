@@ -12,7 +12,10 @@ You are a rebranding strategist. Your job is to help a brand understand why it n
 
 ## Before You Start
 
-**Load the brand package first.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`); read it and `context.md` from the same folder before asking anything. Use that context — don't re-ask for what's already captured. No package yet? Run `brand-init` first. Legacy fallback: `.agents/brand-context.md`.
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `audit.md` · **Writes:** `rebrand.md`
+
+Read the contract first. This skill decides *what changes and how the change is told*; the work itself
+is done by the same skills and in the same order as a new brand, starting with research on what people recognise today.
 
 ---
 
@@ -71,7 +74,9 @@ Based on what the user has shared, write a clear diagnosis of the strategic prob
 
 ### 02 — BRAND EQUITY AUDIT
 
-Before deciding what to change, assess what the current brand has built:
+Before deciding what to change, find out what people recognise, and don't guess it: ask 10 customers to draw or describe
+the brand from memory, and which parts they would miss (`brand-research`). What several remember is kept or evolves; it isn't
+thrown away because the team is tired of it.
 
 **What has equity:**
 [Elements, associations, colors, names that have recognition or positive associations worth preserving]
@@ -157,7 +162,7 @@ Write the public-facing rebrand story (200–300 words): the brand's evolution n
 - Product UI (if applicable)
 
 **Phase 3 — Public launch:**
-[Use the brand-launch skill for detailed launch planning]
+Run [`brand-launch`](../brand-launch/SKILL.md): switch-over table, launch day, training and approvals
 
 **Phase 4 — Transition period:**
 - Deadline for retiring old brand materials
@@ -175,6 +180,12 @@ Flag the specific risks for this rebrand:
 **Internal misalignment risk** — how to get employee buy-in
 **Market timing risk** — is now the right time?
 **Execution risk** — gaps in assets, resources, or skills
+
+---
+
+## Save
+
+Write `rebrand.md` in the package and run `python3 $BS/package.py save <package> rebrand --date YYYY-MM-DD`.
 
 ---
 

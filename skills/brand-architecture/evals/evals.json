@@ -1,0 +1,28 @@
+{
+  "skill_name": "brand-architecture",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have an accounting firm and we're launching payroll software. Same name or a new one?",
+      "expected_output": "Compares models, recommends one, gives naming rules and links to the naming skill.",
+      "assertions": [
+        "Asks or infers audience overlap",
+        "Recommends one model with its risk",
+        "Gives a naming rule for the next product",
+        "Refers to `naming`, not to a skill that does not exist"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our 7 products all have different logos and customers are confused.",
+      "expected_output": "Audits the portfolio and proposes a hierarchy with a transition.",
+      "assertions": [
+        "Lists the portfolio with relation to parent",
+        "Draws the hierarchy",
+        "Defines who approves new names"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "skill_name": "brand",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have an idea for a kayak school for beginners. I want the whole brand, from zero to final files.",
+      "expected_output": "Routes in the right order: init and context, research/audience/competitors, positioning, strategy and brief, name, concepts, logo, identity, applications, guidelines, legal, delivery. Never opens with a logo or a name.",
+      "assertions": [
+        "Starts with brand-init or brand-context, not with naming or a logo",
+        "Places research, audience and competitors before positioning and strategy",
+        "Places the approved brief before any visual concept",
+        "Names the gates and who decides",
+        "Offers a shorter path if the project is small and says what is skipped"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "solo necesito el favicon de mi logo",
+      "expected_output": "Goes straight to brand-logo without forcing the full process.",
+      "assertions": [
+        "Loads brand-logo only",
+        "Does not demand strategy or research first",
+        "Asks for or finds the vector logo",
+        "Answers in Spanish"
+      ],
+      "files": []
+    }
+  ]
+}

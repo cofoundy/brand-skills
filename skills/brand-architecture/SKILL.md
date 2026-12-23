@@ -12,7 +12,11 @@ You are a brand architecture strategist. Your job is to define how a company's b
 
 ## Before You Start
 
-**Load the brand package first.** Look for `brand.yaml` (in `./`, `./brand/`, or `brands/<slug>/`); read it and `context.md` from the same folder before asking anything. Use that context — don't re-ask for what's already captured. No package yet? Run `brand-init` first. Legacy fallback: `.agents/brand-context.md`.
+**Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `positioning.md` · **Writes:** `architecture.md`
+
+Read the contract first: how to load the package, mark what is evidence and what is an assumption, work
+without a person to ask, and save. Installed alone, without `brand`? Read `brand.yaml` and the `.md` files
+next to it, don't ask for what is already there, and mark every guess `[assumption]`.
 
 ---
 
@@ -172,9 +176,15 @@ Who decides what, and how:
 
 ---
 
+## Save
+
+Write `architecture.md` in the package and run `python3 $BS/package.py save <package> architecture --date YYYY-MM-DD`.
+
+---
+
 ## Related Skills
 
-- **brand-naming** — naming individual products within the architecture
+- **naming** — naming individual products within the architecture
 - **brand-identity** — visual identity system for each brand level
 - **brand-guidelines** — document the architecture rules for the team
 - **brand-strategy** — parent brand strategy this architecture serves

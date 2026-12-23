@@ -1,0 +1,29 @@
+{
+  "skill_name": "brand-launch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We launch the new brand in three weeks.",
+      "expected_output": "Checks readiness, plans switch-over, trains the team first and defines approvals.",
+      "assertions": [
+        "Checks legal, domains and baseline before the date",
+        "Team before the public",
+        "Table of touchpoints with owner and date",
+        "Says who approves what",
+        "Does not turn into an ad campaign"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "A sponsor wants to put our logo next to theirs.",
+      "expected_output": "Applies co-branding rules and asks for permission terms.",
+      "assertions": [
+        "Defines size, spacing and order",
+        "Asks for written permission and duration",
+        "Sends the version for their background"
+      ],
+      "files": []
+    }
+  ]
+}
