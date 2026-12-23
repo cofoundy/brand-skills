@@ -56,10 +56,29 @@ class Base(unittest.TestCase):
         return f
 
 
+class Help(Base):
+    def test_uv_scripts_answer_help_without_their_packages(self):
+        import subprocess
+
+        for name in ("wordmark", "office"):
+            cmd = [sys.executable, "-S", str(ROOT / f"skills/brand/scripts/{name}.py")]
+            self.assertEqual(subprocess.run([*cmd, "--help"], capture_output=True).returncode, 0, name)
+            args = ["--font", "x", "--text", "x"] if name == "wordmark" else ["x", "--kit", "x"]
+            self.assertIn("uv run", subprocess.run([*cmd, *args], capture_output=True, text=True).stderr)
+
+
 class Color(Base):
     def test_contrast_matches_wcag(self):
         self.assertAlmostEqual(col.contrast("#000000", "#ffffff"), 21, places=2)
         self.assertAlmostEqual(col.contrast("#777777", "#ffffff"), 4.48, places=2)
+
+    def test_check_says_it_read_the_rivals(self):
+        f = self.tmp / "rivals.json"
+        for data, code, said in (({"Far": ["#7a1fa2"]}, 0, "1 colours of 1 rivals compared"), ({"Near": ["#0b6e60"]}, 0, "competitor Near"), ({}, 1, "nothing was compared")):
+            f.write_text(json.dumps(data), encoding="utf-8")
+            got, out = run(palette, "check", DESIGN, "--competitors", f)
+            self.assertEqual(got, code, out)
+            self.assertIn(said, out)
 
     def test_oklch_round_trip(self):
         for h in ("#0b6e69", "#e2562a", "#fbf7f0", "#10302f"):
@@ -317,6 +336,9 @@ class Package(Base):
         ok(motion, design, "-o", "identity/motion")
         self.write("motif.json", json.dumps({"notes": [{"note": "G4", "at": 0, "for": 0.2}]}))
         ok(sound, "motif.json", "-o", "identity/sound/logo.wav")
+        self.write("identity.md")
+        self.assertIn("board.html does not exist yet", run(package, "save", ".", "identity", "--date", "2026-01-02")[1])
+        ok(scenes, "board", design, "--scenes", "web,card", "-o", "identity/board.html")
         saved("identity")
         decided("identity")
         ok(scenes, "board", design, "--scenes", "web,card", "-o", "applications/showcase.html")

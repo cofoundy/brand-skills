@@ -5,6 +5,7 @@
   scenes.py export design.json [--scenes ...] -o DIR        one editable SVG per piece (live text, brand font)
   scenes.py print  design.json [--pieces card,letterhead,poster] [--size 85x55] [--cmyk] -o DIR
                                                             PDF at real size, 3 mm bleed, crop marks
+  scenes.py signature design.json --image https://…/logo.png -o signature.html     mail signature
   scenes.py list
 
 Scenes default to `touchpoints` in design.json. They are flat drawings on purpose: they judge the

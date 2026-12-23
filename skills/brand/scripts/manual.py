@@ -34,7 +34,7 @@ T = {
         "icon": "App icon and avatar", "icon_t": "Always the small version. It survives a circular crop.", "color": "Colour", "color_t": "The bar shows how much of each colour a piece carries.",
         "swatch": "confirm on a printed swatch", "est": "estimate", "read": "What can be read on what", "type": "Typography", "grid": "Layout", "grid_t": "Twelve columns. Margins of one column. Align the headline, the image and the logo to the same edges.",
         "pattern": "Pattern", "pattern_t": "Made from the logo. It stays quiet behind text and never carries the message.", "icons": "Icons", "photo": "Photography", "yes": "Yes", "no": "No", "shots": "Shots we need",
-        "illustration": "Illustration", "texture": "Texture and materials", "motion": "Movement", "sound": "Sound", "charts": "Charts", "charts_t": "One message per chart, written in the title. Highlight one thing; the rest stays grey. Label values directly.",
+        "illustration": "Illustration", "texture": "Texture and materials", "motion": "Movement", "ease": {"enter": "Enter", "exit": "Leave", "move": "Move"}, "sound": "Sound", "charts": "Charts", "charts_t": "One message per chart, written in the title. Highlight one thing; the rest stays grey. Label values directly.",
         "use": "In use", "partner": "With other brands", "partner_t": "Same visual height. One symbol of space on each side of the line. Each logo keeps its own colours.",
         "people": "Approvals and help", "roles": {"heading": "Headlines", "body": "Text"},
         "layouts": {"primary": "Primary", "horizontal": "Horizontal", "stacked": "Stacked", "wordmark": "Name only", "symbol": "Symbol", "submark": "Small version"},
@@ -49,7 +49,7 @@ T = {
         "icon": "Ícono de app y avatar", "icon_t": "Siempre la versión pequeña. Resiste el recorte circular.", "color": "Color", "color_t": "La barra muestra cuánto de cada color lleva una pieza.",
         "swatch": "confirmar con muestra impresa", "est": "estimado", "read": "Qué se lee sobre qué", "type": "Tipografía", "grid": "Composición", "grid_t": "Doce columnas. Márgenes de una columna. Alinea el titular, la imagen y el logo a los mismos bordes.",
         "pattern": "Patrón", "pattern_t": "Sale del logo. Se queda en silencio detrás del texto y nunca lleva el mensaje.", "icons": "Íconos", "photo": "Fotografía", "yes": "Sí", "no": "No", "shots": "Tomas que necesitamos",
-        "illustration": "Ilustración", "texture": "Texturas y materiales", "motion": "Movimiento", "sound": "Sonido", "charts": "Gráficos", "charts_t": "Un mensaje por gráfico, escrito en el título. Resalta una cosa; el resto va en gris. Pon el valor junto al dato.",
+        "illustration": "Ilustración", "texture": "Texturas y materiales", "motion": "Movimiento", "ease": {"enter": "Entrar", "exit": "Salir", "move": "Moverse"}, "sound": "Sonido", "charts": "Gráficos", "charts_t": "Un mensaje por gráfico, escrito en el título. Resalta una cosa; el resto va en gris. Pon el valor junto al dato.",
         "use": "En uso", "partner": "Junto a otras marcas", "partner_t": "Misma altura visual. Un símbolo de espacio a cada lado de la línea. Cada logo conserva sus colores.",
         "people": "Aprobaciones y ayuda", "roles": {"heading": "Titulares", "body": "Texto"},
         "layouts": {"primary": "Principal", "horizontal": "Horizontal", "stacked": "Apilado", "wordmark": "Solo el nombre", "symbol": "Símbolo", "submark": "Versión pequeña"},
@@ -200,7 +200,7 @@ def build(d: dict, kit: dict, copy: dict, icons: Path | None) -> tuple[str, list
     need("photo", t["photo"], photo)
     for key in ("illustration", "texture"):
         need(key, t[key], lambda x: f'{p(x.get("text", ""), "lead")}<div class="two"><div><h3>{e(t["yes"])}</h3>{li(x.get("yes", []))}</div><div><h3>{e(t["no"])}</h3>{li(x.get("no", []))}</div></div>')
-    need("motion", t["motion"], lambda x: p(x.get("text", ""), "lead") + '<div class="three">' + "".join(curve(n, v, c["primary"]) for n, v in x.get("easing", {}).items()) + "</div>" + li(x.get("rules", [])))
+    need("motion", t["motion"], lambda x: p(x.get("text", ""), "lead") + '<div class="three">' + "".join(curve(t["ease"].get(n, n), v, c["primary"]) for n, v in x.get("easing", {}).items()) + "</div>" + li(x.get("rules", [])))
     need("sound", t["sound"], lambda x: p(x.get("text", ""), "lead") + li(x.get("rules", [])))
     one = lambda n: f"<div>{scenes.render(k, n)}</div>"  # noqa: E731
     # Pieces in a row share one height, so none looks more important than the others.

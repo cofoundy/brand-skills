@@ -52,7 +52,7 @@ ARTIFACTS: dict[str, tuple[str, list[str], str | None]] = {
 # gate -> what must be on the table for somebody to decide it
 GATES = {"brief": ["brief"], "concept": ["concepts"], "identity": ["identity"], "delivery": ["guidelines", "rights"]}
 # artifact -> the real pieces it talks about; the .md alone is not the work
-PIECES = {"logo": ["logo/logo.svg", "logo/kit/kit.json"], "identity": ["identity/design.json"], "guidelines": ["identity/manual.html"], "rights": ["licenses.json"]}
+PIECES = {"logo": ["logo/logo.svg", "logo/kit/kit.json"], "identity": ["identity/design.json", "identity/board.html"], "guidelines": ["identity/manual.html"], "rights": ["licenses.json"]}
 KINDS = ("measured", "observed", "quoted", "reported", "assumption")
 
 
@@ -192,7 +192,7 @@ def evidence(pkg: Path) -> tuple[list[str], dict]:
             fails += [f"{name}:{n}: cites {c}, which is not in evidence.json" for c in cited if c not in ids]
             # A sentence in quotation marks is somebody's words: say whose, or say it was invented.
             if re.search(r"[\"“«][^\"”»]{25,}[\"”»]", line) and not cited and "assumption" not in line.lower() and "supuesto" not in line.lower():
-                fails.append(f"{name}:{n}: a quote with no [E..] and not marked [assumption]")
+                fails.append(f"{name}:{n}: a quote with no [E..] and not marked [assumption] (a title or a name? drop the quotation marks)")
             elif re.search(r"\d\s?%", line) and not cited and "assumption" not in line.lower() and "supuesto" not in line.lower():
                 fails.append(f"{name}:{n}: a percentage with no [E..] and not marked [assumption]")
     count = {k: sum(r.get("kind") == k for r in rows) for k in KINDS}

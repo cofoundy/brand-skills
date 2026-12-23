@@ -295,7 +295,7 @@ def read(text: str) -> Drawing:
             if fill.startswith("url("):
                 out.issues.append(f"<{tag}> uses a gradient or pattern fill")
                 fill = "#000000"
-            f = (lambda p, m=m: (m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]))
+            f = (lambda p, m=m: (m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]))  # noqa: E731
             try:
                 color = col.norm(NAMED.get(fill, fill))
             except ValueError:
