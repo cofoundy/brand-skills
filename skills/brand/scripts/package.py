@@ -139,6 +139,14 @@ def adopt(pkg: Path, concept: Path) -> int:
     if lost:
         print("\n".join(f"FAIL {x} is named in {src} and does not exist" for x in lost))
         return 1
+    clash, taken = [], {}
+    for key, box, to in todo:
+        data = (src.parent / box[key]).read_bytes()
+        if (to.exists() and to.read_bytes() != data) or taken.setdefault(to, data) != data:
+            clash.append(f"FAIL {to} is already another file: rename or move one of the two, so none is lost")
+    if clash:
+        print("\n".join(clash))
+        return 1
     dst.parent.mkdir(parents=True, exist_ok=True)
     for key, box, to in todo:
         to.parent.mkdir(parents=True, exist_ok=True)

@@ -26,7 +26,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 import bs_design
-import logo as bs_logo
 import package
 
 # folder in the delivery -> what goes in it (globs inside the package)
@@ -77,9 +76,11 @@ def build(pkg: Path, version: str, when: str, out: Path) -> int:
         fails += licences(pkg, bs_design.load(design))
     if not list((pkg / "logo").glob("master.*")):
         fails.append("no logo/master.*: keep the version with live text and its font recipe, or nobody can fix a letter later")
-    made = pkg / "logo/kit/kit.json"
-    if design.exists() and made.exists() and json.loads(made.read_text(encoding="utf-8")).get("made_from") != bs_logo.fingerprint(bs_design.load(design)):
-        fails.append("the logo kit is older than design.json or logo.svg: run `logo.py kit` again")
+    if design.exists():
+        old = bs_design.stale(bs_design.load(design))
+        fails += [f"{o} was made before the last change to the design or the logo: generate it again" for o in old]
+    if package.gate(pkg, "identity") != "approved":
+        fails.append("the identity gate is not approved in decisions.md")
     for need in ("logo/kit/kit.json", "identity/manual.html"):
         if not (pkg / need).exists():
             fails.append(f"{need} is missing")
@@ -144,7 +145,7 @@ class Links(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         self.mute += tag in ("style", "script")
-        self.found += [v for k, v in attrs if k in ("href", "src") and v and not v.startswith(("data:", "#", "mailto:"))]
+        self.found += [v for k, v in attrs if k in ("href", "src") and v and not v.startswith(("data:", "#", "mailto:", "tel:"))]
 
     def handle_endtag(self, tag):
         self.mute -= tag in ("style", "script")

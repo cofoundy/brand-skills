@@ -160,14 +160,6 @@ def tile(shapes, side: float, bg: str, fill: float = 0.70) -> str:
     return svg.to_svg(s, side, side, bg)
 
 
-def fingerprint(d: dict) -> str:
-    """What the kit was made from. If it changes, the kit is old."""
-    import hashlib
-
-    raw = json.dumps([d["name"], d["colors"], d.get("dark"), d.get("print"), d.get("logo_layout"), d.get("icon_background")], sort_keys=True)
-    return hashlib.sha256(raw.encode() + (d["_dir"] / d["logo"]).read_bytes()).hexdigest()[:16]
-
-
 def kit(d: dict, dr: svg.Drawing, out: Path) -> int:
     fails, notes = check(d, dr)
     if fails:
@@ -233,12 +225,13 @@ def kit(d: dict, dr: svg.Drawing, out: Path) -> int:
         list(pool.map(draw, jobs))
     unit = (lambda b: (b[3] - b[1]) / 4)(svg.bbox(small))
     data = {
-        "name": d["name"], "slug": slug, "made_from": fingerprint(d), "layouts": {n: {"use": USE[n], "ratio": round(w / h, 3)} for n, (_, w, h) in lay.items()},
+        "name": d["name"], "slug": slug, "layouts": {n: {"use": USE[n], "ratio": round(w / h, 3)} for n, (_, w, h) in lay.items()},
         "clear_space": "1/4 of the symbol height on every side", "unit": round(unit, 3),
         "min_size": {"screen_px": d.get("min_px", 24), "print_mm": d.get("min_mm", 8), "of": "height of the symbol"},
         "pairs": table, "icon_background": bg_name, "files": sorted(files), "skipped": sorted(set(skipped)), "notes": notes,
     }  # fmt: skip
     (out / "kit.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    bs_design.stamp(d, out, core=True)
     print(f"{len(files)} files -> {out}")
     print("\n".join([f"note {n}" for n in notes] + [f"skipped: {s}" for s in sorted(set(skipped))]))
     return 0

@@ -112,6 +112,7 @@ def main(argv=None) -> int:
     (out / "pattern-tile.svg").write_text(svg.to_svg(shapes, w, h, bg), encoding="utf-8")
     k = 1200 / (w * (3 if a.layout in ("turn", "scatter") else 5))
     body = as_pattern(shapes, w, h, bg, 1200, 800, k)
+    bs_design.stamp(d, out / "pattern-tile.svg", out / "pattern-preview.svg", core=True)
     (out / "pattern-preview.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">{body}</svg>\n', encoding="utf-8")
     print(f"pattern-tile.svg, pattern-preview.svg -> {out}")
     return 0

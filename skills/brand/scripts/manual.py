@@ -248,6 +248,7 @@ def main(argv=None) -> int:
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc, encoding="utf-8")
+    bs_design.stamp(d, out, out.with_suffix(".pdf"))
     print(f"{out}: {doc.count('<section')} pages")
     if missing:
         print(f"left out, no content: {', '.join(missing)}")

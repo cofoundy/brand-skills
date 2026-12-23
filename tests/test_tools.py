@@ -246,10 +246,15 @@ class Package(Base):
         code, out = run(package, "adopt", self.pkg, "concepts/a")
         self.assertEqual(code, 0, out)
         design = self.pkg / "identity/design.json"
+        design.unlink()
+        (self.pkg / "logo/logo.svg").write_text("<svg/>", encoding="utf-8")
+        self.assertIn("already another file", run(package, "adopt", self.pkg, "concepts/a")[1])
+        (self.pkg / "logo/logo.svg").unlink()
+        self.assertEqual(run(package, "adopt", self.pkg, "concepts/a")[0], 0)
         self.assertEqual(run(logo, "kit", design, "-o", self.pkg / "logo/kit")[0], 0)
         f = self.pkg / "logo/logo.svg"
         f.write_text(f.read_text(encoding="utf-8") + "\n", encoding="utf-8")
-        self.assertIn("older than", run(delivery, "build", self.pkg, "--date", "2026-01-05", "-o", self.pkg / "delivery/v1.0")[1])
+        self.assertIn("logo/kit was made before", run(delivery, "build", self.pkg, "--date", "2026-01-05", "-o", self.pkg / "delivery/v1.0")[1])
 
     def test_the_documented_route_from_an_empty_package(self):
         """The commands as the skills write them, in order, from inside the package, creating no folder by hand."""
@@ -297,6 +302,7 @@ class Package(Base):
         decided("identity")
         ok(scenes, "board", design, "--scenes", "web,card", "-o", "applications/showcase.html")
         self.assertNotIn(d["idea"], Path("applications/showcase.html").read_text(encoding="utf-8"))
+        ok(scenes, "signature", design, "--image", "https://example.com/logo.png", "-o", "applications/templates/signature.html")
         ok(scenes, "export", design, "--scenes", "card", "-o", "applications/svg")
         ok(manual, design, "--kit", "logo/kit", "-o", "identity/manual.html")
         saved("applications", "guidelines", "rights")
@@ -305,7 +311,20 @@ class Package(Base):
                                                  "holder": "open", "allows": ["logo", "web"]}]))  # fmt: skip
         Path("logo/kit/x.png").write_bytes(b"png")  # CI may have no renderer
         decided("delivery")
-        ok(delivery, "build", ".", "--version", "1.0", "--date", "2026-01-05", "-o", "delivery/v1.0")
+        build = ("build", ".", "--version", "1.0", "--date", "2026-01-05", "-o", "delivery/v1.0")
+        ok(package, "decide", ".", "identity", "--by", "Inés", "--date", "2026-01-03", "--what", "wait", "--status", "changes")
+        self.assertIn("identity gate", run(delivery, *build)[1])
+        decided("identity")
+        old = Path(design).read_text(encoding="utf-8")
+        Path(design).write_text(old.replace(d["colors"]["surface"], "#e8ddcc"), encoding="utf-8")
+        ok(logo, "kit", design, "-o", "logo/kit")
+        out = run(delivery, *build)[1]
+        for stale in ("tokens.css", "manual.html", "palette.json", "pattern-tile.svg", "signature.html", "-card.svg", "motion"):
+            self.assertRegex(out, rf"FAIL \S*{re.escape(stale)} was made before")
+        self.assertNotIn("logo/kit was", out)
+        Path(design).write_text(old, encoding="utf-8")
+        ok(logo, "kit", design, "-o", "logo/kit")
+        ok(delivery, *build)
 
     def test_changes_reopen_a_gate(self):
         self.write("brief.md")
@@ -328,6 +347,7 @@ class Package(Base):
     def ready(self):
         self.write("guidelines.md")
         self.write("rights.md")
+        self.write("identity.md")
         shutil.copytree(QUILLA / "identity", self.pkg / "identity")
         shutil.copytree(QUILLA / "logo", self.pkg / "logo")
         run(logo, "kit", self.pkg / "identity/design.json", "-o", self.pkg / "logo/kit")
@@ -344,6 +364,7 @@ class Package(Base):
         code, out = run(delivery, *args)
         self.assertEqual(code, 1)
         self.assertIn("delivery gate", out)
+        run(package, "decide", self.pkg, "identity", "--by", "Inés", "--date", "2026-01-05", "--what", "ok")
         run(package, "decide", self.pkg, "delivery", "--by", "Inés", "--date", "2026-01-05", "--what", "paid")
         code, out = run(delivery, *args)
         self.assertEqual(code, 0, out)
@@ -356,6 +377,7 @@ class Package(Base):
 
     def test_second_version_says_what_changed(self):
         self.ready()
+        run(package, "decide", self.pkg, "identity", "--by", "Inés", "--date", "2026-01-05", "--what", "ok")
         run(package, "decide", self.pkg, "delivery", "--by", "Inés", "--date", "2026-01-05", "--what", "paid")
         run(delivery, "build", self.pkg, "--version", "1.0", "--date", "2026-01-05", "-o", self.pkg / "delivery/v1.0")
         self.write("identity/manual.html", "<!doctype html><html lang='en'><p>Quilla, second edition</p></html>")

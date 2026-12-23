@@ -7,6 +7,7 @@ A concept under evaluation is `concepts/<slug>/design.json`; the chosen one beco
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 from pathlib import Path
 
@@ -23,7 +24,7 @@ def load(path: str | Path) -> dict:
     bad = [k for k in ("name", "colors", "fonts") if not d.get(k)]
     if bad:
         raise SystemExit(f"{p}: missing {', '.join(bad)}")
-    d["_dir"] = p.resolve().parent
+    d["_dir"], d["_file"] = p.resolve().parent, p.resolve()
     for mode in ("colors", "dark"):
         if not d.get(mode):
             continue
@@ -46,6 +47,35 @@ def load(path: str | Path) -> dict:
         "email": "name@example.com", "phone": "", "url": "example.com", "address": "", **d.get("copy", {}),
     }  # fmt: skip
     return d
+
+
+CORE = ("name", "colors", "dark", "print", "logo_layout", "icon_background")
+
+
+def fingerprint(d: dict, core: bool = False) -> str:
+    """What a file was made from: the design and its logo. `core` = only what changes the mark and its colours."""
+    raw = json.loads(d["_file"].read_text(encoding="utf-8"))
+    raw = {k: raw.get(k) for k in CORE} if core else {k: v for k, v in raw.items() if k not in ("idea", "concept", "rejects")}
+    f = d["_dir"] / d["logo"] if d.get("logo") else None
+    return hashlib.sha256(json.dumps(raw, sort_keys=True).encode() + (f.read_bytes() if f and f.exists() else b"")).hexdigest()[:16]
+
+
+def stamp(d: dict, *outs: Path, core: bool = False) -> None:
+    """Note in identity/made.json what each generated file or folder came from, so delivery can refuse old ones."""
+    root = d["_dir"].parent
+    mine = [str(o.resolve().relative_to(root)) for o in map(Path, outs) if root in o.resolve().parents]
+    if d["_dir"].name != "identity" or not mine:
+        return
+    f = d["_dir"] / "made.json"
+    made = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    made.update({m: {"core": core, "from": fingerprint(d, core)} for m in mine})
+    f.write_text(json.dumps(made, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def stale(d: dict) -> list[str]:
+    f = d["_dir"] / "made.json"
+    made = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    return [o for o, m in made.items() if (d["_dir"].parent / o).exists() and m["from"] != fingerprint(d, m["core"])]
 
 
 def logo(d: dict) -> svg.Drawing | None:

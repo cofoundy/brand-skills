@@ -28,7 +28,7 @@ A brand lives in one folder:
   research/              # evidence.json, captures/, interviews/, surveys/, map.json, map.svg
   concepts/<slug>/       # one design.json + logo.svg per direction, and the comparison board
   logo/                  # logo.svg (curves), master.* (live text), kit/ (generated)
-  identity/              # design.json, manual.json, manual.html/pdf, palette.json, tokens/,
+  identity/              # design.json, made.json (what each generated file came from), manual.json, manual.html/pdf, palette.json, tokens/,
                          # pattern/, icons/, motion/, sound/, photos/, fonts/
   applications/          # board.html, showcase.html, svg/, print/, templates/
   delivery/v1.0/         # what the client receives: generated, never edited by hand

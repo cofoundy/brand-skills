@@ -63,7 +63,7 @@ the mark loses detail at small size, `submark`.
 
 It creates every layout in every colour, in SVG, PDF, EPS and PNG, plus favicon and app icon, and `kit.json`
 with the closed list of which version goes on which ground. **Run it again whenever the logo or a colour changes**:
-`brand-delivery` refuses an old kit. Each version has a job:
+`brand-delivery` refuses anything generated before the last change to the design. Each version has a job:
 
 - **Primary**: the first choice wherever it fits. **Horizontal**: headers, signatures, side of a van.
 - **Stacked**: square spaces. **Wordmark**: where the symbol is already nearby.

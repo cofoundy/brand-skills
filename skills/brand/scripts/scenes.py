@@ -548,6 +548,7 @@ def main(argv=None) -> int:
         out = Path(a.out or "signature.html")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(email_signature(ds[0], a.image), encoding="utf-8")
+        bs_design.stamp(ds[0], out)
         print(out)
         return 0
     names = pick(ds[0], a.scenes)
@@ -555,6 +556,7 @@ def main(argv=None) -> int:
         out = Path(a.out or "board.html")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(board(ds, names), encoding="utf-8")
+        bs_design.stamp(ds[0], out)
         print(out)
         if a.png:
             wide = max(1180, 760 * len(ds) + 80)
@@ -572,6 +574,7 @@ def main(argv=None) -> int:
         k = Kit(ds[0])
         for n in names:
             (out / f"{lg.slugify(ds[0]['name'])}-{n}.svg").write_text(render(k, n, True), encoding="utf-8")
+            bs_design.stamp(ds[0], out / f"{lg.slugify(ds[0]['name'])}-{n}.svg")
         print(f"{len(names)} SVG -> {out}")
         return 0
     size = tuple(float(v) for v in a.size.split("x")) if a.size else None
@@ -580,7 +583,9 @@ def main(argv=None) -> int:
         ap.error("--size goes with a single piece")
     for p in pieces:
         try:
-            print(print_piece(ds[0], p, size, out, a.cmyk))
+            made = print_piece(ds[0], p, size, out, a.cmyk)
+            bs_design.stamp(ds[0], made)
+            print(made)
         except bs_render.NoRenderer as e:
             print(f"FAIL {p}: {e}")
             return 1

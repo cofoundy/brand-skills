@@ -128,6 +128,7 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     (out / "logo-reveal.svg").write_text(animated(us, W, H, bg, a.style, a.ms, svg.re.sub(r"[<&]", "", d["name"])), encoding="utf-8")
     TOKENS["duration"]["brand"] = a.ms
+    bs_design.stamp(d, out, core=True)
     (out / "motion.json").write_text(json.dumps({**TOKENS, "logo_reveal": a.style}, indent=2) + "\n")
     print(f"logo-reveal.svg, motion.json -> {out}")
     if a.video:

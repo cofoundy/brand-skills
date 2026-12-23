@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 import bs_color as col
+import bs_design
 from bs_design import ROLES, load
 
 LIGHT = [0.993, 0.980, 0.955, 0.925, 0.890, 0.845, 0.785, 0.715, None, None, 0.53, 0.30]
@@ -178,6 +179,7 @@ def main(argv=None) -> int:
         if a.out:
             Path(a.out).parent.mkdir(parents=True, exist_ok=True)
             Path(a.out).write_text(text + "\n", encoding="utf-8")
+            bs_design.stamp(d, a.out)
         else:
             print(text)
     elif a.cmd == "charts":
@@ -189,6 +191,7 @@ def main(argv=None) -> int:
         (out / "tokens.css").write_text(css(d, pal), encoding="utf-8")
         (out / "tokens.json").write_text(json.dumps(w3c(d, pal), indent=2) + "\n", encoding="utf-8")
         (out / "theme.css").write_text(tailwind(pal), encoding="utf-8")
+        bs_design.stamp(d, *(out / n for n in ("tokens.css", "tokens.json", "theme.css")))
         print(f"tokens.css, tokens.json, theme.css -> {out}")
     else:
         rivals = json.loads(Path(a.competitors).read_text(encoding="utf-8")) if a.competitors else None

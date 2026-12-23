@@ -133,6 +133,7 @@ def main() -> None:
     a.out.mkdir(parents=True, exist_ok=True)
     print(deck(d, kit, a.kit, a.out))
     print(letter(d, kit, a.kit, a.out, a.size))
+    bs_design.stamp(d, *a.out.glob(f"{kit['slug']}-*"))
 
 
 if __name__ == "__main__":
