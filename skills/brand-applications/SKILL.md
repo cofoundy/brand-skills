@@ -25,7 +25,7 @@ well solved ones are worth more than thirty generic ones. A software company doe
 | Email signature, live text | `python3 $BS/scenes.py signature identity/design.json --image https://…/logo.png -o applications/templates/signature.html` |
 | Slides and letter for Office | `uv run $BS/office.py identity/design.json --kit logo/kit -o applications/templates` |
 
-`python3 $BS/scenes.py list` shows the 22 scenes. They are **base compositions**: they use the brand's colours,
+`python3 $BS/scenes.py list` shows the 24 scenes. They are **base compositions**: they use the brand's colours,
 type, pattern and mark so that everything belongs together. For the pieces that matter most, design on top
 of them; a piece that could carry another logo without anyone noticing is not finished.
 

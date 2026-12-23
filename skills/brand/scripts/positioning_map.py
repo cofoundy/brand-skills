@@ -6,6 +6,7 @@
 map.json: {"x": {"low": "Everyday", "high": "Occasion"}, "y": {"low": "...", "high": "..."},
   "brands": [{"name": "A", "x": 0.2, "y": 0.8, "basis": "E4", "kind": "rival|aspirational|other-category"},
              {"name": "Us", "x": 0.7, "y": 0.6, "kind": "today"}, {"name": "Us", "x": 0.8, "y": 0.9, "kind": "goal"}]}
+If every rival really is on one side and that is the gap, defend the axis: "x": {..., "why": "customers choose by this [E4]"}.
 In another language add "words": {"today": "hoy", "goal": "meta"}.
 `basis` is the evidence behind the placement (an id in research/evidence.json).
 """
@@ -37,7 +38,11 @@ def audit(m: dict) -> list[str]:
         need = -(-len(v) * 7 // 10)
         tight = min(v[i + need - 1] - v[i] for i in range(len(v) - need + 1))
         if tight <= 0.30:
-            fails.append(f"axis {ax} ({m[ax]['low']} / {m[ax]['high']}) puts {need} of {len(v)} rivals in the same third: change it")
+            say = f"axis {ax} ({m[ax]['low']} / {m[ax]['high']}) puts {need} of {len(v)} rivals in the same third"
+            if m[ax].get("why"):
+                print(f"note {say}; kept because: {m[ax]['why']}")
+            else:
+                fails.append(f'{say}: change it, or add "why" to the axis with the evidence that customers choose by it')
     xs, ys = [b["x"] for b in rivals], [b["y"] for b in rivals]
     mx, my, sx, sy = st.fmean(xs), st.fmean(ys), st.pstdev(xs), st.pstdev(ys)
     if sx > 0 and sy > 0 and abs(st.fmean((x - mx) * (y - my) for x, y in zip(xs, ys)) / (sx * sy)) > 0.85:

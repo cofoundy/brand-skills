@@ -27,7 +27,8 @@ category had it too (leaf for natural, shield for security, rocket for growth).
 
 ## 2. Moodboards, before any colour is chosen
 
-At least two boards that tell **different stories**, not two finishes of the same one. Mix light, type,
+At least two boards that tell **different stories**, not two finishes of the same one. Six pieces or more in each; with no
+image at hand, a word, a colour field or a material described in text also counts. Mix light, type,
 texture, composition, material and attitude; at most one logo reference per board; nothing taken from
 competitors. Each image says where it came from and what it gives. Look outside graphic design:
 architecture, tools, maps, uniforms, archives of the place.

@@ -48,7 +48,7 @@ generators serve to look for an idea, not to deliver: retrace what you choose as
 ## 3. Check
 
 `logo.svg` has only filled shapes in the colours of `design.json`, in groups `symbol`, `wordmark` and, if
-the mark loses detail at small size, `submark`.
+the mark loses detail at small size, `submark`, drawn **to one side**, never on top.
 
 1. `python3 $BS/logo.py check <design.json>`: exit 1 = not ready.
 2. `python3 $BS/logo.py sheet <design.json> -o logo/proof.html`: open it and look. 16 px, one ink,

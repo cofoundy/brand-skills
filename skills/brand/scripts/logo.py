@@ -80,6 +80,10 @@ def check(d: dict, dr: svg.Drawing) -> tuple[list[str], list[str]]:
                 thin += min(c - a, e - b) < side / 16
         if thin:
             notes.append(f"{thin} detail(s) of the small version are under 1 px at 16 px: draw a simpler #submark")
+        if dr.group("submark"):
+            a, b = svg.bbox(small), svg.bbox([*sym, *word] or small)
+            if (sym or word) and a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
+                fails.append("#submark sits on top of the logo: move it to one side, so the file looks right when somebody opens it")
         if len({s.fill for s in small}) > 3:
             notes.append("more than 3 colours in the small version")
     if not fails and not next(r for r in pairs(d, dr) if r["bg"] == d["colors"]["background"] and r["version"] == "color")["approved"]:
@@ -331,7 +335,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "similar":
         rows = similar(Path(a.source), Path(a.against or "."))
-        print("\n".join(f"{s:.0%}  {n}{'   LOOK AT THIS ONE' if s >= 0.75 else ''}" for s, n in rows) or "no SVG to compare")
+        print("\n".join(f"{s:.0%}  {n}{'   LOOK AT THIS ONE' if s >= 0.75 else ''}" for s, n in rows) or "FAIL no SVG to compare in that folder: nothing was checked")
+        if not rows:
+            return 1
         print("A screen for silhouettes, not a legal clearance. Run an image search and the registry too.")
         return 1 if rows and rows[0][0] >= 0.75 else 0
     d = bs_design.load(a.source)

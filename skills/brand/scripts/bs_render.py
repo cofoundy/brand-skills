@@ -6,6 +6,7 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -19,6 +20,7 @@ CHROMES = (
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
 )  # fmt: skip
 
+LOOSE = {"ignore_cleanup_errors": True} if sys.version_info >= (3, 10) else {}  # the browser may still hold a file
 
 class NoRenderer(RuntimeError):
     pass
@@ -74,7 +76,7 @@ def _chrome(args: list[str], out: Path) -> None:
         raise NoRenderer("needs Chrome, Chromium, Edge or Brave (or set CHROME_PATH)")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.unlink(missing_ok=True)
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as prof:
+    with tempfile.TemporaryDirectory(**LOOSE) as prof:
         base = [exe, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", f"--user-data-dir={prof}"]
         if hasattr(os, "geteuid") and os.geteuid() == 0:
             base.append("--no-sandbox")

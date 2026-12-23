@@ -151,6 +151,25 @@ class Making(Base):
         ids = re.findall(r'(?:clipPath|pattern) id="([hp]\d+)"', (self.tmp / "b.html").read_text(encoding="utf-8"))
         self.assertEqual(len(ids), len(set(ids)))
 
+    def test_a_submark_over_the_logo_is_caught(self):
+        d = bs_design.load(DESIGN)
+        text = (QUILLA / "logo/logo.svg").read_text(encoding="utf-8")
+        for x, bad in ((0, True), (5000, False)):
+            sub = f'<g id="submark"><path fill="{d["colors"]["primary"]}" d="M{x} 0H{x + 40}V40H{x}Z"/></g></svg>'
+            fails, _ = logo.check(d, svg.read(text.replace("</svg>", sub)))
+            self.assertEqual(any("on top" in f for f in fails), bad, fails)
+
+    def test_every_scene_has_a_spanish_title(self):
+        self.assertEqual({v[3] for v in scenes.SCENES.values()} - set(scenes.ES), set())
+
+    def test_a_section_can_be_one_sentence(self):
+        run(logo, "kit", DESIGN, "-o", self.tmp / "kit")
+        kit = json.loads((self.tmp / "kit/kit.json").read_text(encoding="utf-8"))
+        copy = {"lang": "es", "texture": "Una sola frase", "motion": "Otra frase", "pattern": {"text": "Con objeto"}}
+        page = manual.build(bs_design.load(DESIGN), kit, copy, None)[0]
+        for s in ("Una sola frase", "Otra frase", "Con objeto"):
+            self.assertIn(s, page)
+
     def test_hostile_text_stays_text(self):
         f = self.design(copy={"headline": "<script>alert(1)</script> & co"})
         run(scenes, "board", f, "--scenes", "web", "-o", self.tmp / "b.html")
@@ -305,10 +324,10 @@ class Package(Base):
         ok(scenes, "signature", design, "--image", "https://example.com/logo.png", "-o", "applications/templates/signature.html")
         ok(scenes, "export", design, "--scenes", "card", "-o", "applications/svg")
         ok(manual, design, "--kit", "logo/kit", "-o", "identity/manual.html")
-        saved("applications", "guidelines", "rights")
-        self.write("logo/master.svg", "<svg xmlns='http://www.w3.org/2000/svg'><text>Quilla</text></svg>")
         self.write("licenses.json", json.dumps([{"asset": "Bricolage Grotesque", "kind": "font", "license": "SIL OFL 1.1", "source": "https://example.com",
                                                  "holder": "open", "allows": ["logo", "web"]}]))  # fmt: skip
+        saved("applications", "guidelines", "rights")
+        self.write("logo/master.svg", "<svg xmlns='http://www.w3.org/2000/svg'><text>Quilla</text></svg>")
         Path("logo/kit/x.png").write_bytes(b"png")  # CI may have no renderer
         decided("delivery")
         build = ("build", ".", "--version", "1.0", "--date", "2026-01-05", "-o", "delivery/v1.0")
@@ -325,6 +344,21 @@ class Package(Base):
         Path(design).write_text(old, encoding="utf-8")
         ok(logo, "kit", design, "-o", "logo/kit")
         ok(delivery, *build)
+
+    def test_brand_sh_accents_and_language(self):
+        import subprocess
+
+        for loc in ("C", "en_US.UTF-8"):
+            out = self.tmp / loc
+            subprocess.run(["bash", str(ROOT / "skills/brand-init/scripts/brand.sh"), "init", "--name", "Panadería Ñandú", "--lang", "es", "--out", str(out)],
+                           check=True, capture_output=True, env={"PATH": "/usr/bin:/bin", "LC_ALL": loc})  # fmt: skip
+            text = (out / "brand.yaml").read_text(encoding="utf-8")
+            self.assertIn("slug: panaderia-nandu\n", text)
+            self.assertIn("languages: [es]", text)
+
+    def test_the_words_without_the_work_are_not_saved(self):
+        self.write("rights.md")
+        self.assertIn("licenses.json does not exist yet", run(package, "save", self.pkg, "rights", "--date", "2026-01-02")[1])
 
     def test_changes_reopen_a_gate(self):
         self.write("brief.md")

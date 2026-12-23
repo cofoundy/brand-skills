@@ -16,7 +16,7 @@ better frameworks, more languages — are welcome.
    into references loaded on demand. Rules shared by all live once, in `skills/brand/references/contract.md`.
 4. **Nothing outside `skills/`.** `npx skills` copies only those folders: shared scripts and references go in
    `skills/brand/`.
-5. **Scripts** use the Python standard library (3.10+). Heavier ones declare their dependencies inline (PEP 723) and run with
+5. **Scripts** use the Python standard library (3.9+). Heavier ones declare their dependencies inline (PEP 723) and run with
    `uv run`. If a program is missing, say which one and finish the rest. Each script has a test on the fictional brand in
    `skills/brand/examples/quilla`. No real clients in examples.
 6. **Evals.** Every skill has `evals/evals.json` with at least two cases and checkable assertions.

@@ -16,7 +16,8 @@ You hand over a folder that a printer, a developer and the owner's nephew can us
 
 1. **Against the brief.** Go through `brief.md` and `project.md` line by line: each promised deliverable
    exists, or says why it doesn't. What nobody asked for and got made is mentioned, not hidden.
-2. **Approvals.** The delivery gate opens when the decider approves and, for client work, when the
+2. **Approvals.** The identity and delivery gates must say `approved`, with the name of a person. `assumed` lets a draft go on, but
+   never leaves the house: with nobody to approve, stop here and say what is ready. The delivery gate opens when the decider approves and, for client work, when the
    balance is paid: `python3 $BS/package.py decide <package> delivery --by … --date … --what "…"`. Don't record a payment
    nobody confirmed to you.
 3. **Rights.** The assignment is signed or ready to sign with that payment, and `licenses.json` is complete.

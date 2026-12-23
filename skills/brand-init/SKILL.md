@@ -24,7 +24,9 @@ If a package already exists, do NOT re-init — load it and continue with the re
 ### 1. Establish the essentials
 
 Ask only for what you need to scaffold (the deep capture happens in `brand-context`):
-- **Brand name** (required)
+- **Brand name**. No name yet? Use a working one that nobody could mistake for the final ("Bakery, name pending"). When `naming` ends,
+  change it: `brand.sh set --package <out> --key name --value "…"` and the same with `slug`.
+- **Languages**, first the one the brand speaks: `--lang es` or `--lang es,en`. Deliverables come out in the first.
 - **One-liner** — one sentence on what it is (the recall headline). If unknown yet, leave blank.
 - **Where it lives** — pick the mode:
   - `./brand/` — in-situ, you're branding the current project (default)
@@ -41,7 +43,7 @@ this skill's directory:
 # In Claude Code, ${CLAUDE_SKILL_DIR} expands to this skill's directory. In other
 # agents, resolve scripts/brand.sh relative to where this SKILL.md was loaded.
 bash ${CLAUDE_SKILL_DIR}/scripts/brand.sh init \
-  --name "Acme" --one-liner "…" --out brand --date "$(date +%F)" \
+  --name "Acme" --lang en --one-liner "…" --out brand --date "$(date +%F)" \
   --register brands/registry.yaml      # omit --register for a single in-situ brand
 ```
 

@@ -123,9 +123,12 @@ def build(d: dict, kit: dict, copy: dict, icons: Path | None) -> tuple[str, list
         n = f'<h2>{e(title)}</h2>' if title else ""
         pages.append(f'<section class="{cls}" style="background:{bg};color:{k.on(bg)}">{n}{body}<footer><span>{e(d["name"])}</span><span>{len(pages) + 1}</span></footer></section>')
 
+    as_obj = lambda x: {"text": x} if isinstance(x, str) else x  # noqa: E731 - a section can be one sentence
+    words_of = lambda key, default: as_obj(copy.get(key) or default).get("text", default)  # noqa: E731
+
     def need(key, title, make, **kw):
         if copy.get(key):
-            page(title, make(copy[key]), **kw)
+            page(title, make(as_obj(copy[key])), **kw)
         else:
             missing.append(key)
 
@@ -139,7 +142,7 @@ def build(d: dict, kit: dict, copy: dict, icons: Path | None) -> tuple[str, list
     pref = {r["on"]: r for r in kit["pairs"] if r.get("preferred")}
     main = pref.get("background", {}).get("version", "ink")
     page(t["logo"], f'<div class="hero">{drawing(k, "primary", main)}</div>')
-    page(t["family"], '<div class="fam">' + "".join(
+    page(t["family"], '<div class="fam' + (" many" if len(kit["layouts"]) > 4 else "") + '">' + "".join(
         f'<figure><div>{drawing(k, n, main, 0.02)}</div><figcaption><b>{e(t["layouts"][n])}</b> {e(t["uses"][n])}</figcaption></figure>' for n in kit["layouts"]) + "</div>")  # fmt: skip
     m = kit["min_size"]
     mini = f'<div class="mini"><div style="height:{m["screen_px"]}px">{drawing(k, "primary", main)}</div><p><b>{e(t["min"])}</b> {m["screen_px"]} px · {m["print_mm"]} mm</p></div>'
@@ -181,12 +184,12 @@ def build(d: dict, kit: dict, copy: dict, icons: Path | None) -> tuple[str, list
     k.n = 700
     size = k.fit(head, 420, 200, 56)
     demo = f'<svg viewBox="0 0 1200 560" style="max-height:600px">{scenes.box(0, 0, 1200, 560, c["surface"])}{k.photo(600, 0, 520, 560)}{k.logo(60, 48, 200, 44, c["surface"])}{k.text(60, 250, head, size, c["ink"], "heading", width=420, lead=1.06)}{cols}</svg>'
-    page(t["grid"], p(copy.get("layout", t["grid_t"])) + demo)
+    page(t["grid"], p(words_of("layout", t["grid_t"])) + demo)
     if k.small:
-        page(t["pattern"], p(copy.get("pattern", t["pattern_t"])) + f'<svg viewBox="0 0 1200 480">{k.pattern(0, 0, 590, 480, c["primary"], 6)}{k.pattern(610, 0, 590, 480, c["surface"], 6)}</svg>')
+        page(t["pattern"], p(words_of("pattern", t["pattern_t"])) + f'<svg viewBox="0 0 1200 480">{k.pattern(0, 0, 590, 480, c["primary"], 6)}{k.pattern(610, 0, 590, 480, c["surface"], 6)}</svg>')
     svgs = sorted(icons.glob("*.svg")) if icons else []
     if svgs:
-        page(t["icons"], p(copy.get("icons", "")) + f'<div class="ic" style="--n:{min(8, max(4, len(svgs[:24])))}">' + "".join(f'<figure><div>{x.read_text(encoding="utf-8")}</div><figcaption>{e(x.stem.replace("-", " "))}</figcaption></figure>' for x in svgs[:24]) + "</div>")
+        page(t["icons"], p(words_of("icons", "")) + f'<div class="ic" style="--n:{min(8, max(4, len(svgs[:24])))}">' + "".join(f'<figure><div>{x.read_text(encoding="utf-8")}</div><figcaption>{e(x.stem.replace("-", " "))}</figcaption></figure>' for x in svgs[:24]) + "</div>")
     else:
         missing.append("icons (folder)")
 
@@ -202,13 +205,13 @@ def build(d: dict, kit: dict, copy: dict, icons: Path | None) -> tuple[str, list
     one = lambda n: f"<div>{scenes.render(k, n)}</div>"  # noqa: E731
     # Pieces in a row share one height, so none looks more important than the others.
     ratio = lambda n: scenes.SCENES[n][1] / scenes.SCENES[n][2]  # noqa: E731
-    page(t["charts"], p(copy.get("charts", t["charts_t"])) + f'<div class="fit">{one("chart")}</div>')
+    page(t["charts"], p(words_of("charts", t["charts_t"])) + f'<div class="fit">{one("chart")}</div>')
     names = [n for n in scenes.pick(d, None) if n not in ("chart", "cobrand")]
     for i in range(0, len(names), 3):
         row = names[i : i + 3]
         tall = min(620, (1408 - 28 * (len(row) - 1)) / sum(map(ratio, row)))
         page(t["use"], '<div class="use">' + "".join(f'<div style="width:{tall * ratio(n):.0f}px">{scenes.render(k, n)}</div>' for n in row) + "</div>")
-    page(t["partner"], p(copy.get("partner", t["partner_t"])) + f'<div class="fit">{one("cobrand")}</div>')
+    page(t["partner"], p(words_of("partner", t["partner_t"])) + f'<div class="fit">{one("cobrand")}</div>')
     need("people", t["people"], lambda x: '<div class="three">' + "".join(f'<div><h3>{e(q["what"])}</h3>{p(q["who"])}{p(q.get("how", ""))}</div>' for q in x) + "</div>", bg=dark["background"])
     css = f"""{bs_design.font_css(d)}
 @page{{size:1600px 900px;margin:0}}*{{box-sizing:border-box}}body{{margin:0;background:#888;font-family:'{f["body"]["family"]}',{f["body"]["fallback"]};font-weight:{f["body"]["weight"]};font-size:20px;line-height:1.5}}
@@ -216,7 +219,7 @@ section{{width:1600px;height:900px;padding:72px 96px 84px;margin:0 auto;position
 h1,h2,h3,.big{{font-family:'{f["heading"]["family"]}',{f["heading"]["fallback"]};font-weight:{f["heading"]["weight"]};line-height:1.1;margin:0;text-wrap:balance}}h1{{font-size:72px}}h2{{font-size:46px;letter-spacing:-.015em}}h3{{font-size:28px;margin-bottom:8px}}p{{margin:0;max-width:70ch}}.big{{font-size:84px;line-height:1.02;letter-spacing:-.02em;max-width:17ch}}.lead{{font-size:44px;line-height:1.2;max-width:30ch;text-wrap:balance}}
 footer{{position:absolute;left:96px;right:96px;bottom:32px;display:flex;justify-content:space-between;font-size:14px;opacity:.7}}ul{{margin:0;padding-left:1.1em}}li{{margin:6px 0}}figure{{margin:0}}figcaption{{font-size:18px;line-height:1.4;padding-top:10px}}svg{{display:block;width:100%;height:auto}}small{{opacity:.7;font-size:14px}}
 .cover{{flex:1;display:flex;flex-direction:column;justify-content:space-between}}.cover svg{{width:auto;height:150px;align-self:flex-start}}.two,.three{{display:grid;grid-template-columns:1fr 1fr;gap:64px}}.fill{{flex:1;align-items:end;font-size:24px;padding-bottom:28px}}.three{{grid-template-columns:repeat(3,1fr);font-size:23px;margin-top:auto;padding-bottom:28px}}h3:not(:first-child){{margin-top:24px}}.vals{{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}}
-.hero{{flex:1;display:grid;place-items:center}}.hero svg{{width:auto;height:300px;max-width:1100px}}.fam{{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:28px 64px;align-content:space-evenly}}.fam figure>div{{height:230px;display:flex;align-items:center}}.fam svg{{width:auto;height:auto;max-width:min(100%,520px);max-height:220px}}
+.hero{{flex:1;display:grid;place-items:center}}.hero svg{{width:auto;height:300px;max-width:1100px}}.fam{{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:28px 64px;align-content:space-evenly}}.fam.many{{grid-template-columns:repeat(3,1fr)}}.fam figure>div{{height:230px;display:flex;align-items:center}}.fam svg{{width:auto;height:auto;max-width:min(100%,520px);max-height:220px}}
 .space{{flex:1;display:grid;place-items:center;min-height:0}}.space svg{{width:auto;height:430px;max-width:1300px}}.mini{{display:flex;gap:32px;align-items:center}}.mini svg{{height:100%;width:auto}}
 .grid4{{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}}.grid4 figure>div{{height:220px;display:grid;place-items:center;border:1px solid #0001;overflow:hidden;position:relative}}.grid4 figure>div>svg{{width:62%;max-height:150px}}.no>div{{width:62%}}.no::after{{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1.5px),#d1242f calc(50% - 1.5px),#d1242f calc(50% + 1.5px),transparent calc(50% + 1.5px))}}.aa figure>div{{font:{f["heading"]["weight"]} 80px/1 '{f["heading"]["family"]}'}}.ph:empty{{display:none}}.ph{{grid-template-columns:repeat(3,1fr)}}
 .icons{{flex:1;display:flex;align-items:center;gap:48px}}.sw{{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid #0002}}.sw>div{{padding:28px;display:flex;flex-direction:column;justify-content:flex-end;font-size:16px}}.bar{{display:flex;height:64px;border:1px solid #0002}}.scale{{display:grid;grid-template-columns:110px 1fr;gap:26px 24px;align-items:baseline}}

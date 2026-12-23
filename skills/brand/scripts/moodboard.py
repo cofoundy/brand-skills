@@ -64,7 +64,7 @@ def draw(boards: list[dict], root: Path) -> str:
             else:
                 bg = (b.get("colors") or ["#222222"])[0]
                 pic = f'<div class=t style="background:{bg};color:{col.best_text(bg)}">{e(i.get("text", ""))}</div>'
-            src = f' <a href="{e(i["source"], quote=True)}">source</a>' if str(i.get("source", "")).startswith("http") else ""
+            src = f' <a href="{e(i["source"], quote=True)}">↗</a>' if str(i.get("source", "")).startswith("http") else ""
             cells += f"<figure>{pic}<figcaption><b>{e(i.get('gives', ''))}</b> {e(i.get('why', ''))}{src}</figcaption></figure>"
         chips = "".join(f'<i style="background:{c}"></i>' for c in b.get("colors", []))
         out += f"<section><h2>{e(b.get('name', ''))}</h2><p>{e(b.get('idea', ''))}</p><p class=w>{e(' · '.join(b.get('words', [])))}</p><div class=c>{chips}</div><div class=g>{cells}</div></section>"

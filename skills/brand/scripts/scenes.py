@@ -344,7 +344,7 @@ def label(k):
     out = box(0, 0, 900, 1100, WALL) + shade(450, 985, 250, 26)
     out += f'<path d="M230 150H670L690 960Q450 1000 210 960Z" fill="{a}"/><path d="M230 150H670V200H230Z" fill="#000" fill-opacity=".18"/>'
     out += box(290, 330, 320, 460, b, k.d["radius"]) + k.logo(330, 370, 240, 190, b, "stacked", "mid") + box(330, 600, 240, 3, k.c["accent"])
-    return out + k.text(450, 650, k.d["tagline"], 24, k.c["ink"], align="mid", width=250) + k.text(450, 760, k.d.get("net_weight", "250 g"), 20, k.c["ink"], align="mid", bold=True)
+    return out + k.text(450, 650, k.d["tagline"], 24, k.c["ink"], align="mid", width=250) + k.text(450, 760, k.d.get("net_weight", ""), 20, k.c["ink"], align="mid", bold=True)
 
 
 @scene(900, 1000, "Tote bag")
@@ -372,6 +372,29 @@ def van(k):
     out += '<path d="M900 230H935Q965 230 985 258L1070 390H900Z" fill="#2c3437"/>' + k.logo(220, 250, 560, 170, b)
     out += k.text(720, 562, k.t["url"], 38, k.on(a), align="mid", bold=True)
     return out + "".join(f'<circle cx="{x}" cy="620" r="70" fill="#22282a"/><circle cx="{x}" cy="620" r="32" fill="#aeb6b8"/>' for x in (380, 1060))
+
+
+@scene(900, 1100, "Delivery bag on a door")
+def doorbag(k):
+    door, bag = k.k["surface"], k.c["surface"]
+    out = box(0, 0, 900, 1100, WALL) + box(120, 40, 660, 1060, door, 6)
+    out += box(180, 100, 540, 250, "#000", 4, 'opacity=".14"') + box(180, 860, 540, 180, "#000", 4, 'opacity=".14"')
+    out += '<path d="M330 560Q330 430 450 430Q570 430 570 560" fill="none" stroke="#0004" stroke-width="16"/>'
+    out += f'<path d="M340 550Q345 438 450 438Q555 438 560 550" fill="none" stroke="{bag}" stroke-width="14"/>'
+    out += '<circle cx="450" cy="424" r="26" fill="#c9ccd1"/><circle cx="450" cy="424" r="13" fill="#8b9096"/>'
+    out += '<path d="M286 552H630L644 982H272Z" fill="#000" opacity=".16"/>' + f'<path d="M280 540H620L634 970H266Z" fill="{bag}"/><path d="M280 540H620L621 566H279Z" fill="#000" opacity=".08"/>'
+    return out + k.logo(330, 620, 240, 210, bag, "stacked", "mid") + k.text(450, 905, k.d["tagline"], 24, k.c["ink"], align="mid", width=320)
+
+
+@scene(1200, 900, "Delivery scooter")
+def scooter(k):
+    c, dark = k.c, "#22282b"
+    out = box(0, 0, 1200, 900, "#dfe4e6") + box(0, 720, 1200, 180, "#c3c8cc") + shade(610, 768, 430, 24)
+    out += "".join(f'<circle cx="{x}" cy="690" r="78" fill="{dark}"/><circle cx="{x}" cy="690" r="36" fill="#aab1b3"/>' for x in (330, 900))
+    out += f'<path d="M330 690L300 560H560L600 640H730L820 380H868L905 690H845L820 560L770 700H470Z" fill="{c["primary"]}"/>'
+    out += f'<path d="M330 560Q330 508 390 508H560Q590 508 590 560Z" fill="{dark}"/><path d="M838 392L790 330H870" fill="none" stroke="{dark}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>'
+    out += f'<circle cx="868" cy="432" r="24" fill="{c["background"]}"/>' + box(170, 192, 330, 320, c["background"], 14) + box(170, 192, 330, 34, c["primary"], 14)
+    return out + k.logo(210, 262, 250, 200, c["background"], "stacked", "mid")
 
 
 @scene(1300, 1000, "Event")
@@ -426,7 +449,7 @@ def chart(k):
 def cobrand(k):
     b, ink = k.c["background"], k.c["ink"]
     out = box(0, 0, 1200, 520, b) + k.logo(110, 200, 400, 110, b, align="mid") + box(599, 190, 2, 130, ink, 0, 'opacity=".4"')
-    out += box(720, 205, 340, 100, "none", 0, f'stroke="{ink}" stroke-width="2" stroke-dasharray="8 8"') + k.text(890, 263, k.d.get("partner_label", "Partner"), 26, ink, align="mid")
+    out += box(720, 205, 340, 100, "none", 0, f'stroke="{ink}" stroke-width="2" stroke-dasharray="8 8"') + k.text(890, 263, k.d.get("partner_label") or ("Aliado" if k.d.get("lang", "en").startswith("es") else "Partner"), 26, ink, align="mid")
     return out
 
 
@@ -462,6 +485,38 @@ def email_signature(d: dict, image: str) -> str:
     )
 
 
+ES = {
+    "Website": "Sitio web",
+    "App and home screen": "App y pantalla de inicio",
+    "Business card": "Tarjeta",
+    "Letterhead": "Hoja membretada",
+    "Email signature": "Firma de correo",
+    "Social post": "Publicación",
+    "Story": "Historia",
+    "Profile and cover": "Perfil y portada",
+    "Presentation": "Presentación",
+    "Poster": "Afiche",
+    "Billboard": "Valla",
+    "Shop front": "Tienda",
+    "Packaging": "Empaque",
+    "Label or pouch": "Etiqueta o bolsa",
+    "Tote bag": "Bolsa de tela",
+    "Uniform": "Uniforme",
+    "Vehicle": "Vehículo",
+    "Event": "Evento",
+    "Wayfinding": "Señalética",
+    "Video: lower third and end card": "Video: rótulo y cierre",
+    "Charts": "Gráficos",
+    "With a partner": "Junto a otra marca",
+    "Delivery bag on a door": "Bolsa colgada en la puerta",
+    "Delivery scooter": "Moto de reparto",
+}
+
+
+def title(name: str, lang: str) -> str:
+    return ES[SCENES[name][3]] if lang.startswith("es") else SCENES[name][3]
+
+
 def board(designs: list[dict], names: list[str]) -> str:
     kits = [Kit(d) for d in designs]
     e = html.escape
@@ -470,8 +525,9 @@ def board(designs: list[dict], names: list[str]) -> str:
         chips = "".join(f'<i style="background:{d["colors"][r]}"></i>' for r in bs_design.ROLES)
         idea = d.get("idea", "") if len(designs) > 1 else ""  # one design = a showcase, and the client reads it
         heads += f"<header><h2>{chr(65 + i) + '. ' if len(designs) > 1 else ''}{e(d.get('concept') or d['name'])}</h2><p>{e(idea)}</p><div class=chips>{chips}</div></header>"
+    lang = designs[0].get("lang", "en")
     rows = "".join(
-        f"<h3>{e(SCENES[n][3])}</h3>" + "".join(f"<figure>{render(k, n)}</figure>" for k in kits) for n in names
+        f"<h3>{e(title(n, lang))}</h3>" + "".join(f"<figure>{render(k, n)}</figure>" for k in kits) for n in names
     )
     fonts = "".join(dict.fromkeys(bs_design.font_css(d) for d in designs))
     return (

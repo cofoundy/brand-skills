@@ -101,7 +101,7 @@ Loading, evidence, gates and saving are the same for every skill: [contract.md](
 `skills/brand-init/scripts/brand.sh` is dependency-free (pure bash, no YAML lib):
 
 ```bash
-brand.sh init  --name "Cofoundy" [--slug cofoundy] [--one-liner "…"] [--out DIR] [--date YYYY-MM-DD] [--register brands/registry.yaml]
+brand.sh init  --name "Cofoundy" [--slug cofoundy] [--one-liner "…"] [--out DIR] [--date YYYY-MM-DD] [--lang es,en] [--register brands/registry.yaml]
 brand.sh list  [--registry brands/registry.yaml]      # slug · name · one-liner · path · status
 brand.sh set   --package DIR --key one_liner --value "…"   # update a brand.yaml scalar
 ```

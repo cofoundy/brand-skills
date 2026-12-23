@@ -96,7 +96,7 @@ npx skills add ./path/to/brand-skills          # or:
 `/reload-plugins` or restart). Each skill is self-contained markdown — `cat .claude/skills/naming/SKILL.md`
 to confirm it landed.
 
-**Requirements.** The skills need nothing. The drawing tools use Python 3.10+ with no packages; some outputs ask for one free
+**Requirements.** The skills need nothing. The drawing tools use Python 3.9+ with no packages; some outputs ask for one free
 program and tell you which: PNG, which a client delivery requires (`rsvg-convert`, `resvg`, Inkscape or `pip install resvg-py`), PDF pages and captures (Chrome, Chromium, Edge or Brave),
 video (`ffmpeg`), CMYK of printed pieces (Ghostscript), Office templates (`uv` or `pip`).
 
@@ -138,7 +138,7 @@ for it; a favicon doesn't go through seven stages.
 | **brand-concepts** | From words to moodboards to whole comparable directions; critique, test, choice. |
 | **brand-logo** | Type of logo, vector construction, checks, versions and the full kit. |
 | **brand-identity** | Colour, type, grid, pattern, icons, photo, texture, motion, sound, charts. |
-| **brand-applications** | 22 scenes, print files with bleed, editable slides and letters. |
+| **brand-applications** | 24 scenes, print files with bleed, editable slides and letters. |
 | **brand-guidelines** | The brand book, drawn from the real files. |
 | **brand-delivery** | Final package: built, checked, versioned. |
 | **brand-launch** | Reveal, switch-over, training, approvals, co-branding. |

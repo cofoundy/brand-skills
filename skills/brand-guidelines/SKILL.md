@@ -23,7 +23,8 @@ yet: write `guidelines.md` with what there is and say what is missing.
 
 Fill `identity/manual.json` (template: [`../brand/examples/quilla/identity/manual.json`](../brand/examples/quilla/identity/manual.json)):
 `essence`, `voice`, `photo`, `illustration`, `texture`, `motion`, `sound`, `layout`, `pattern`, `icons`, `charts`, `partner`,
-`people`. Short sentences, in the brand's voice. For each rule, the good example and the bad one, and the reason if it
+`people`. Each one can be a single sentence or an object like those in the template (`text`, and `yes`/`no` or `rules`); `essence`,
+`voice` and `people` are always as in the template. Short sentences, in the brand's voice. For each rule, the good example and the bad one, and the reason if it
 isn't obvious: people keep the rules they understand.
 
 ## 3. The drawings

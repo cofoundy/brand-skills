@@ -38,7 +38,7 @@ quote no one said. `python3 $BS/package.py evidence <package>` finds what is mis
 With a person there: ask once, everything together, and only what would change the result. Without one
 (subagent, scheduled run), don't stop: take the most cautious reading, mark it `[assumption]` and go on.
 At a gate with nobody to decide, record it as `assumed`; that lets the draft continue and is not an
-approval. Before anything is published, registered or sent to print, a person approves it.
+approval: `brand-delivery` stops there. Before anything is published, registered or sent to print, a person approves it.
 
 ## 4. One owner per topic
 

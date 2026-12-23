@@ -51,6 +51,8 @@ ARTIFACTS: dict[str, tuple[str, list[str], str | None]] = {
 }
 # gate -> what must be on the table for somebody to decide it
 GATES = {"brief": ["brief"], "concept": ["concepts"], "identity": ["identity"], "delivery": ["guidelines", "rights"]}
+# artifact -> the real pieces it talks about; the .md alone is not the work
+PIECES = {"logo": ["logo/logo.svg", "logo/kit/kit.json"], "identity": ["identity/design.json"], "guidelines": ["identity/manual.html"], "rights": ["licenses.json"]}
 KINDS = ("measured", "observed", "quoted", "reported", "assumption")
 
 
@@ -228,7 +230,7 @@ def main(argv=None) -> int:
         if not exists(a.pkg, a.artifact):
             print(f"FAIL {ARTIFACTS[a.artifact][0]} is missing or empty in {a.pkg}")
             return 1
-        stop = blockers(a.pkg, a.artifact)
+        stop = blockers(a.pkg, a.artifact) + [f"{f} does not exist yet" for f in PIECES.get(a.artifact, []) if not (a.pkg / f).exists()]
         if stop and not a.skip:
             print("\n".join(f"FAIL {a.artifact}: {b}" for b in stop))
             print('To go on anyway: --skip "the reason"')

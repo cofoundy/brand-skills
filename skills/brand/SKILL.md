@@ -78,7 +78,7 @@ force the person through the whole process.
 
 ## Tools
 
-`scripts/` holds the shared tools, for this skill and its siblings. They need Python 3.10+ and nothing else. Some outputs
+`scripts/` holds the shared tools, for this skill and its siblings. They need Python 3.9+ (3.10+ the two that use `uv`) and nothing else. Some outputs
 ask for one more program, and say so instead of failing halfway: PNG, which a client delivery requires (`rsvg-convert`, `resvg`,
 Inkscape or `pip install resvg-py`), PDF of pages and captures (Chromium browser), video (`ffmpeg`), CMYK of printed pieces (Ghostscript), Office templates and
 wordmark (`uv` or `pip`). A complete fictional example: [examples/quilla/](examples/quilla/).
