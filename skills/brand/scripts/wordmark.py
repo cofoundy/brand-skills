@@ -19,11 +19,16 @@ import argparse
 import json
 from pathlib import Path
 
-from fontTools.pens.boundsPen import BoundsPen
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
+try:
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.pens.transformPen import TransformPen
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import instantiateVariableFont
+except ImportError as e:  # --help still answers; main() says what is missing
+    MISSING = e.name
+else:
+    MISSING = ""
 
 
 def main() -> None:
@@ -37,6 +42,8 @@ def main() -> None:
     ap.add_argument("--letters", action="store_true")
     ap.add_argument("-o", "--out", default="wordmark.svg")
     a = ap.parse_args()
+    if MISSING:
+        raise SystemExit(f"{MISSING} is not installed: run it with `uv run wordmark.py …`, or `pip install 'fonttools[woff]'`")
     font = TTFont(a.font)
     if "fvar" in font:
         want = {k: float(v) for k, v in (p.split("=") for p in a.axes.split(",") if p)}

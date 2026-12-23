@@ -108,13 +108,22 @@ def check(d: dict, competitors: dict | None = None) -> tuple[list[str], list[str
         if shift > 0.06:
             mix = "/".join(map(str, col.cmyk(h)))
             warns.append(f"print: {k} {h} cannot be matched in CMYK (closest {mix}); expect it duller or use a spot ink")
-    h0 = col.oklch(d["colors"]["primary"])
+    h0, before = col.oklch(d["colors"]["primary"]), len(warns)
     for name, theirs in (competitors or {}).items():
         for x in theirs:
             _, C, h = col.oklch(x)
             gap = min(abs(h - h0[2]), 360 - abs(h - h0[2]))
             if C > 0.05 and h0[1] > 0.05 and gap < 15:
                 warns.append(f"competitor {name} owns a hue {gap:.0f} degrees away ({x})")
+    if competitors is not None:
+        # Say it was read: silence looks the same as a file nobody opened.
+        n = sum(map(len, competitors.values()))
+        if not n:
+            fails.append("the competitors file has no colours: nothing was compared")
+        elif h0[1] <= 0.05:
+            warns.append(f"competitors: {n} colours read, but the primary is a neutral, so there is no hue to compare")
+        elif len(warns) == before:
+            warns.append(f"competitors: {n} colours of {len(competitors)} rivals compared; none within 15 degrees of the primary")
     return fails, warns, rows
 
 
