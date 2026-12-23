@@ -45,10 +45,8 @@ def main(argv=None) -> int:
         try:
             bs_render.html_to_png(r["url"], out, w, h, 8000)
             return r["name"], view, out, ""
-        except (bs_render.NoRenderer, OSError, TimeoutError) as e:
-            return r["name"], view, None, str(e)[-120:]
-        except Exception as e:  # noqa: BLE001 - one slow site must not lose the others
-            return r["name"], view, None, type(e).__name__
+        except Exception:  # noqa: BLE001 - one slow site must not lose the others
+            return r["name"], view, None, "the browser got no page (address wrong, site down or it blocks robots): open it yourself, save the image and add the row"
 
     jobs = [(r, v) for r in rivals for v in (("desktop", 1440, 900), ("mobile", 500, 900))]
     with ThreadPoolExecutor(3) as pool:

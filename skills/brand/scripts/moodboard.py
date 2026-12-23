@@ -72,7 +72,7 @@ def draw(boards: list[dict], root: Path) -> str:
         '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Moodboards</title><style>'
         "body{margin:0;padding:48px;background:#f4f4f2;color:#1b1b1b;font:16px/1.5 system-ui,sans-serif}section{max-width:1400px;margin:0 auto 72px}h2{font-size:34px;margin:0}"
         "p{margin:4px 0;max-width:65ch}.w{color:#666}.c{display:flex;margin:16px 0}.c i{flex:1;height:36px;max-width:120px}.g{columns:3 300px;column-gap:16px}"
-        "figure{margin:0 0 16px;break-inside:avoid}img{width:100%;display:block}.t{padding:48px 24px;font-size:32px;line-height:1.1}figcaption{font-size:13px;color:#555;padding-top:6px}</style>"
+        "figure{margin:0 0 16px;break-inside:avoid}img{width:100%;display:block}.t{padding:64px 24px;font-size:52px;line-height:1.05;overflow-wrap:anywhere}figcaption{font-size:13px;color:#555;padding-top:6px}</style>"
         f"{out}<p>References for deciding a direction. Not licensed, not for publication.</p>\n"
     )
 

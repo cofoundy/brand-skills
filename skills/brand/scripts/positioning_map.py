@@ -6,6 +6,7 @@
 map.json: {"x": {"low": "Everyday", "high": "Occasion"}, "y": {"low": "...", "high": "..."},
   "brands": [{"name": "A", "x": 0.2, "y": 0.8, "basis": "E4", "kind": "rival|aspirational|other-category"},
              {"name": "Us", "x": 0.7, "y": 0.6, "kind": "today"}, {"name": "Us", "x": 0.8, "y": 0.9, "kind": "goal"}]}
+In another language add "words": {"today": "hoy", "goal": "meta"}.
 `basis` is the evidence behind the placement (an id in research/evidence.json).
 """
 
@@ -60,6 +61,7 @@ def draw(m: dict) -> str:
         f'<text x="{S / 2}" y="{P - 20}" text-anchor="middle">{e(m["y"]["high"])}</text>'
         f'<text x="{S / 2}" y="{S - P + 36}" text-anchor="middle">{e(m["y"]["low"])}</text></g>',
     ]
+    words = {"today": "today", "goal": "goal", **m.get("words", {})}
     us = {b["kind"]: at(b) for b in m["brands"] if b.get("kind") in ("today", "goal")}
     if len(us) == 2:
         (a, b), (c, d) = us["today"], us["goal"]
@@ -68,7 +70,7 @@ def draw(m: dict) -> str:
     for b in sorted(m["brands"], key=lambda b: b.get("kind") != "goal"):
         kind = b.get("kind", "rival")
         x, y = at(b)
-        label = b["name"] + {"today": " (today)", "goal": " (goal)"}.get(kind, "")
+        label = b["name"] + {k: f" ({words[k]})" for k in words}.get(kind, "")
         w, right = len(label) * 8.6, x < S - P - 140
         ty = y + 5
         while any(abs(ty - t) < 19 and lx < x + 14 + w and x - 14 - w < rx for t, lx, rx in taken):

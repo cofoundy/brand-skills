@@ -255,7 +255,7 @@ def sheet(d: dict, dr: svg.Drawing) -> str:
         box("Mirrored: does the balance hold?", f'<span style="width:40%;transform:scaleX(-1)">{icon}</span>'),
         box("Circle crop", f'<span style="width:45%;border-radius:50%;overflow:hidden">{tile(small, 200, c["background"])}</span>', "#ddd"),
     ]
-    cells += [box(f"Layout: {n}", f'<span style="width:55%">{draw(s, a, b, "color")}</span>', c["background"]) for n, (s, a, b) in lay.items()]
+    cells += [box(f"Layout: {n}", f'<span style="width:{min(55, 27 * a / b):.0f}%">{draw(s, a, b, "color")}</span>', c["background"]) for n, (s, a, b) in lay.items()]
     return (
         f'<!doctype html><meta charset="utf-8"><title>{html.escape(d["name"])} logo proof</title><style>'
         "body{font:14px system-ui;margin:32px;background:#f3f3f3;color:#222}main{display:grid;gap:20px;"
