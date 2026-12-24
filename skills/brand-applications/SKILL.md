@@ -19,13 +19,13 @@ well solved ones are worth more than thirty generic ones. A software company doe
 
 | Need | Command |
 |---|---|
-| Showcase of the brand in use | `python3 $BS/scenes.py board identity/design.json --scenes web,app,sign,… -o applications/showcase.html --png` |
+| Showcase of the brand in use | `python3 $BS/mockups.py board applications/mockups -o applications/showcase.html` (step 3) |
 | Each piece as an editable file | `python3 $BS/scenes.py export identity/design.json -o applications/svg` |
 | Card, letterhead or poster for the printer | `python3 $BS/scenes.py print identity/design.json --pieces card --size 85x55 --cmyk -o applications/print` |
 | Email signature, live text | `python3 $BS/scenes.py signature identity/design.json --image https://…/logo.png -o applications/templates/signature.html` |
 | Slides and letter for Office | `uv run $BS/office.py identity/design.json --kit logo/kit -o applications/templates` |
 
-`python3 $BS/scenes.py list` shows the 24 scenes. They are **base compositions**: they use the brand's colours,
+`python3 $BS/scenes.py list` shows the 24 scenes. They are **base compositions**, not something to present: they use the brand's colours,
 type, pattern and mark so that everything belongs together. For the pieces that matter most, design on top
 of them; a piece that could carry another logo without anyone noticing is not finished.
 
@@ -52,10 +52,16 @@ of them; a piece that could carry another logo without anyone noticing is not fi
 
 ## 3. Mockups that don't lie
 
-The scenes are flat on purpose: same scene for each option, no light that flatters. For photographs, take a
-picture of the real place, or generate it, and add it in `photos` of `design.json`; the shop has to look
-like *their* shop. Label generated images as such in `licenses.json`, don't show clients, prizes or
-premises that don't exist, and never put a real person's face on a product they did not endorse.
+A brand is judged on paper, cloth and paint. Photograph the pieces with the same `mockups.py plan` → `make` → `review` →
+`board` as in [brand-concepts](../brand-concepts/SKILL.md), step 4, on `identity/design.json` and in `applications/mockups`:
+
+- The shop has to look like *their* shop: put pictures of the real place in `photos` of `design.json` and they go as references.
+- Designed a piece already? Save it as `identity/art/<piece>.png` and the photo carries that artwork instead of inventing one.
+- One subject per photo, a few pieces and very different sizes. Nine equal mockups in a grid look like a template.
+- The generator redraws the logo: nothing is shown or delivered before its review. If the logo comes out wrong twice, photograph
+  the real printed piece.
+- They are simulations. The board says so and `delivery.py` names them `simulated-…` and lists them as such in the licences.
+  Never publish one as the real product, and don't show clients, prizes or premises that don't exist, or a real person's face.
 
 ## 4. To the printer
 

@@ -26,6 +26,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 import bs_design
+import mockups
 import package
 
 # folder in the delivery -> what goes in it (globs inside the package)
@@ -79,6 +80,9 @@ def build(pkg: Path, version: str, when: str, out: Path) -> int:
     if design.exists():
         old = bs_design.stale(bs_design.load(design))
         fails += [f"{o} was made before the last change to the design or the logo: generate it again" for o in old]
+    shown = pkg / "applications" / "mockups"
+    if (shown / "mockups.json").exists():
+        fails += [f"simulated photo {x}" for x in mockups.pending(shown)]
     if package.gate(pkg, "identity") != "approved":
         fails.append("the identity gate is not approved in decisions.md")
     for need in ("logo/kit/kit.json", "identity/manual.html"):
@@ -112,6 +116,15 @@ def build(pkg: Path, version: str, when: str, out: Path) -> int:
                 shutil.copy2(src, dst)
             files.append(dst)
     rows = json.loads((pkg / "licenses.json").read_text(encoding="utf-8"))
+    for s in mockups.read(shown)["shots"] if (shown / "mockups.json").exists() else []:
+        # The name and the licence list travel with the file: nobody can mistake it for a photo of the real thing.
+        src = mockups.photo_of(shown, s)
+        dst = out / "07-photos" / "simulated" / f"simulated-{s['piece']}{src.suffix}"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        files.append(dst)
+        rows.append({"asset": dst.name, "kind": "image", "license": "AI-generated simulation: not a photograph of a real product or place", "source": s.get("made_with", "image generator"),
+                     "holder": "see the terms of the generator", "allows": ["presentation"]})  # fmt: skip
     free = {r["asset"] for r in rows if r["kind"] == "font" and "redistribute" in r["allows"]}
     for f in bs_design.load(design)["fonts"].values():
         src = design.parent / f.get("file", "")
@@ -189,6 +202,8 @@ def check(out: Path, online: bool) -> int:
     for n, p in real.items():
         if p.suffix != ".html":
             continue
+        if "internal-check" in p.read_text(encoding="utf-8"):
+            fails.append(f"{n}: internal check with flat drawings; the client gets the photographs (mockups.py board)")
         doc = Links()
         doc.feed(p.read_text(encoding="utf-8"))
         for link in dict.fromkeys(doc.found):

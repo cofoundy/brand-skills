@@ -52,7 +52,7 @@ ARTIFACTS: dict[str, tuple[str, list[str], str | None]] = {
 # gate -> what must be on the table for somebody to decide it
 GATES = {"brief": ["brief"], "concept": ["concepts"], "identity": ["identity"], "delivery": ["guidelines", "rights"]}
 # artifact -> the real pieces it talks about; the .md alone is not the work
-PIECES = {"logo": ["logo/logo.svg", "logo/kit/kit.json"], "identity": ["identity/design.json", "identity/board.html"], "guidelines": ["identity/manual.html"], "rights": ["licenses.json"]}
+PIECES = {"concepts": ["concepts/presentation.html"], "logo": ["logo/logo.svg", "logo/kit/kit.json"], "identity": ["identity/design.json", "identity/board.html"], "guidelines": ["identity/manual.html"], "rights": ["licenses.json"]}
 KINDS = ("measured", "observed", "quoted", "reported", "assumption")
 
 

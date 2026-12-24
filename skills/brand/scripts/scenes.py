@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""scenes.py - the brand in use. Same scenes for every concept, so people compare brands and not photos.
+"""scenes.py - INTERNAL check of the system on flat pieces, and editable or print files. Not for presenting.
 
   scenes.py board a/design.json [b/design.json ...] [--scenes web,card,sign] -o board.html [--png]
   scenes.py export design.json [--scenes ...] -o DIR        one editable SVG per piece (live text, brand font)
@@ -8,8 +8,8 @@
   scenes.py signature design.json --image https://…/logo.png -o signature.html     mail signature
   scenes.py list
 
-Scenes default to `touchpoints` in design.json. They are flat drawings on purpose: they judge the
-system, not the lighting. Put real photographs in design.json `photos` (paths) to see them in place.
+Scenes default to `touchpoints` in design.json. They are flat drawings on purpose: same scene for every concept,
+to judge the system and not the lighting. What a client sees is made with `mockups.py`.
 """
 
 from __future__ import annotations
@@ -32,6 +32,7 @@ import palette
 import pattern
 
 SCENES: dict = {}
+INTERNAL = '<meta name="audience" content="internal-check">'  # delivery refuses any page that carries it
 STARTER = ["web", "app", "card", "post", "poster", "sign"]
 
 
@@ -532,11 +533,11 @@ def board(designs: list[dict], names: list[str]) -> str:
     )
     fonts = "".join(dict.fromkeys(bs_design.font_css(d) for d in designs))
     return (
-        f'<!doctype html><html lang="{e(designs[0].get("lang", "en"))}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{e(designs[0]["name"])}</title><style>{fonts}'
+        f'<!doctype html><html lang="{e(designs[0].get("lang", "en"))}"><meta charset="utf-8">{INTERNAL}<meta name="viewport" content="width=device-width"><title>{e(designs[0]["name"])}: internal check</title><style>{fonts}'
         f"body{{margin:0;padding:40px;background:#f4f4f2;color:#1b1b1b;font:16px/1.5 system-ui,sans-serif}}main{{display:grid;gap:28px;grid-template-columns:repeat({len(designs)},minmax(0,1fr));max-width:{max(1100, 760 * len(designs))}px;margin:auto}}"
         "h2{margin:0;font-size:28px}h3{grid-column:1/-1;margin:28px 0 -12px;font-size:15px;color:#666;font-weight:600}header p{margin:6px 0 12px;max-width:52ch}"
         ".chips{display:flex;gap:6px}.chips i{width:44px;height:28px;border-radius:4px;border:1px solid #0002}figure{margin:0}figure svg{display:block;width:100%;height:auto}"
-        f"@media(max-width:700px){{main{{grid-template-columns:1fr}}}}</style><main>{heads}{rows}</main></html>\n"
+        f"@media(max-width:700px){{main{{grid-template-columns:1fr}}}}</style><p>Internal check of the system. Not for presenting: the client sees the photographs.</p><main>{heads}{rows}</main></html>\n"
     )
 
 

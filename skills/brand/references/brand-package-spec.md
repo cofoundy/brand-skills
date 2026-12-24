@@ -26,11 +26,12 @@ A brand lives in one folder:
   legal.md  rights.md  licenses.json  delivery.md  launch.md  measurement.md  audit.md  rebrand.md
   mod.json               # brand-mod config → mod/<slug>-spinner/
   research/              # evidence.json, captures/, interviews/, surveys/, map.json, map.svg
-  concepts/<slug>/       # one design.json + logo.svg per direction, and the comparison board
+  concepts/<slug>/       # one design.json + logo.svg per direction, direction.json, mockups/ (photos and their review),
+                         # board.html (internal check) and presentation.html (what the client sees)
   logo/                  # logo.svg (curves), master.* (live text), kit/ (generated)
   identity/              # design.json, made.json (what each generated file came from), manual.json, manual.html/pdf, palette.json, tokens/,
                          # pattern/, icons/, motion/, sound/, photos/, fonts/
-  applications/          # board.html, showcase.html, svg/, print/, templates/
+  applications/          # mockups/, showcase.html, svg/, print/, templates/
   delivery/v1.0/         # what the client receives: generated, never edited by hand
   assets/                # material the client handed over
 ```

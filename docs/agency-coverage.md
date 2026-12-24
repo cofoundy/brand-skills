@@ -59,7 +59,7 @@ pay or approve.
 | 32 | From words to images | guided | [brand-concepts](../skills/brand-concepts/SKILL.md) |  |
 | 33 | Moodboards before colour | auto | [brand/scripts/moodboard.py](../skills/brand/scripts/moodboard.py) | Audits variety, source and reason |
 | 34 | Several directions, best of each | guided | [brand-concepts](../skills/brand-concepts/SKILL.md) |  |
-| 35 | Whole comparable concepts | auto | [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) | Same scenes for all |
+| 35 | Whole comparable concepts | auto | [brand/scripts/mockups.py](../skills/brand/scripts/mockups.py) | Same place, light and framing for all. The photographs need an image generator or a camera |
 | 36 | Criteria for the type of logo | guided | [brand-logo](../skills/brand-logo/SKILL.md) |  |
 | 37 | Drawn logo | guided | [brand-logo](../skills/brand-logo/SKILL.md), [brand/scripts/wordmark.py](../skills/brand/scripts/wordmark.py) | Tools check construction; taste needs a designer when two rounds end in "none" |
 | 38 | Versions with a job each | auto | [brand/scripts/logo.py](../skills/brand/scripts/logo.py) | Each layout in its own file; the small version too, if it was drawn |
@@ -94,8 +94,8 @@ pay or approve.
 | 62 | Signage and spaces | guided | [brand-applications](../skills/brand-applications/SKILL.md), [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) |  |
 | 63 | Vehicles, uniforms, merch, events | auto | [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) |  |
 | 64 | Video | guided | [brand/scripts/motion.py](../skills/brand/scripts/motion.py), [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) | The tool makes the logo animation; lower third and subtitles follow the method |
-| 65 | Mockups equal across options | auto | [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) | Flat scenes; photorealism needs real photos or an image generator |
-| 66 | Showcase apart from the manual | auto | [brand-applications](../skills/brand-applications/SKILL.md), [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) |  |
+| 65 | Mockups equal across options | auto | [brand/scripts/mockups.py](../skills/brand/scripts/mockups.py), [brand/scripts/scenes.py](../skills/brand/scripts/scenes.py) | Photographs with an optional OpenAI or Gemini key, or by pasting the prompts; somebody compares each logo with the original |
+| 66 | Showcase apart from the manual | auto | [brand-applications](../skills/brand-applications/SKILL.md), [brand/scripts/mockups.py](../skills/brand/scripts/mockups.py) |  |
 
 ## F. Manual and delivery
 

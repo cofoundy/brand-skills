@@ -25,9 +25,9 @@ npx skills add cofoundy/brand-skills
 ---
 
 <p align="center">
-  <img src="./assets/example-quilla.jpg" alt="A fictional kayak school: logo, colours, website, card, storefront and van generated from one file" width="860" />
+  <img src="./assets/example-quilla.jpg" alt="Simulated photographs of a fictional kayak school: its symbol on a kayak, its sign painted on a boathouse and its dry bag" width="860" />
 </p>
-<p align="center"><sub>Quilla, a fictional kayak school. Everything above comes out of <a href="./skills/brand/examples/quilla/identity/design.json">one <code>design.json</code></a> and one SVG.</sub></p>
+<p align="center"><sub>Quilla, a fictional kayak school. These are AI-generated simulations, not real products: made by <code>mockups.py</code> from <a href="./skills/brand/examples/quilla/identity/design.json">one <code>design.json</code></a>, one SVG and <a href="./skills/brand/examples/quilla/identity/direction.json">an art direction</a>, and compared with the original logo one by one.</sub></p>
 
 ## What you get
 
@@ -138,7 +138,7 @@ for it; a favicon doesn't go through seven stages.
 | **brand-concepts** | From words to moodboards to whole comparable directions; critique, test, choice. |
 | **brand-logo** | Type of logo, vector construction, checks, versions and the full kit. |
 | **brand-identity** | Colour, type, grid, pattern, icons, photo, texture, motion, sound, charts. |
-| **brand-applications** | 24 scenes, print files with bleed, editable slides and letters. |
+| **brand-applications** | Photographed mockups with a logo fidelity review, 24 base scenes, print files with bleed, editable slides and letters. |
 | **brand-guidelines** | The brand book, drawn from the real files. |
 | **brand-delivery** | Final package: built, checked, versioned. |
 | **brand-launch** | Reveal, switch-over, training, approvals, co-branding. |
