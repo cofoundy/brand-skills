@@ -59,17 +59,32 @@ three of those four are one concept with a variation.
 
 ## 4. Same pieces, side by side
 
-`python3 $BS/scenes.py board concepts/a/design.json concepts/b/design.json --scenes web,card,sign,… -o concepts/board.html --png`
+First, for yourself: `python3 $BS/scenes.py board concepts/a/design.json concepts/b/design.json --scenes web,card,sign,… -o concepts/board.html --png`.
+Flat drawings with the same scenes and text for all: they show whether the system holds. **They are never shown**;
+they look like a template, because they are one.
 
-The scenes come from the touchpoint inventory; same scenes, same text and same order for all. A concept
-that gets a better mockup wins because of the mockup.
+What survives step 5 is photographed for the client, three to five pieces per direction:
+
+1. Write `concepts/direction.json`: the world of this brand (place, materials, hour), one light, one camera, and
+   the shot of each piece in the brand's own words. A place that would suit another client is a stock photo.
+   [Example](../brand/examples/quilla/identity/direction.json).
+2. `python3 $BS/mockups.py plan concepts/a/design.json concepts/b/design.json --direction concepts/direction.json --pieces doorbag,poster,… -o concepts/mockups`
+3. `python3 $BS/mockups.py make concepts/mockups`: with `OPENAI_API_KEY` or `GEMINI_API_KEY`. It costs money and sends the
+   references to that service: ask first. With no key, it says which prompt and references to paste into any generator. The first direction sets
+   the scene and the others are shot over it, so nobody wins because of a better photo.
+4. **Look at every photo at full size against the SVG.** The generator redraws the logo and may change a letter.
+   `python3 $BS/mockups.py review concepts/mockups` makes the sheet; then, one by one,
+   `… review concepts/mockups --photo a/poster --by … --date … --verdict ok|redo --note "…"`. A `redo` is made again with your note.
+5. `python3 $BS/mockups.py board concepts/mockups -o concepts/presentation.html`. It refuses while one is not reviewed.
+
+No generator and no camera: `package.py save … concepts --skip "no image generator"`, and tell the client that they see drawings.
 
 ## 5. Critique, people, decision
 
 Run the three checks in [critique.md](../brand/references/critique.md). Kill whatever falls in the first
 two. If nothing survives, return to step 1: do not show the least bad one. Write `concepts.md`; then the decider chooses at the
 **concept gate**, with your recommendation, or combines: a mix is a new concept, gets its own
-`design.json` and goes through the board again to prove that it holds together.
+`design.json` and goes through both boards again to prove that it holds together.
 
 Record it: `python3 $BS/package.py decide <package> concept --by … --date … --what "B, with the type of A" --why "…"`.
 Then `python3 $BS/package.py adopt <package> concepts/b`: its design becomes `identity/design.json` and its mark

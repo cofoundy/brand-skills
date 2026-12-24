@@ -82,7 +82,9 @@ Listen on a phone, at low volume. It is a sketch for a composer if it is going o
 
 ## 10. Judge and gate
 
-Put it all together: `python3 $BS/scenes.py board identity/design.json --scenes … -o identity/board.html --png`. Fresh judge and test with people
+Put it all together: `python3 $BS/scenes.py board identity/design.json --scenes … -o identity/board.html --png`.
+That board is an internal check. What the decider sees are the photographs of `mockups.py` (step 3 of
+[brand-applications](../brand-applications/SKILL.md)). Fresh judge and test with people
 ([critique.md](../brand/references/critique.md)). Then the **identity gate** with the decider.
 
 `identity.md`: design intention in one paragraph and, per section, the rule, the why and the file. Specific:

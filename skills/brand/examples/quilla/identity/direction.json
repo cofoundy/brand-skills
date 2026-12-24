@@ -1,0 +1,30 @@
+{
+  "world": "a small working harbour on a cold desert coast, grey pebbles, bleached timber jetty, wet concrete ramp, calm steel-coloured sea with low mist and no horizon line",
+  "light": "overcast early morning, soft and directionless, wet surfaces reflecting the sky, gentle contact shadows",
+  "camera": "medium-format camera, 63 mm lens, f/5.6, fine grain, muted natural colour, restrained contrast",
+  "shots": {
+    "kayak": {
+      "title": "Kayak",
+      "scene": "a single off-white sea kayak resting on grey pebbles at the waterline, seen from high above at a slight diagonal, long and cropped by one edge of the frame, with the symbol very large on its deck and nothing else on it",
+      "aspect": "wide",
+      "ground": "background",
+      "layout": "symbol"
+    },
+    "poster": "one large poster in a thin raw steel frame fixed to a bleached timber wall of a boathouse, seen straight on; the headline takes most of the sheet, set flush left, and the logo sits small at the foot",
+    "drybag": {
+      "title": "Bolsa estanca",
+      "scene": "one roll-top waterproof dry bag of heavy matt tarpaulin in the solid primary colour, standing on a wet concrete ramp, beads of water on it, the logo printed in one place on its front, medium size",
+      "aspect": "tall",
+      "ground": "primary",
+      "layout": "primary"
+    },
+    "sign": {
+      "title": "Letrero",
+      "scene": "the long low timber front of a boathouse seen from the jetty, taking the lower half of the frame under a big pale sky; the logo painted directly on the boards by hand, large and off-centre, slightly worn",
+      "aspect": "wide",
+      "ground": "background",
+      "layout": "horizontal"
+    },
+    "card": "two business cards on wet dark slate, close up: one face up in off-white with the logo small in a corner and nothing else, the other face down in the solid primary colour, slightly overlapping; thick uncoated stock, visible edge"
+  }
+}

@@ -30,7 +30,7 @@ isn't obvious: people keep the rules they understand.
 ## 3. The drawings
 
 ```bash
-python3 $BS/manual.py identity/design.json --kit logo/kit --copy identity/manual.json --icons identity/icons \
+python3 $BS/manual.py identity/design.json --kit logo/kit --copy identity/manual.json --icons identity/icons --mockups applications/mockups \
   -o identity/manual.html --pdf
 ```
 

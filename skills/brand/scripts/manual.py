@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """manual.py - the brand manual, drawn. Standard library only; the PDF needs a Chromium browser.
 
-  manual.py identity/design.json --kit logo/kit [--copy identity/manual.json] [--icons DIR] -o manual.html [--pdf]
+  manual.py identity/design.json --kit logo/kit [--copy identity/manual.json] [--icons DIR]
+            [--mockups applications/mockups] -o manual.html [--pdf]
 
-Everything visual (clear space, minimum size, allowed grounds, misuse, palette, type, grid, pattern,
-pieces in use) is drawn from design.json and kit.json, so the manual cannot disagree with the files.
+`--mockups` adds the brand in use, with the reviewed photographs. Everything else visual (clear space, minimum size,
+allowed grounds, misuse, palette, type, grid, pattern) is drawn from design.json and kit.json, so the manual cannot disagree with the files.
 The words come from manual.json (see ../examples/quilla/identity/manual.json). Sections with no content are
 left out and listed at the end of the run: decide whether the brand needs them.
 """
@@ -22,6 +23,7 @@ import bs_design
 import bs_render
 import bs_svg as svg
 import logo as lg
+import mockups
 import palette
 import scenes
 
@@ -112,7 +114,7 @@ def curve(name: str, p: list[float], color: str) -> str:
     return f'<figure><svg viewBox="-5 -25 110 140" style="max-width:220px"><path d="M0 100H100M0 100V0" stroke="#0003" fill="none"/><path d="M0 100C{x1 * 100} {100 - y1 * 100} {x2 * 100} {100 - y2 * 100} 100 0" fill="none" stroke="{color}" stroke-width="3"/></svg><figcaption>{e(name)} <code>{x1}, {y1}, {x2}, {y2}</code></figcaption></figure>'
 
 
-def build(d: dict, kit: dict, copy: dict, icons: Path | None) -> tuple[str, list[str]]:
+def build(d: dict, kit: dict, copy: dict, icons: Path | None, used: Path | None = None) -> tuple[str, list[str]]:
     lang = copy.get("lang") or d.get("lang", "en")
     t = {**T.get(lang[:2], T["en"]), **copy.get("labels", {})}
     k, c, f, pages, missing = scenes.Kit(d), d["colors"], d["fonts"], [], []
@@ -203,14 +205,13 @@ def build(d: dict, kit: dict, copy: dict, icons: Path | None) -> tuple[str, list
     need("motion", t["motion"], lambda x: p(x.get("text", ""), "lead") + '<div class="three">' + "".join(curve(t["ease"].get(n, n), v, c["primary"]) for n, v in x.get("easing", {}).items()) + "</div>" + li(x.get("rules", [])))
     need("sound", t["sound"], lambda x: p(x.get("text", ""), "lead") + li(x.get("rules", [])))
     one = lambda n: f"<div>{scenes.render(k, n)}</div>"  # noqa: E731
-    # Pieces in a row share one height, so none looks more important than the others.
-    ratio = lambda n: scenes.SCENES[n][1] / scenes.SCENES[n][2]  # noqa: E731
     page(t["charts"], p(words_of("charts", t["charts_t"])) + f'<div class="fit">{one("chart")}</div>')
-    names = [n for n in scenes.pick(d, None) if n not in ("chart", "cobrand")]
-    for i in range(0, len(names), 3):
-        row = names[i : i + 3]
-        tall = min(620, (1408 - 28 * (len(row) - 1)) / sum(map(ratio, row)))
-        page(t["use"], '<div class="use">' + "".join(f'<div style="width:{tall * ratio(n):.0f}px">{scenes.render(k, n)}</div>' for n in row) + "</div>")
+    shots = mockups.read(used)["shots"] if used else []
+    for s in shots:
+        name = f'{mockups.title(s, lang)}. {mockups.words(lang)["sim"]}'
+        page("", f'<img src="{mockups.data_uri(mockups.photo_of(used, s))}" alt="{e(name)}"><p>{e(name)}</p>', cls="shot " + ("tall" if s["aspect"] == "2:3" else "wide"))
+    if not shots:
+        missing.append("the brand in use (--mockups)")
     page(t["partner"], p(words_of("partner", t["partner_t"])) + f'<div class="fit">{one("cobrand")}</div>')
     need("people", t["people"], lambda x: '<div class="three">' + "".join(f'<div><h3>{e(q["what"])}</h3>{p(q["who"])}{p(q.get("how", ""))}</div>' for q in x) + "</div>", bg=dark["background"])
     css = f"""{bs_design.font_css(d)}
@@ -223,7 +224,7 @@ footer{{position:absolute;left:96px;right:96px;bottom:32px;display:flex;justify-
 .space{{flex:1;display:grid;place-items:center;min-height:0}}.space svg{{width:auto;height:430px;max-width:1300px}}.mini{{display:flex;gap:32px;align-items:center}}.mini svg{{height:100%;width:auto}}
 .grid4{{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}}.grid4 figure>div{{height:220px;display:grid;place-items:center;border:1px solid #0001;overflow:hidden;position:relative}}.grid4 figure>div>svg{{width:62%;max-height:150px}}.no>div{{width:62%}}.no::after{{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1.5px),#d1242f calc(50% - 1.5px),#d1242f calc(50% + 1.5px),transparent calc(50% + 1.5px))}}.aa figure>div{{font:{f["heading"]["weight"]} 80px/1 '{f["heading"]["family"]}'}}.ph:empty{{display:none}}.ph{{grid-template-columns:repeat(3,1fr)}}
 .icons{{flex:1;display:flex;align-items:center;gap:48px}}.sw{{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid #0002}}.sw>div{{padding:28px;display:flex;flex-direction:column;justify-content:flex-end;font-size:16px}}.bar{{display:flex;height:64px;border:1px solid #0002}}.scale{{display:grid;grid-template-columns:110px 1fr;gap:26px 24px;align-items:baseline}}
-.ic{{flex:1;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:32px;align-content:center}}.ic figure>div{{width:min(100%,220px)}}.use{{flex:1;display:flex;gap:28px;align-items:center;justify-content:center;min-height:0}}.use>div{{flex:none}}.fit{{flex:1;min-height:0;display:grid;place-items:center}}.fit svg{{width:auto;height:560px;max-width:100%}}"""
+.ic{{flex:1;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:32px;align-content:center}}.ic figure>div{{width:min(100%,220px)}}.shot{{padding:0;display:block}}.shot img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}.shot.tall img{{left:auto;width:600px}}.shot p{{position:absolute;left:96px;bottom:72px;font-size:16px}}.shot.wide p,.shot.wide footer{{color:#fff;opacity:1;text-shadow:0 0 12px #000c}}.shot.tall footer{{right:696px}}.fit{{flex:1;min-height:0;display:grid;place-items:center}}.fit svg{{width:auto;height:560px;max-width:100%}}"""
     doc = f'<!doctype html><html lang="{e(lang)}"><meta charset="utf-8"><title>{e(d["name"])} · {e(t["manual"])}</title><style>{css}</style>{"".join(pages)}</html>\n'
     return doc, missing
 
@@ -239,6 +240,7 @@ def main(argv=None) -> int:
     ap.add_argument("--kit", required=True, type=Path)
     ap.add_argument("--copy")
     ap.add_argument("--icons", type=Path)
+    ap.add_argument("--mockups", type=Path)
     ap.add_argument("-o", "--out", default="manual.html")
     ap.add_argument("--pdf", action="store_true")
     a = ap.parse_args(argv)
@@ -247,7 +249,11 @@ def main(argv=None) -> int:
         raise SystemExit("design.json has no `logo`")
     kit = json.loads((a.kit / "kit.json").read_text(encoding="utf-8"))
     copy = json.loads(Path(a.copy).read_text(encoding="utf-8")) if a.copy else {}
-    doc, missing = build(d, kit, copy, a.icons)
+    late = mockups.pending(a.mockups) if a.mockups else []
+    if late:
+        print("\n".join(f"FAIL {x}" for x in late))
+        return 1
+    doc, missing = build(d, kit, copy, a.icons, a.mockups)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc, encoding="utf-8")

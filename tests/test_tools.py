@@ -19,6 +19,7 @@ import bs_svg as svg  # noqa: E402
 import delivery  # noqa: E402
 import logo  # noqa: E402
 import manual  # noqa: E402
+import mockups  # noqa: E402
 import moodboard  # noqa: E402
 import motion  # noqa: E402
 import package  # noqa: E402
@@ -31,6 +32,7 @@ import survey  # noqa: E402
 
 QUILLA = ROOT / "skills/brand/examples/quilla"
 DESIGN = str(QUILLA / "identity/design.json")
+DIRECTION = QUILLA / "identity/direction.json"
 
 
 def run(tool, *args):
@@ -240,6 +242,107 @@ class Survey(Base):
         self.assertEqual(survey.wave(make(10, 100), make(40, 100))[0][-1], "moved")
 
 
+class Mockups(Base):
+    def setUp(self):
+        super().setUp()
+        self.designs = []
+        for slug, primary in (("a", "#0b6e69"), ("b", "#7a2e1f")):
+            shutil.copytree(QUILLA, self.tmp / slug)
+            (self.tmp / slug / "identity").rename(self.tmp / slug / slug)
+            f = self.tmp / slug / slug / "design.json"
+            d = json.loads(f.read_text(encoding="utf-8"))
+            d["colors"]["primary"] = primary
+            f.write_text(json.dumps(d), encoding="utf-8")
+            self.designs.append(f)
+        self.dir = self.tmp / "mockups"
+        self.plan()
+
+    def plan(self, direction=None):
+        code, out = run(mockups, "plan", *self.designs, "--direction", direction or DIRECTION, "--pieces", "kayak,poster", "-o", self.dir)
+        self.assertEqual(code, 0, out)
+        return out
+
+    def shoot(self):
+        for s in mockups.read(self.dir)["shots"]:
+            (self.dir / (s["id"] + ".jpg")).write_bytes(s["id"].encode())
+
+    def approve(self, *ids):
+        for i in ids or [s["id"] for s in mockups.read(self.dir)["shots"]]:
+            self.assertEqual(run(mockups, "review", self.dir, "--photo", i, "--by", "Inés", "--date", "2026-01-02", "--verdict", "ok")[0], 0)
+
+    def test_only_the_brand_changes_between_concepts(self):
+        a, _, b, _ = mockups.read(self.dir)["shots"]
+        head = lambda s: s["prompt"].splitlines()[:4]  # noqa: E731
+        self.assertEqual(head(a), head(b))
+        self.assertEqual((a["same_scene_as"], b["same_scene_as"]), (None, "a/kayak"))
+        self.assertIn("#7a2e1f", b["prompt"])
+
+    def test_without_a_key_the_prompts_are_ready(self):
+        from unittest import mock
+
+        with mock.patch.dict("os.environ", {"OPENAI_API_KEY": "", "GEMINI_API_KEY": ""}):
+            code, out = run(mockups, "make", self.dir)
+        self.assertEqual(code, 2)
+        self.assertIn("a/kayak.prompt.txt", out)
+        self.assertIn("the photo of a/kayak", out)
+
+    def test_make_shoots_the_first_concept_first_and_redoes_with_the_note(self):
+        from unittest import mock
+
+        for s in mockups.read(self.dir)["shots"]:  # CI may have no renderer
+            for r in s["references"]:
+                (self.dir / r).write_bytes(b"png")
+        calls = []
+
+        def fake(key, model, text, refs, aspect):
+            calls.append((text, [r.name for r in refs]))
+            return b"photo %d" % len(calls)
+
+        with mock.patch.object(mockups, "openai", fake), mock.patch.dict("os.environ", {"OPENAI_API_KEY": "k"}):
+            self.assertEqual(run(mockups, "make", self.dir, "--max", "3")[0], 1)
+            self.assertEqual(calls, [])
+            code, out = run(mockups, "make", self.dir)
+            self.assertEqual(code, 0, out)
+            self.assertEqual(sorted(r[-1] for _, r in calls[2:]), ["kayak.jpg", "poster.jpg"])
+            self.assertEqual(run(mockups, "review", self.dir, "--photo", "a/kayak", "--by", "Inés", "--date", "2026-01-02", "--verdict", "redo")[0], 1)
+            run(mockups, "review", self.dir, "--photo", "a/kayak", "--by", "Inés", "--date", "2026-01-02", "--verdict", "redo", "--note", "the tail is missing")
+            run(mockups, "make", self.dir)
+        self.assertEqual(len(calls), 5)
+        self.assertIn("the tail is missing", calls[-1][0])
+        self.assertTrue((self.dir / "rejected/a-kayak-1.jpg").exists())
+
+    def test_nothing_is_presented_before_its_review(self):
+        self.shoot()
+        self.approve("a/kayak", "a/poster", "b/kayak")
+        out = self.tmp / "p.html"
+        code, said = run(mockups, "board", self.dir, "-o", out)
+        self.assertEqual((code, "b/poster: not reviewed" in said, out.exists()), (1, True, False))
+        self.approve("b/poster")
+        self.assertEqual(run(mockups, "board", self.dir, "-o", out)[0], 0)
+        page = out.read_text(encoding="utf-8")
+        self.assertEqual(page.count("Imagen simulada"), 8)
+        self.assertNotIn("internal-check", page)
+        self.assertIn("internal-check", Path(run(mockups, "review", self.dir)[1].splitlines()[0]).read_text(encoding="utf-8"))
+
+    def test_a_review_expires_with_the_photo_or_the_logo(self):
+        self.shoot()
+        self.approve()
+        (self.dir / "a/kayak.jpg").write_bytes(b"other")
+        f = self.tmp / "b/logo/logo.svg"
+        f.write_text(f.read_text(encoding="utf-8").replace("#e2562a", "#e2562b"), encoding="utf-8")
+        late = " ".join(mockups.pending(self.dir))
+        self.assertIn("a/kayak: not reviewed", late)
+        self.assertIn("b/poster: the logo or the colours changed", late)
+
+    def test_a_new_brief_keeps_the_old_photos_aside_and_says_so(self):
+        self.shoot()
+        self.assertNotIn("moved", self.plan())
+        way = {**json.loads(DIRECTION.read_text(encoding="utf-8")), "light": "hard noon sun"}
+        (self.tmp / "other.json").write_text(json.dumps(way), encoding="utf-8")
+        self.assertIn("4 photo(s) moved", self.plan(self.tmp / "other.json"))
+        self.assertTrue((self.dir / "rejected/b-poster-1.jpg").exists())
+
+
 class Package(Base):
     def setUp(self):
         super().setUp()
@@ -314,6 +417,13 @@ class Package(Base):
         def decided(gate):
             ok(package, "decide", ".", gate, "--by", "Inés", "--date", "2026-01-02", "--what", "yes")
 
+        def photographed(design, folder, board):
+            ok(mockups, "plan", design, "--direction", DIRECTION, "--pieces", "kayak,drybag", "-o", folder)
+            for s in mockups.read(Path(folder))["shots"]:
+                Path(folder, s["id"] + ".jpg").write_bytes(b"photo of " + s["id"].encode())
+                ok(mockups, "review", folder, "--photo", s["id"], "--by", "Inés", "--date", "2026-01-02", "--verdict", "ok")
+            ok(mockups, "board", folder, "-o", board)
+
         saved("context", "audience", "competitors", "positioning", "strategy", "brief")
         decided("brief")
         saved("naming", "legal", "voice")
@@ -321,6 +431,9 @@ class Package(Base):
         d = json.loads((QUILLA / "identity/design.json").read_text(encoding="utf-8"))
         self.write("concepts/a/design.json", json.dumps({**d, "logo": "logo.svg"}))
         ok(scenes, "board", "concepts/a/design.json", "-o", "concepts/board.html")
+        self.write("concepts.md")
+        self.assertIn("presentation.html does not exist yet", run(package, "save", ".", "concepts", "--date", "2026-01-02")[1])
+        photographed("concepts/a/design.json", "concepts/mockups", "concepts/presentation.html")
         saved("concepts")
         decided("concept")
         ok(package, "adopt", ".", "concepts/a")
@@ -341,11 +454,11 @@ class Package(Base):
         ok(scenes, "board", design, "--scenes", "web,card", "-o", "identity/board.html")
         saved("identity")
         decided("identity")
-        ok(scenes, "board", design, "--scenes", "web,card", "-o", "applications/showcase.html")
+        photographed(design, "applications/mockups", "applications/showcase.html")
         self.assertNotIn(d["idea"], Path("applications/showcase.html").read_text(encoding="utf-8"))
         ok(scenes, "signature", design, "--image", "https://example.com/logo.png", "-o", "applications/templates/signature.html")
         ok(scenes, "export", design, "--scenes", "card", "-o", "applications/svg")
-        ok(manual, design, "--kit", "logo/kit", "-o", "identity/manual.html")
+        ok(manual, design, "--kit", "logo/kit", "--mockups", "applications/mockups", "-o", "identity/manual.html")
         self.write("licenses.json", json.dumps([{"asset": "Bricolage Grotesque", "kind": "font", "license": "SIL OFL 1.1", "source": "https://example.com",
                                                  "holder": "open", "allows": ["logo", "web"]}]))  # fmt: skip
         saved("applications", "guidelines", "rights")
@@ -365,7 +478,16 @@ class Package(Base):
         self.assertNotIn("logo/kit was", out)
         Path(design).write_text(old, encoding="utf-8")
         ok(logo, "kit", design, "-o", "logo/kit")
+        ok(scenes, "board", design, "--scenes", "web,card", "-o", "applications/showcase.html")
+        self.assertIn("internal check", run(delivery, *build[:-1], "delivery/v1.1")[1])
+        ok(mockups, "board", "applications/mockups", "-o", "applications/showcase.html")
+        photo = Path("applications/mockups/identity/kayak.jpg")
+        photo.write_bytes(b"another photo")
+        self.assertIn("simulated photo identity/kayak: not reviewed", run(delivery, *build[:-1], "delivery/v1.2")[1])
+        photo.write_bytes(b"photo of identity/kayak")
         ok(delivery, *build)
+        self.assertTrue(Path("delivery/v1.0/07-photos/simulated/simulated-kayak.jpg").exists())
+        self.assertIn("not a photograph of a real product", "".join(p.read_text(encoding="utf-8") for p in Path("delivery/v1.0").rglob("*icen*") if p.is_file()))
 
     def test_brand_sh_accents_and_language(self):
         import subprocess
