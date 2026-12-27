@@ -19,11 +19,23 @@ A, B, C, the competitor captures, and this request. Do not say which one you mad
 > Does it hold small, in one ink, on a sign? Would the audience in the brief trust it? Finally rank them
 > and say what you would take from each. If none answers the brief, say so.
 
+For a logo, ask two more things of separate contexts:
+
+- **Is it for this brand?** The judge writes the first reading and the trade it suggests *before* opening the strategy. Then: each
+  personality axis, asked for and given; vetoes of the brief it touches; which other company could use it as is. Two
+  scores, never averaged: fit with the brand, and drawing.
+- **The symbol alone**, without name or context, to three readers in different order: what letter or object, up to three readings; the three
+  likeliest trades; what it promises. Write down first which reading would close the route.
+
 Run it twice with the options in a different order. When the two rankings disagree, the difference
 between those options is noise: decide on the brief or make them more different. `none` is a valid
 result and sends you back to the drawing, not to a third judge.
 
 ## 3. People
+
+Whoever decides first gets **one** candidate on one image that holds on a phone: the logo large, on the two brand
+grounds, app icon, real small sizes, one giant crop. With it, what it means in a sentence and what counts against it. If someone says no,
+ask whether it is the idea or the drawing; only the first one kills the route.
 
 A judge simulates taste; only the audience has it. Before the identity gate, show the options to people
 who could be customers, each option to a person who has not seen the others when you measure recall:
