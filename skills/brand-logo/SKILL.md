@@ -9,7 +9,8 @@ disable-model-invocation: true
 # Brand Logo
 
 You make a mark that a stranger can recognise at 16 pixels, embroidered and in one ink. A logo identifies;
-it does not explain the business. The meaning is added by what the brand does afterwards.
+it does not explain the business. The bar is that it belongs to **this** brand: well drawn, original and legible are conditions,
+and a mark that would suit another company just as well has not passed.
 
 **Contract:** [`../brand/references/contract.md`](../brand/references/contract.md) · **Needs:** `concepts.md`, `naming.md`, `legal.md`, the concept gate and `identity/design.json`, which `package.py adopt` creates (a sketch for a concept comes before all that) · **Writes:** `logo.md`, `logo/logo.svg`, `logo/master.svg`, `logo/kit/`
 
@@ -35,6 +36,13 @@ one write the shape in words first ("a hull and a paddler that together read as 
 for the drawing where two things are one. Then discard: what looks like the captures of the competitors,
 what needs explaining, what dies at 16 px, what only works in colour.
 
+Sketch from the phrases of the strategy, not from the initial: one page of a dozen symbols per phrase that says what the
+customer should feel. If a shape that tells the phrase can also be read as the initial, take the gift.
+
+**A symbol that is the initial, next to the full name**, works while it does not look like the same typeface: another
+construction, slant or height. Otherwise it reads as a repeated letter. Do not let it replace the first letter unless readers
+who do not know the name read the whole word. Where the name is already nearby, use the symbol alone.
+
 How to construct each type (grids, optical corrections, joints, letter by letter):
 [references/construction.md](references/construction.md).
 
@@ -55,7 +63,10 @@ the mark loses detail at small size, `submark`, drawn **to one side**, never on 
    negative, blurred, mirrored, in a circle. The blurred one tells whether the silhouette is recognised.
 3. `python3 $BS/logo.py similar logo/logo.svg --against research/logos/`: silhouettes of the rivals,
    as SVG. It is a first filter; the serious search is in `brand-legal`.
-4. A fresh judge ([critique.md](../brand/references/critique.md)).
+4. A fresh judge with the strategy in hand, and readers who see only the symbol ([critique.md](../brand/references/critique.md)).
+
+Look for similar marks **before** polishing or photographing. Then correct the same idea in rounds, with numbers; change idea only
+when a reading you wrote down beforehand as fatal comes up.
 
 ## 4. Versions and files
 

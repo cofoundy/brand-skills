@@ -26,6 +26,18 @@
         "Runs logo.py check"
       ],
       "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The logo is clean and original, but my partner says it could belong to any company. What do we do?",
+      "expected_output": "Measures it against the strategy instead of polishing the drawing, and asks what fails before discarding.",
+      "assertions": [
+        "Compares the mark with the personality axes and vetoes of the strategy",
+        "Scores fit with the brand and drawing separately",
+        "Has the symbol read alone, without the name",
+        "Asks whether the idea or the drawing fails before dropping the route"
+      ],
+      "files": []
     }
   ]
 }
