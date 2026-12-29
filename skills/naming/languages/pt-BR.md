@@ -15,7 +15,7 @@ Brazilian Portuguese is **vowel-forward** — unstressed vowels stay open and au
 | **a** (stressed) | Open, warm, expansive | Same as pt-PT but stays open even unstressed |
 | **a** (unstressed) | Stays as /a/ or light /ɐ/ | Words feel fuller than in European Portuguese |
 | **e** (unstressed) | Often becomes /i/ at word end | *gente* → "jénchi" — softens endings |
-| **o** (unstressed) | Becomes /u/ at word end | *bonito* → "bonítchu" — warm, rounded |
+| **o** (unstressed) | Becomes /u/ at word end in most accents | *bonito* → "bonítu" — warm, rounded |
 | **i** | Light, bright, upbeat | More prominent due to vowel opening |
 | **ã/õ** | Nasal, resonant | Same as pt-PT — *coração* (heart), *conexão* (connection) |
 
@@ -27,12 +27,12 @@ Several consonants are pronounced differently in Brazil:
 
 | Sound | Brazilian pronunciation | Brand feel |
 | ------- | ---------------------- | ----------- |
-| **t** (before i/e) | /tʃ/ "tch" | Softer, warmer — *time* (team) → "tchíme" |
-| **d** (before i/e) | /dʒ/ "dj" | Buzzy, energetic — *dia* (day) → "djía" |
+| **t** (before an /i/ sound) | /tʃ/ "tch" in most accents | Softer, warmer — *time* (team) → "tchími" |
+| **d** (before an /i/ sound) | /dʒ/ "dj" in most accents | Buzzy, energetic — *dia* (day) → "djía" |
 | **-te/-de** (final) | /tʃi/, /dʒi/ | Words ending in -te/-de get an extra syllable feel |
 | **l** (syllable-final) | /w/ | Softens words — *Brasil* → "Brasíw", *portal* → "portáw" |
 | **r** (initial, rr) | /h/ in most dialects | Lighter than pt-PT — *rio* → "hío", less guttural |
-| **s** (before consonant) | /s/ (not /ʃ/) | Cleaner, less hushed than pt-PT |
+| **s** (before consonant) | /s/ or /z/ in most accents; /ʃ/ or /ʒ/ in Rio de Janeiro, Recife, Belém and Florianópolis, among others | Cleaner, less hushed than pt-PT, except in those accents |
 
 **For brand naming:** The palatalization of t/d and vocalization of l mean names sound fundamentally different when spoken in Brazil. A name with final -l will sound soft (ending in /w/), not sharp. A name with -ti- will have a "tch" sound. Design for how Brazilians will actually say the name.
 
@@ -66,18 +66,18 @@ Brazilian Portuguese follows the same compound structures as European Portuguese
 | **des-** | Undo, simplify | *descomplicar* (to uncomplicate) — very Brazilian concept |
 | **re-** | Again, renewal | *reinventar* (reinvent), *reconectar* (reconnect) |
 | **sobre-** | Over, above | *sobrevoo* (flyover), *sobrenatural* (supernatural) |
-| **entre-** | Between | *entrelaçar* (interweave), *entregar* (deliver) |
+| **entre-** | Between | *entrelaçar* (interweave), *entrelinha* (the space between lines; what is left unsaid) |
 | **em-/en-** | Into, making | *empoderar* (empower — widely used in Brazil) |
 
 ### Productive Suffixes
 
 | Suffix | Forms | Brand potential |
 | -------- | ------- | ---------------- |
-| **-eiro/-eira** | Agent/place | *desbravador* → *desbraveiro*? Better: *bandeirante* (explorer) |
-| **-ão** | Augmentative, impactful | *trovão* (thunder), *sertão* (backlands) |
+| **-eiro/-eira** | Agent/place | *cervejeiro* (brewer), *pedreira* (quarry) |
+| **-ão** | Augmentative, impactful | *casarão* (big house), *calçadão* (wide promenade) |
 | **-eza** | Abstract quality | *fortaleza* (fortress), *natureza* (nature) |
-| **-ário** | Collection/system | *inventário* (inventory), *rotário* (rotary) |
-| **-ista** | Person/practitioner | *bandeirista*, *desbravista* — productive for agent nouns |
+| **-ário** | Collection/system | *inventário* (inventory), *ideário* (system of ideas) |
+| **-ista** | Person/practitioner | *sambista* (samba musician or dancer), *surfista* (surfer) — productive for agent nouns, even on loanwords |
 
 ### Diminutives — The Brazilian Superpower
 
@@ -107,7 +107,7 @@ Brazilian Portuguese uses diminutives **far more** than European Portuguese. The
 
 ### What Feels Generic or Cheap
 
-- **European Portuguese formality** — Using *você* register when *tu* is expected (varies by region), or names that feel stiff and Lisbon-formal
+- **European Portuguese formality** — Names that feel stiff and Lisbon-formal. *Você* is the everyday form of address in most of Brazil, not the form that can sound distant or even rude in Portugal (*tu* varies by region)
 - **Generic tropical cliches** — Sun, beach, carnival, samba as brand concepts (unless you're actually in those industries)
 - **American tech cosplay** — English names with Brazilian pronunciation that please nobody. Either commit to English or commit to Portuguese
 - **Corporate acronyms** — Three-letter abbreviations feel bureaucratic and old-economy
@@ -204,7 +204,7 @@ Brazilian Portuguese has **variable stress** like European Portuguese, but words
 
 **For brand naming:**
 - **2 syllables:** Strong and memorable — *Maré*, *Mangue*, *Taba*
-- **3 syllables:** The Brazilian sweet spot — flowing, musical, natural — *Cerrado*, *Igarapé*, *Mutirão*
-- **4 syllables:** Still works in Brazilian Portuguese (more tolerant of longer names than pt-PT) — *Bandeirante*, *Capoeira*
+- **3 syllables:** The Brazilian sweet spot — flowing, musical, natural — *Cerrado*, *Mutirão*
+- **4 syllables:** Still works in Brazilian Portuguese (more tolerant of longer names than pt-PT) — *Bandeirante*, *Capoeira*, *Igarapé*
 
 **Brazilian rhythm** is syllable-timed (every syllable gets roughly equal duration), making it feel more rhythmic and musical than stress-timed European Portuguese. Lean into this — names with even syllable patterns feel more naturally Brazilian.
