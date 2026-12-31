@@ -500,6 +500,24 @@ class Package(Base):
             self.assertIn("slug: panaderia-nandu\n", text)
             self.assertIn("languages: [es]", text)
 
+    def test_brand_sh_set_treats_the_value_as_text(self):
+        import subprocess
+
+        def sh(*a):
+            return subprocess.run(["bash", str(ROOT / "skills/brand-init/scripts/brand.sh"), *a], capture_output=True, text=True)
+
+        out, ran = self.tmp / "set", self.tmp / "ran"
+        self.assertEqual(sh("init", "--name", "Quilla", "--out", str(out)).returncode, 0)
+        # The first value ran a command through GNU sed's `e` flag; the second has sed's special characters.
+        for value in (f"; touch {ran}; true |e;#", r"Boats & paddles | \1 \n $(id) `id`"):
+            self.assertEqual(sh("set", "--package", str(out), "--key", "one_liner", "--value", value).returncode, 0)
+            self.assertIn(f"one_liner: {value}\n", (out / "brand.yaml").read_text(encoding="utf-8"))
+        self.assertFalse(ran.exists())
+        before = (out / "brand.yaml").read_text(encoding="utf-8")
+        for key, value in (("one_liner", "a\nslug: other"), ("x|e;#", "y")):
+            self.assertEqual(sh("set", "--package", str(out), "--key", key, "--value", value).returncode, 1)
+        self.assertEqual((out / "brand.yaml").read_text(encoding="utf-8"), before)
+
     def test_the_words_without_the_work_are_not_saved(self):
         self.write("rights.md")
         self.assertIn("licenses.json does not exist yet", run(package, "save", self.pkg, "rights", "--date", "2026-01-02")[1])

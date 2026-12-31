@@ -96,9 +96,17 @@ case "$cmd" in
     ;;
   set)
     [[ -n "$package" && -n "$key" ]] || err "set needs --package and --key"
+    [[ "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || err "invalid key: use letters, digits and underscores only"
+    [[ "$value" != *[$'\n\r']* ]] || err "--value must be a single line"
     f="$package/brand.yaml"; [[ -f "$f" ]] || err "no brand.yaml in $package"
     if grep -qE "^$key:" "$f"; then
-      tmp="$(mktemp)"; sed -E "s|^($key:).*|\\1 $value|" "$f" > "$tmp" && mv "$tmp" "$f"
+      # The value reaches awk through the environment, so it is only ever data. Inside a sed
+      # program, a crafted value could run shell commands (GNU sed's `e` flag).
+      tmp="$(mktemp)"
+      BRAND_KEY="$key" BRAND_VALUE="$value" awk '
+        index($0, ENVIRON["BRAND_KEY"] ":") == 1 { print ENVIRON["BRAND_KEY"] ": " ENVIRON["BRAND_VALUE"]; next }
+        { print }
+      ' "$f" > "$tmp" && mv "$tmp" "$f"
       echo "set $key in $f"
     else
       err "key '$key' not found in $f"
